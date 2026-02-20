@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Visualization - SolarSphere</title>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/3d-visualization.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Three.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <!-- Orbit Controls -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.min.js"></script>
+    
+    <!-- GLTF Loader -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.min.js"></script>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="stars" id="stars"></div>
+    <div class="shooting-stars" id="shooting-stars"></div>
+    <div class="floating-elements" id="floating-elements"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-icon">🌌</span>
+                SolarSphere
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="satellites.html">Satellites</a></li>
+                <li><a href="real-time-tracking.html">Live Tracking</a></li>
+                <li><a href="3d-visualization.html" class="active">3D Visualization</a></li>
+                <li><a href="ai-insights.html">AI Features</a></li>
+            </ul>
+            <a href="index.html" class="cta-button">Open SolarSphere</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <!-- Hero Section -->
+        <section class="visualization-hero">
+            <div class="hero-content">
+                <h1 class="main-title">
+                    <span class="title-glow">3D Space</span>
+                    <span class="title-sub">Immersive Visualization</span>
+                </h1>
+                <p class="hero-description">
+                    Explore satellites, planets, and celestial bodies in stunning 3D. 
+                    Interact with realistic models and experience space like never before.
+                </p>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <div class="stat-number">50+</div>
+                        <div class="stat-label">3D Models</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">4K</div>
+                        <div class="stat-label">Textures</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">60 FPS</div>
+                        <div class="stat-label">Performance</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="floating-planet">
+                    <div class="planet-core"></div>
+                    <div class="planet-ring"></div>
+                    <div class="orbiting-satellite"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3D Viewer Section -->
+        <section class="viewer-section">
+            <div class="viewer-container">
+                <!-- Controls Panel -->
+                <div class="controls-panel">
+                    <div class="panel-section">
+                        <h3>3D Models Library</h3>
+                        <div class="model-categories">
+                            <button class="category-btn active" data-category="satellites">
+                                <i class="fas fa-satellite"></i>
+                                Satellites
+                            </button>
+                            <button class="category-btn" data-category="planets">
+                                <i class="fas fa-globe"></i>
+                                Planets
+                            </button>
+                            <button class="category-btn" data-category="spacecraft">
+                                <i class="fas fa-rocket"></i>
+                                Spacecraft
+                            </button>
+                            <button class="category-btn" data-category="stations">
+                                <i class="fas fa-space-station-moon"></i>
+                                Space Stations
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="panel-section">
+                        <h3>Model Selection</h3>
+                        <div class="model-list" id="modelList">
+                            <!-- Models will be populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <div class="panel-section">
+                        <h3>Visualization Controls</h3>
+                        <div class="visual-controls">
+                            <div class="control-group">
+                                <label>Rotation Speed</label>
+                                <input type="range" id="rotationSpeed" min="0" max="100" value="50">
+                            </div>
+                            <div class="control-group">
+                                <label>Zoom Level</label>
+                                <input type="range" id="zoomLevel" min="1" max="100" value="50">
+                            </div>
+                            <div class="control-group">
+                                <label>Light Intensity</label>
+                                <input type="range" id="lightIntensity" min="0" max="100" value="70">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel-section">
+                        <h3>Display Options</h3>
+                        <div class="display-options">
+                            <label class="option-switch">
+                                <input type="checkbox" id="showLabels" checked>
+                                <span class="slider"></span>
+                                Show Labels
+                            </label>
+                            <label class="option-switch">
+                                <input type="checkbox" id="showOrbits" checked>
+                                <span class="slider"></span>
+                                Show Orbits
+                            </label>
+                            <label class="option-switch">
+                                <input type="checkbox" id="autoRotate" checked>
+                                <span class="slider"></span>
+                                Auto Rotate
+                            </label>
+                            <label class="option-switch">
+                                <input type="checkbox" id="showGrid">
+                                <span class="slider"></span>
+                                Show Grid
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="panel-section">
+                        <h3>Camera Views</h3>
+                        <div class="camera-views">
+                            <button class="view-btn" data-view="front">
+                                <i class="fas fa-cube"></i>
+                                Front
+                            </button>
+                            <button class="view-btn" data-view="top">
+                                <i class="fas fa-arrow-up"></i>
+                                Top
+                            </button>
+                            <button class="view-btn" data-view="side">
+                                <i class="fas fa-arrow-right"></i>
+                                Side
+                            </button>
+                            <button class="view-btn active" data-view="free">
+                                <i class="fas fa-compass"></i>
+                                Free
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3D Canvas -->
+                <div class="canvas-container">
+                    <div class="canvas-header">
+                        <h3 id="currentModel">Hubble Space Telescope</h3>
+                        <div class="canvas-controls">
+                            <button class="canvas-btn" id="screenshot">
+                                <i class="fas fa-camera"></i>
+                            </button>
+                            <button class="canvas-btn" id="fullscreen">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                            <button class="canvas-btn" id="resetView">
+                                <i class="fas fa-sync"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="threejs-container"></div>
+                    <div class="canvas-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Vertices:</span>
+                            <span class="stat-value" id="vertexCount">12,584</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">FPS:</span>
+                            <span class="stat-value" id="fpsCounter">60</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Scale:</span>
+                            <span class="stat-value" id="modelScale">1:1</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Info Panel -->
+                <div class="info-panel">
+                    <div class="panel-section">
+                        <h3>Model Information</h3>
+                        <div class="model-info" id="modelInfo">
+                            <div class="info-item">
+                                <span class="label">Name:</span>
+                                <span class="value">Hubble Space Telescope</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="label">Type:</span>
+                                <span class="value">Space Observatory</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="label">Launch Date:</span>
+                                <span class="value">April 24, 1990</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="label">Mass:</span>
+                                <span class="value">11,110 kg</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="label">Dimensions:</span>
+                                <span class="value">13.2 m × 4.2 m</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel-section">
+                        <h3>Technical Details</h3>
+                        <div class="technical-details">
+                            <div class="detail-item">
+                                <span class="label">Primary Mirror:</span>
+                                <span class="value">2.4 meters</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Orbit Altitude:</span>
+                                <span class="value">547 km</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Orbital Period:</span>
+                                <span class="value">95 minutes</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Instruments:</span>
+                                <span class="value">6</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel-section">
+                        <h3>Interactive Features</h3>
+                        <div class="interactive-features">
+                            <button class="feature-btn" id="explodeView">
+                                <i class="fas fa-puzzle-piece"></i>
+                                Exploded View
+                            </button>
+                            <button class="feature-btn" id="showWireframe">
+                                <i class="fas fa-drafting-compass"></i>
+                                Wireframe
+                            </button>
+                            <button class="feature-btn" id="takeMeasurement">
+                                <i class="fas fa-ruler"></i>
+                                Measure
+                            </button>
+                            <button class="feature-btn" id="compareModels">
+                                <i class="fas fa-balance-scale"></i>
+                                Compare
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="panel-section">
+                        <h3>Export Options</h3>
+                        <div class="export-options">
+                            <button class="export-btn" id="exportImage">
+                                <i class="fas fa-download"></i>
+                                Export Image
+                            </button>
+                            <button class="export-btn" id="exportModel">
+                                <i class="fas fa-file-export"></i>
+                                Export 3D
+                            </button>
+                            <button class="export-btn" id="shareModel">
+                                <i class="fas fa-share"></i>
+                                Share
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features-section">
+            <h2 class="section-title">Advanced 3D Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-mouse-pointer"></i>
+                    </div>
+                    <h3>Interactive Controls</h3>
+                    <p>Rotate, zoom, and pan with intuitive mouse and touch controls for seamless navigation.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-ruler-combined"></i>
+                    </div>
+                    <h3>Precise Measurements</h3>
+                    <p>Take accurate measurements between any two points on the 3D models.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-layer-group"></i>
+                    </div>
+                    <h3>Layer Management</h3>
+                    <p>Toggle different components and layers to study internal structures.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-vr-cardboard"></i>
+                    </div>
+                    <h3>VR Ready</h3>
+                    <p>Experience models in virtual reality for immersive space exploration.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Model Gallery -->
+        <section class="gallery-section">
+            <h2 class="section-title">3D Model Gallery</h2>
+            <div class="gallery-grid" id="modelGallery">
+                <!-- Gallery items will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="logo-icon">🌌</span>
+                    <h3>SolarSphere</h3>
+                    <p>Immersive 3D Space Visualization</p>
+                </div>
+                <div class="footer-links">
+                    <div class="link-group">
+                        <h4>3D Models</h4>
+                        <a href="#">Satellites</a>
+                        <a href="#">Planets</a>
+                        <a href="#">Spacecraft</a>
+                        <a href="#">Space Stations</a>
+                    </div>
+                    <div class="link-group">
+                        <h4>Tools</h4>
+                        <a href="#">Measurement</a>
+                        <a href="#">Comparison</a>
+                        <a href="#">Export</a>
+                        <a href="#">VR Mode</a>
+                    </div>
+                    <div class="link-group">
+                        <h4>Resources</h4>
+                        <a href="#">Documentation</a>
+                        <a href="#">Tutorials</a>
+                        <a href="#">API</a>
+                        <a href="#">Support</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 SolarSphere • Powered by Three.js WebGL</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <h3>Loading 3D Visualization</h3>
+            <p>Initializing WebGL renderer...</p>
+        </div>
+    </div>
+
+    <!-- External Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.min.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script src="../js/3d-visualization.js"></script>
+</body>
+</html>

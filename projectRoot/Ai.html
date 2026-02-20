@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SolarSphere AI Assistant</title>
+  <link rel="stylesheet" href="../css/ai.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Animated Space Background -->
+  <div class="space-bg">
+    <div class="stars"></div>
+    <div class="stars2"></div>
+    <div class="stars3"></div>
+    <div class="planet"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="glass-nav">
+    <div class="brand">
+      <span class="logo">🚀</span>
+      <span>SolarSphere AI</span>
+    </div>
+    <nav>
+      <a href="../index.html" class="nav-link">🏠 Home</a>
+      <a href="../pages/planets.html" class="nav-link">🪐 Planets</a>
+      <a href="#" class="nav-link active">🤖 AI Assistant</a>
+    </nav>
+  </header>
+
+  <!-- Main Chat Container -->
+  <main class="chat-container">
+    <div class="chat-header">
+      <div class="ai-avatar">
+        <div class="pulse"></div>
+        <span>🤖</span>
+      </div>
+      <div class="ai-info">
+        <h1>SolarSphere AI</h1>
+        <p>Your personal space exploration assistant</p>
+        <div class="status">
+          <span class="online-dot"></span>
+          Online - Ready to explore the cosmos!
+        </div>
+      </div>
+    </div>
+
+    <!-- Chat Messages -->
+    <div class="chat-window" id="chatWindow">
+      <div class="message bot-message">
+        <div class="avatar">🤖</div>
+        <div class="bubble">
+          <div class="text">👋 Hello Space Explorer! I'm SolarSphere AI, your guide to the cosmos. Ask me about planets, stars, satellites, or anything space-related!</div>
+          <div class="time">Just now</div>
+        </div>
+      </div>
+
+      <!-- Quick Action Buttons -->
+      <div class="quick-actions">
+        <button class="quick-btn" data-msg="Tell me about Mars">🚀 Mars Facts</button>
+        <button class="quick-btn" data-msg="What is the Solar System?">🌌 Solar System</button>
+        <button class="quick-btn" data-msg="Explain black holes">🕳️ Black Holes</button>
+        <button class="quick-btn" data-msg="Latest space missions">🛰️ Space Missions</button>
+      </div>
+    </div>
+
+    <!-- Chat Input -->
+    <div class="chat-input-container">
+      <div class="input-wrapper">
+        <input type="text" id="userInput" placeholder="Ask about planets, stars, galaxies, or space technology..." />
+        <div class="input-actions">
+          <button class="action-btn" title="Send Message">📤</button>
+          <button class="action-btn" id="clearChat" title="Clear Chat">🗑️</button>
+        </div>
+      </div>
+      <div class="suggestions">
+        <span>Try asking:</span>
+        <button class="suggestion-btn" data-msg="How many planets are in our solar system?">Planet count</button>
+        <button class="suggestion-btn" data-msg="What is the temperature of the Sun?">Sun temperature</button>
+        <button class="suggestion-btn" data-msg="Tell me about the International Space Station">ISS</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Floating Elements -->
+  <div class="floating-elements">
+    <div class="floating sat">🛰️</div>
+    <div class="floating rocket">🚀</div>
+    <div class="floating planet">🪐</div>
+  </div>
+
+  <script src="../js/ai.js"></script>
+</body>
+</html>

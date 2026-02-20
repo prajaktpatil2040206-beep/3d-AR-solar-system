@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mars - The Red Planet</title>
+    <link rel="stylesheet" href="../css/mars.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Exo+2:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Add Three.js library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.min.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h1>MARS</h1>
+                <span>The Red Planet</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#overview" class="nav-link">Overview</a></li>
+                <li><a href="#characteristics" class="nav-link">Characteristics</a></li>
+                <li><a href="#structure" class="nav-link">Structure</a></li>
+                <li><a href="#surface" class="nav-link">Surface</a></li>
+                <li><a href="#visualization" class="nav-link">3D Visualization</a></li>
+                <li><a href="#exploration" class="nav-link">Exploration</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">MARS</h1>
+                <p class="hero-subtitle">The Future Frontier</p>
+                <p class="hero-description">
+                    Mars is the fourth planet from the Sun and the second smallest planet in the Solar System. 
+                    Named after the Roman god of war, it's often called the Red Planet due to its reddish appearance.
+                </p>
+                <button class="cta-button">Explore Mars</button>
+            </div>
+            <div class="planet-visualization">
+                <div class="planet-container">
+                    <div class="planet" id="mars-planet"></div>
+                    <div class="orbit-ring"></div>
+                    <div class="planet-info">
+                        <h3>Mars</h3>
+                        <p>Diameter: 6,779 km</p>
+                        <p>Distance from Sun: 227.9M km</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Facts -->
+    <section class="quick-facts" id="overview">
+        <div class="container">
+            <h2 class="section-title">Quick Facts</h2>
+            <div class="facts-grid">
+                <div class="fact-card">
+                    <div class="fact-icon">🪐</div>
+                    <h3>Surface Area</h3>
+                    <p class="fact-value">144.8M km²</p>
+                    <p class="fact-desc">Similar to Earth's land</p>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-icon">🌡️</div>
+                    <h3>Average Temperature</h3>
+                    <p class="fact-value">-63°C</p>
+                    <p class="fact-desc">Extremely cold</p>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-icon">🛰️</div>
+                    <h3>Natural Satellites</h3>
+                    <p class="fact-value">Phobos & Deimos</p>
+                    <p class="fact-desc">Small irregular moons</p>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-icon">🌀</div>
+                    <h3>Day Length</h3>
+                    <p class="fact-value">24h 37m</p>
+                    <p class="fact-desc">Similar to Earth</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Physical Characteristics -->
+    <section class="characteristics" id="characteristics">
+        <div class="container">
+            <h2 class="section-title">Physical Characteristics</h2>
+            <div class="char-content">
+                <div class="char-text">
+                    <h3>Orbit and Rotation</h3>
+                    <p>Mars orbits the Sun at an average distance of 227.9 million kilometers, taking 687 Earth days to complete one revolution. A Martian day (sol) is 24 hours and 37 minutes, very similar to Earth's day length.</p>
+                    
+                    <h3>Atmosphere</h3>
+                    <p>Mars has a thin atmosphere composed primarily of carbon dioxide (95%), with nitrogen (2.7%) and argon (1.6%). The atmospheric pressure is less than 1% of Earth's, making liquid water unstable on the surface.</p>
+                    
+                    <h3>Seasons</h3>
+                    <p>Mars experiences seasons similar to Earth due to its 25.2° axial tilt. However, Martian seasons are about twice as long because of its longer orbital period around the Sun.</p>
+                </div>
+                <div class="char-visual">
+                    <div class="data-card">
+                        <h4>Orbital Data</h4>
+                        <div class="data-item">
+                            <span>Orbital Period:</span>
+                            <span>687 days</span>
+                        </div>
+                        <div class="data-item">
+                            <span>Rotation Period:</span>
+                            <span>24h 37m</span>
+                        </div>
+                        <div class="data-item">
+                            <span>Orbital Speed:</span>
+                            <span>24.1 km/s</span>
+                        </div>
+                        <div class="data-item">
+                            <span>Axial Tilt:</span>
+                            <span>25.2°</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Internal Structure -->
+    <section class="structure" id="structure">
+        <div class="container">
+            <h2 class="section-title">Internal Structure</h2>
+            <div class="structure-content">
+                <div class="structure-image">
+                    <img src="../images/mars/marsInternalStructure.webp" alt="Mars Internal Structure">
+                </div>
+                <div class="structure-info">
+                    <h3>Layered Composition</h3>
+                    <p>Mars has a core composed primarily of iron and sulfur, a silicate mantle, and a crust averaging about 50 km thick. The core is partially liquid, contributing to what remains of Mars' magnetic field.</p>
+                    
+                    <h3>Geological Activity</h3>
+                    <p>While Mars is less geologically active than Earth, it shows evidence of past volcanism, including Olympus Mons, the largest volcano in the Solar System, standing 21 km high.</p>
+                    
+                    <h3>Magnetic Field</h3>
+                    <p>Mars lacks a global magnetic field today, but evidence suggests it had one in the past. Remnant magnetic fields in the crust indicate this historical global field.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Surface Features Section -->
+    <section class="surface" id="surface">
+        <div class="container">
+            <h2 class="section-title">Surface Features</h2>
+            <div class="surface-content">
+                <div class="surface-info">
+                    <h3>The Martian Landscape</h3>
+                    <p>Mars displays spectacular geological features including the largest volcano in the Solar System, a canyon system that dwarfs the Grand Canyon, and evidence of ancient water flows.</p>
+                    
+                    <div class="feature-grid">
+                        <div class="feature">
+                            <h4>Olympus Mons</h4>
+                            <p>Largest volcano in Solar System, 21 km high and 600 km wide</p>
+                        </div>
+                        <div class="feature">
+                            <h4>Valles Marineris</h4>
+                            <p>Massive canyon system stretching 4,000 km long and up to 7 km deep</p>
+                        </div>
+                        <div class="feature">
+                            <h4>Polar Ice Caps</h4>
+                            <p>Composed of water ice and frozen carbon dioxide, changing with seasons</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="surface-gallery">
+                    <div class="gallery-item">
+                        <img src="../images/mars/OlympusMons.jpeg" alt="Olympus Mons">
+                        <p>Olympus Mons - Largest volcano in Solar System</p>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="../images/mars/VallesMarineris.jpeg" alt="Valles Marineris">
+                        <p>Valles Marineris - Grand Canyon of Mars</p>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="../images/mars/MarsPolarIce.jpg" alt="Mars Polar Ice">
+                        <p>North Polar Ice Cap - Water and dry ice</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3D Visualization Section -->
+    <section class="visualization-3d" id="visualization">
+        <div class="container">
+            <h2 class="section-title">3D Mars Visualization</h2>
+            <div class="visualization-content">
+                <div class="visualization-info">
+                    <h3>Interactive Mars Experience</h3>
+                    <p>Explore the Red Planet in stunning 3D! Rotate, zoom, and examine Mars' surface features, 
+                    including volcanoes, canyons, and polar ice caps using real satellite imagery and elevation data.</p>
+                    
+                    <div class="controls-info">
+                        <h4>Controls:</h4>
+                        <div class="control-item">
+                            <span class="control-icon">🖱️</span>
+                            <span>Click & Drag: Rotate view</span>
+                        </div>
+                        <div class="control-item">
+                            <span class="control-icon">🔍</span>
+                            <span>Mouse Wheel: Zoom in/out</span>
+                        </div>
+                        <div class="control-item">
+                            <span class="control-icon">↔️</span>
+                            <span>Right Click & Drag: Pan view</span>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-highlights">
+                        <h4>Features Visible:</h4>
+                        <ul>
+                            <li>Olympus Mons and other volcanoes</li>
+                            <li>Valles Marineris canyon system</li>
+                            <li>North and South polar ice caps</li>
+                            <li>Ancient river valleys and deltas</li>
+                            <li>Impact craters and dust storms</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="visualization-canvas">
+                    <canvas id="mars-3d-canvas"></canvas>
+                    <div class="loading-indicator" id="loading-indicator">
+                        <div class="spinner"></div>
+                        <p>Loading High-Resolution 3D Mars...</p>
+                    </div>
+                    <div class="canvas-controls">
+                        <button id="reset-view">Reset View</button>
+                        <button id="auto-rotate">Auto Rotate: ON</button>
+                        <button id="toggle-dust">Dust Storms</button>
+                        <button id="toggle-features">Surface Labels</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Exploration -->
+        <!-- Exploration -->
+    <section class="exploration" id="exploration">
+        <div class="container">
+            <h2 class="section-title">Mars Exploration</h2>
+            <div class="missions-timeline">
+                <div class="mission">
+                    <div class="mission-year">1965</div>
+                    <h3>Mariner 4</h3>
+                    <p>First successful flyby of Mars, returned 21 photos showing cratered surface</p>
+                    <div class="mission-image">
+                        <img src="../images/mars/Mariner_4.jpg" alt="Mariner 4">
+                    </div>
+                </div>
+                <div class="mission">
+                    <div class="mission-year">1976</div>
+                    <h3>Viking Program</h3>
+                    <p>First successful landers on Mars, conducted biological experiments</p>
+                    <div class="mission-image">
+                        <img src="../images/mars/VikingProgram.jpg" alt="Viking Lander">
+                    </div>
+                </div>
+                <div class="mission">
+                    <div class="mission-year">1997</div>
+                    <h3>Pathfinder & Sojourner</h3>
+                    <p>First rover on Mars, demonstrated mobile exploration technology</p>
+                    <div class="mission-image">
+                        <img src="../images/mars/Pathfinder.webp" alt="Pathfinder">
+                    </div>
+                </div>
+                <div class="mission">
+                    <div class="mission-year">2012-Present</div>
+                    <h3>Curiosity Rover</h3>
+                    <p>Car-sized rover exploring Gale Crater, searching for habitable conditions</p>
+                    <div class="mission-image">
+                        <img src="../images/mars/CuriosityRover.jpeg" alt="Curiosity Rover">
+                    </div>
+                </div>
+                <!-- ISRO Missions -->
+                <div class="mission isro-mission">
+                    <div class="mission-year">2013</div>
+                    <h3>Mangalyaan (MOM)</h3>
+                    <p>India's first interplanetary mission, successfully entered Mars orbit on first attempt</p>
+                    <div class="mission-image">
+                        <img src="../images/mars/Mangalyaan(MOM).jpeg" alt="Mangalyaan">
+                    </div>
+                </div>
+                <div class="mission isro-mission">
+                    <div class="mission-year">2024</div>
+                    <h3>Mangalyaan-2</h3>
+                    <p>India's upcoming Mars mission with orbiter, lander, and rover capabilities</p>
+                    <div class="mission-image">
+                        <img src="../images/mars/Mangalyaan(MOM).jpeg" alt="Mangalyaan-2">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ISRO Mars Achievements Section -->
+            <div class="isro-special">
+                <h3 class="special-title">India's Mars Achievements</h3>
+                <div class="isro-achievements">
+                    <div class="achievement-card">
+                        <div class="achievement-icon">🚀</div>
+                        <h4>First Asian Nation</h4>
+                        <p>India became the first Asian nation to reach Mars orbit and first in the world to succeed on first attempt</p>
+                    </div>
+                    <div class="achievement-card">
+                        <div class="achievement-icon">💰</div>
+                        <h4>Cost Effective</h4>
+                        <p>Mangalyaan mission cost $74 million - less than the budget of the movie "Gravity"</p>
+                    </div>
+                    <div class="achievement-card">
+                        <div class="achievement-icon">⏱️</div>
+                        <h4>Quick Development</h4>
+                        <p>Mangalyaan was developed in just 15 months, showcasing ISRO's efficiency</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Mars</h3>
+                    <p>The fourth planet from the Sun, often called the Red Planet. Future target for human exploration 
+                    and potential colonization due to its similarities with Earth.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#overview">Overview</a></li>
+                        <li><a href="#characteristics">Characteristics</a></li>
+                        <li><a href="#surface">Surface</a></li>
+                        <li><a href="#visualization">3D Visualization</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="https://mars.nasa.gov/" target="_blank">NASA Mars</a></li>
+                        <li><a href="https://en.wikipedia.org/wiki/Mars" target="_blank">Wikipedia</a></li>
+                        <li><a href="https://mars.jpl.nasa.gov/" target="_blank">JPL Mars</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Mars Exploration. All information sourced from NASA and Wikipedia.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Files -->
+    <script src="../js/star.js"></script>
+    <script src="../js/mars.js"></script>
+</body>
+</html>

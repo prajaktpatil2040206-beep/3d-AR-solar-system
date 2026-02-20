@@ -1,0 +1,1536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supergiant Stars - Interactive Space Explorer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Exo+2:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #8a2be2;
+            --primary-dark: #7a1bd2;
+            --secondary: #9b4de3;
+            --accent: #ac6ee5;
+            --dark: #0a0a1a;
+            --darker: #050510;
+            --light: #e0e0e0;
+            --gray: #8a8a9a;
+        }
+
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background: #000;
+            color: var(--light);
+            overflow-x: hidden;
+            height: 100vh;
+        }
+
+        #space-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 26, 0.7);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(138, 43, 226, 0.3);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo h1 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .nav-logo span {
+            color: var(--gray);
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--light);
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* Hero Section - 3D Supergiant */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .supergiant-container {
+            position: relative;
+            width: 700px;
+            height: 700px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .supergiant-3d {
+            width: 550px;
+            height: 550px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #ac6ee5, #9b4de3, #8a2be2);
+            box-shadow: 
+                0 0 200px rgba(138, 43, 226, 0.9),
+                0 0 400px rgba(138, 43, 226, 0.7),
+                0 0 600px rgba(138, 43, 226, 0.5),
+                inset 0 0 100px rgba(255, 255, 255, 0.3);
+            position: relative;
+            transform-style: preserve-3d;
+            animation: rotate3d 50s infinite linear, pulsate 10s infinite ease-in-out;
+        }
+
+        .supergiant-info {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(10, 10, 26, 0.8);
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(138, 43, 226, 0.3);
+        }
+
+        .supergiant-info h2 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        @keyframes rotate3d {
+            0% { transform: rotateY(0deg) rotateX(3deg); }
+            100% { transform: rotateY(360deg) rotateX(3deg); }
+        }
+
+        @keyframes pulsate {
+            0% { 
+                transform: rotateY(0deg) rotateX(3deg) scale(1);
+                box-shadow: 0 0 200px rgba(138, 43, 226, 0.9), 0 0 400px rgba(138, 43, 226, 0.7), 0 0 600px rgba(138, 43, 226, 0.5);
+            }
+            50% { 
+                transform: rotateY(180deg) rotateX(3deg) scale(1.08);
+                box-shadow: 0 0 250px rgba(138, 43, 226, 1), 0 0 500px rgba(138, 43, 226, 0.8), 0 0 700px rgba(138, 43, 226, 0.6);
+            }
+            100% { 
+                transform: rotateY(360deg) rotateX(3deg) scale(1);
+                box-shadow: 0 0 200px rgba(138, 43, 226, 0.9), 0 0 400px rgba(138, 43, 226, 0.7), 0 0 600px rgba(138, 43, 226, 0.5);
+            }
+        }
+
+        /* Floating Info Panels */
+        .info-panels {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .info-panel {
+            position: absolute;
+            background: rgba(10, 10, 26, 0.8);
+            padding: 1.5rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(138, 43, 226, 0.3);
+            width: 300px;
+            pointer-events: auto;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .info-panel:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(138, 43, 226, 0.3);
+        }
+
+        .panel-1 {
+            top: 20%;
+            left: 5%;
+        }
+
+        .panel-2 {
+            top: 60%;
+            right: 5%;
+        }
+
+        .panel-3 {
+            bottom: 20%;
+            left: 15%;
+        }
+
+        .info-panel h3 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .info-panel p {
+            color: var(--gray);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .info-panel .value {
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Quick Facts Section */
+        .quick-facts {
+            padding: 5rem 0;
+            background: rgba(10, 10, 26, 0.5);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .fact-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(138, 43, 226, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .fact-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(138, 43, 226, 0.2);
+        }
+
+        .fact-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .fact-card h3 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .fact-value {
+            font-size: 1.5rem;
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .fact-desc {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Characteristics Section */
+        .characteristics {
+            padding: 5rem 0;
+        }
+
+        .char-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .char-text h3 {
+            color: var(--secondary);
+            margin: 2rem 0 1rem 0;
+            font-size: 1.5rem;
+        }
+
+        .char-text h3:first-child {
+            margin-top: 0;
+        }
+
+        .char-text p {
+            margin-bottom: 1.5rem;
+            color: var(--gray);
+            line-height: 1.8;
+        }
+
+        .data-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(155, 77, 227, 0.2);
+        }
+
+        .data-card h4 {
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-size: 1.3rem;
+        }
+
+        .data-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .data-item:last-child {
+            border-bottom: none;
+        }
+
+        .data-item span:first-child {
+            color: var(--gray);
+        }
+
+        .data-item span:last-child {
+            color: var(--light);
+            font-weight: 500;
+        }
+
+        /* Structure Section */
+        .structure {
+            padding: 5rem 0;
+            background: rgba(10, 10, 26, 0.5);
+        }
+
+        .structure-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .stellar-layers {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .layer {
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .layer.iron-core {
+            top: 0;
+            left: 40%;
+            right: 40%;
+            bottom: 90%;
+            background: linear-gradient(to bottom, #4a4a4a, #2a2a2a);
+            border-radius: 50% 50% 0 0;
+        }
+
+        .layer.silicon-burning {
+            top: 10%;
+            left: 30%;
+            right: 30%;
+            bottom: 80%;
+            background: linear-gradient(to bottom, #6a6a6a, #4a4a4a);
+        }
+
+        .layer.oxygen-burning {
+            top: 20%;
+            left: 20%;
+            right: 20%;
+            bottom: 70%;
+            background: linear-gradient(to bottom, #8a8a8a, #6a6a6a);
+        }
+
+        .layer.neon-burning {
+            top: 30%;
+            left: 15%;
+            right: 15%;
+            bottom: 60%;
+            background: linear-gradient(to bottom, #9b4de3, #8a2be2);
+        }
+
+        .layer.carbon-burning {
+            top: 40%;
+            left: 10%;
+            right: 10%;
+            bottom: 50%;
+            background: linear-gradient(to bottom, #ac6ee5, #9b4de3);
+        }
+
+        .layer.helium-burning {
+            top: 50%;
+            left: 5%;
+            right: 5%;
+            bottom: 40%;
+            background: linear-gradient(to bottom, #bd8fe7, #ac6ee5);
+        }
+
+        .layer.hydrogen-burning {
+            top: 60%;
+            left: 0%;
+            right: 0%;
+            bottom: 30%;
+            background: linear-gradient(to bottom, #ceb0e9, #bd8fe7);
+        }
+
+        .layer.convective-envelope {
+            top: 70%;
+            left: 0%;
+            right: 0%;
+            bottom: 10%;
+            background: linear-gradient(to bottom, #dfd1eb, #ceb0e9);
+        }
+
+        .layer.photosphere {
+            top: 90%;
+            left: 0%;
+            right: 0%;
+            bottom: 0;
+            background: linear-gradient(to bottom, #8a2be2, #7a1bd2);
+            border-radius: 0 0 10px 10px;
+        }
+
+        .layer-label {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.9rem;
+        }
+
+        .layer p {
+            font-size: 0.7rem;
+            margin: 0;
+            opacity: 0.9;
+        }
+
+        .structure-info h3 {
+            color: var(--secondary);
+            margin: 1.5rem 0 1rem 0;
+        }
+
+        .structure-info h3:first-child {
+            margin-top: 0;
+        }
+
+        .structure-info p {
+            color: var(--gray);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Classification Section */
+        .classification {
+            padding: 5rem 0;
+        }
+
+        .classification-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .classification-types {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .type {
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .type.blue {
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 75%;
+            background: linear-gradient(to bottom, #4a9fff, #3a8bef);
+            border-radius: 10px 10px 0 0;
+        }
+
+        .type.yellow-white {
+            top: 25%;
+            left: 0;
+            right: 0;
+            bottom: 50%;
+            background: linear-gradient(to bottom, #ffd166, #e6b850);
+        }
+
+        .type.yellow {
+            top: 50%;
+            left: 0;
+            right: 0;
+            bottom: 25%;
+            background: linear-gradient(to bottom, #ffb347, #ffa62e);
+        }
+
+        .type.red {
+            top: 75%;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, #ff6b35, #e65a2b);
+            border-radius: 0 0 10px 10px;
+        }
+
+        .type-label {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .type p {
+            font-size: 0.8rem;
+            margin: 0;
+            opacity: 0.9;
+        }
+
+        .classification-info h3 {
+            color: var(--secondary);
+            margin: 1.5rem 0 1rem 0;
+        }
+
+        .classification-info h3:first-child {
+            margin-top: 0;
+        }
+
+        .classification-info p {
+            color: var(--gray);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Stellar Features Section */
+        .stellar-features {
+            padding: 5rem 0;
+            background: rgba(10, 10, 26, 0.5);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2.5rem 2rem;
+            border-radius: 15px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(138, 43, 226, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(138, 43, 226, 0.2);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .feature-card h3 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        .feature-card p {
+            color: var(--gray);
+            line-height: 1.7;
+        }
+
+        /* Examples Section */
+        .examples {
+            padding: 5rem 0;
+            background: rgba(10, 10, 26, 0.5);
+        }
+
+        .examples-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .example-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(138, 43, 226, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .example-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .example-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .example-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .example-card:hover .example-image img {
+            transform: scale(1.1);
+        }
+
+        .example-content {
+            padding: 1.5rem;
+        }
+
+        .example-card h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.4rem;
+        }
+
+        .example-type {
+            color: var(--secondary);
+            font-family: 'Orbitron', sans-serif;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .example-desc {
+            color: var(--gray);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .example-specs {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .example-specs span {
+            background: rgba(138, 43, 226, 0.1);
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            color: var(--light);
+        }
+
+        /* Timeline Section */
+        .timeline-section {
+            padding: 5rem 0;
+            background: rgba(10, 10, 26, 0.5);
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+            border-radius: 10px;
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+
+        .timeline-content {
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(138, 43, 226, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-5px);
+        }
+
+        .timeline-content h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-content p {
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--secondary);
+            border: 4px solid var(--primary);
+            top: 20px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .timeline-item:nth-child(odd)::after {
+            right: -10px;
+        }
+
+        .timeline-item:nth-child(even)::after {
+            left: -10px;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--darker);
+            padding: 3rem 0 1rem;
+            border-top: 1px solid rgba(138, 43, 226, 0.3);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .footer-section h4 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        .footer-section p {
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section ul li a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section ul li a:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Scroll Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background-color: var(--dark);
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
+                padding: 2rem 0;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .supergiant-container {
+                width: 500px;
+                height: 500px;
+            }
+
+            .supergiant-3d {
+                width: 400px;
+                height: 400px;
+            }
+
+            .info-panel {
+                width: 250px;
+            }
+
+            .panel-1, .panel-2, .panel-3 {
+                position: static;
+                margin: 1rem auto;
+            }
+
+            .info-panels {
+                position: static;
+                height: auto;
+            }
+
+            .char-content,
+            .structure-content,
+            .classification-content {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline::after {
+                left: 31px;
+            }
+
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+
+            .timeline-item::after {
+                left: 21px;
+            }
+
+            .timeline-item:nth-child(odd)::after {
+                right: auto;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .stellar-layers {
+                height: 400px;
+            }
+            
+            .classification-types {
+                height: 350px;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .supergiant-container {
+                width: 350px;
+                height: 350px;
+            }
+
+            .supergiant-3d {
+                width: 280px;
+                height: 280px;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .stellar-layers {
+                height: 350px;
+            }
+            
+            .classification-types {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Space Background Canvas -->
+    <canvas id="space-canvas"></canvas>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h1>SUPERGIANT STARS</h1>
+                <span>Interactive Space Explorer</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#overview" class="nav-link">Overview</a></li>
+                <li><a href="#characteristics" class="nav-link">Characteristics</a></li>
+                <li><a href="#structure" class="nav-link">Structure</a></li>
+                <li><a href="#classification" class="nav-link">Classification</a></li>
+                <li><a href="#examples" class="nav-link">Examples</a></li>
+                <li><a href="#timeline" class="nav-link">Evolution</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with 3D Supergiant -->
+    <section class="hero">
+        <div class="supergiant-container">
+            <div class="supergiant-3d" id="interactive-supergiant"></div>
+            <div class="supergiant-info">
+                <h2>Supergiant Star</h2>
+                <p>Massive Stellar Evolution | Extreme Luminosity</p>
+            </div>
+        </div>
+
+        <!-- Floating Info Panels -->
+        <div class="info-panels">
+            <div class="info-panel panel-1">
+                <h3>Extreme Luminosity</h3>
+                <p>Supergiants are among the most luminous stars in the universe, with outputs reaching</p>
+                <p class="value">10,000 - 1,000,000 L☉</p>
+                <p>A single supergiant can outshine entire galaxies of smaller stars.</p>
+            </div>
+            <div class="info-panel panel-2">
+                <h3>Enormous Size</h3>
+                <p>These stars have expanded to tremendous sizes, with radii up to</p>
+                <p class="value">1,000 - 2,000 Solar Radii</p>
+                <p>If placed in our solar system, they would extend beyond Jupiter's orbit.</p>
+            </div>
+            <div class="info-panel panel-3">
+                <h3>Massive Stellar Winds</h3>
+                <p>Supergiants experience extreme mass loss through powerful stellar winds.</p>
+                <p class="value">10⁻⁶ - 10⁻⁴ M☉/year</p>
+                <p>This material creates spectacular nebulae and enriches the interstellar medium.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Facts Section -->
+    <section class="quick-facts" id="overview">
+        <div class="container">
+            <h2 class="section-title">Supergiant Quick Facts</h2>
+            <div class="facts-grid">
+                <div class="fact-card">
+                    <div class="fact-icon"><i class="fas fa-expand-arrows-alt"></i></div>
+                    <h3>Size</h3>
+                    <p class="fact-value">30-2,000 R☉</p>
+                    <p class="fact-desc">Among the largest stars known</p>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-icon"><i class="fas fa-sun"></i></div>
+                    <h3>Luminosity</h3>
+                    <p class="fact-value">10,000-1M L☉</p>
+                    <p class="fact-desc">Extremely luminous stars</p>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-icon"><i class="fas fa-weight-hanging"></i></div>
+                    <h3>Mass</h3>
+                    <p class="fact-value">8-70 M☉</p>
+                    <p class="fact-desc">Very massive stars</p>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-icon"><i class="fas fa-hourglass-end"></i></div>
+                    <h3>Lifespan</h3>
+                    <p class="fact-value">3-30 Million Years</p>
+                    <p class="fact-desc">Short but spectacular lives</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Characteristics Section -->
+    <section class="characteristics" id="characteristics">
+        <div class="container">
+            <h2 class="section-title">Supergiant Characteristics</h2>
+            <div class="char-content">
+                <div class="char-text">
+                    <h3>The Most Massive Stars</h3>
+                    <p>Supergiants represent the final evolutionary stages of massive stars (8+ solar masses). These stellar behemoths have exhausted hydrogen in their cores and evolved off the main sequence, expanding to enormous sizes while maintaining extremely high luminosities. Their short but spectacular lives culminate in supernova explosions that seed the universe with heavy elements.</p>
+                    
+                    <h3>Advanced Nuclear Burning</h3>
+                    <p>Unlike lower-mass stars, supergiants can progress through multiple nuclear burning stages, fusing progressively heavier elements in concentric shells. This includes helium, carbon, neon, oxygen, and silicon burning, ultimately producing an iron core. Each burning stage occurs more rapidly than the last, with silicon burning lasting only days before core collapse.</p>
+                    
+                    <h3>Observational Diversity</h3>
+                    <p>Supergiants span a wide range of spectral types from hot blue O-types to cool red M-types. Blue supergiants are younger, hotter, and more massive, while red supergiants represent later evolutionary stages. Some supergiants, particularly yellow ones, show significant instability and variability in their brightness.</p>
+                </div>
+                <div class="char-visual">
+                    <div class="data-card">
+                        <h4>Supergiant Data</h4>
+                        <div class="data-item">
+                            <span>Mass Range:</span>
+                            <span>8-70 M☉</span>
+                        </div>
+                        <div class="data-item">
+                            <span>Temperature Range:</span>
+                            <span>3,000-50,000 K</span>
+                        </div>
+                        <div class="data-item">
+                            <span>Core Temperature:</span>
+                            <span>2-3 Billion K</span>
+                        </div>
+                        <div class="data-item">
+                            <span>Mass Loss Rate:</span>
+                            <span>10⁻⁶-10⁻⁴ M☉/yr</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Structure Section -->
+    <section class="structure" id="structure">
+        <div class="container">
+            <h2 class="section-title">Internal Structure & Fusion</h2>
+            <div class="structure-content">
+                <div class="structure-image">
+                    <div class="stellar-layers">
+                        <div class="layer iron-core">
+                            <div class="layer-label">Iron Core</div>
+                            <p>Inert iron/nickel core</p>
+                        </div>
+                        <div class="layer silicon-burning">
+                            <div class="layer-label">Silicon Burning</div>
+                            <p>Fusion to iron peak</p>
+                        </div>
+                        <div class="layer oxygen-burning">
+                            <div class="layer-label">Oxygen Burning</div>
+                            <p>Producing silicon</p>
+                        </div>
+                        <div class="layer neon-burning">
+                            <div class="layer-label">Neon Burning</div>
+                            <p>Producing oxygen</p>
+                        </div>
+                        <div class="layer carbon-burning">
+                            <div class="layer-label">Carbon Burning</div>
+                            <p>Producing neon</p>
+                        </div>
+                        <div class="layer helium-burning">
+                            <div class="layer-label">Helium Burning</div>
+                            <p>Triple-alpha process</p>
+                        </div>
+                        <div class="layer hydrogen-burning">
+                            <div class="layer-label">Hydrogen Burning</div>
+                            <p>CNO cycle fusion</p>
+                        </div>
+                        <div class="layer convective-envelope">
+                            <div class="layer-label">Convective Envelope</div>
+                            <p>Massive outer layers</p>
+                        </div>
+                        <div class="layer photosphere">
+                            <div class="layer-label">Extended Atmosphere</div>
+                            <p>Cool, tenuous outer layers</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="structure-info">
+                    <h3>Onion-like Structure</h3>
+                    <p>Supergiants develop complex layered structures resembling an onion, with different nuclear burning processes occurring in concentric shells. From the center outward: an inert iron core, silicon burning shell, oxygen burning shell, neon burning shell, carbon burning shell, helium burning shell, and hydrogen burning shell. Each layer fuses progressively lighter elements.</p>
+                    
+                    <h3>Advanced Nucleosynthesis</h3>
+                    <p>These stars are cosmic factories for heavy elements. Through successive burning stages, they produce elements from carbon to iron. The most massive supergiants can even produce elements beyond iron through neutron capture processes before their eventual supernova explosions, which create the heaviest elements.</p>
+                    
+                    <h3>Convective Mixing</h3>
+                    <p>Supergiants often have extensive convective regions that mix fusion products throughout the star. This "dredge-up" brings newly synthesized elements to the surface, creating peculiar chemical abundances that astronomers can observe in their spectra. Different types of supergiants show different mixing patterns.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Classification Section -->
+    <section class="classification" id="classification">
+        <div class="container">
+            <h2 class="section-title">Supergiant Classification</h2>
+            <div class="classification-content">
+                <div class="classification-image">
+                    <div class="classification-types">
+                        <div class="type blue">
+                            <div class="type-label">Blue Supergiants</div>
+                            <p>Hot, massive, early evolutionary stage</p>
+                        </div>
+                        <div class="type yellow-white">
+                            <div class="type-label">Yellow-White Supergiants</div>
+                            <p>Intermediate temperature, unstable</p>
+                        </div>
+                        <div class="type yellow">
+                            <div class="type-label">Yellow Supergiants</div>
+                            <p>Rare, highly unstable phase</p>
+                        </div>
+                        <div class="type red">
+                            <div class="type-label">Red Supergiants</div>
+                            <p>Cool, extremely large, late stage</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="classification-info">
+                    <h3>Blue Supergiants (O/B-type)</h3>
+                    <p>Blue supergiants are hot, massive stars with surface temperatures of 10,000-50,000K. They represent either an early post-main sequence phase for the most massive stars or a blueward evolutionary loop for moderately massive stars. Rigel and Deneb are famous examples of blue supergiants.</p>
+                    
+                    <h3>Yellow Supergiants (F/G-type)</h3>
+                    <p>Yellow supergiants occupy a transitional zone between blue and red supergiants. This phase is relatively brief and unstable, with many yellow supergiants showing significant variability. They are comparatively rare because stars evolve quickly through this temperature range.</p>
+                    
+                    <h3>Red Supergiants (K/M-type)</h3>
+                    <p>Red supergiants represent the final evolutionary stage for most massive stars before core collapse. They have expanded to enormous sizes with cool surface temperatures (3,000-4,500K) but remain extremely luminous due to their vast surface areas. Betelgeuse and Antares are well-known red supergiants.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stellar Features Section -->
+    <section class="stellar-features">
+        <div class="container">
+            <h2 class="section-title">Key Supergiant Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-wind"></i>
+                    </div>
+                    <h3>Powerful Stellar Winds</h3>
+                    <p>Supergiants experience extreme mass loss through powerful stellar winds, sometimes losing up to 10⁻⁴ solar masses per year. These winds create extended circumstellar envelopes and contribute significantly to the chemical enrichment of the interstellar medium.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-atom"></i>
+                    </div>
+                    <h3>Advanced Nucleosynthesis</h3>
+                    <p>Supergiants are factories for heavy elements, producing elements from carbon to iron through successive nuclear burning stages. Their eventual supernova explosions create even heavier elements and disperse them throughout the galaxy.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-exchange-alt"></i>
+                    </div>
+                    <h3>Instability & Variability</h3>
+                    <p>Many supergiants, particularly yellow ones, exhibit significant instability and variability. Some, like Alpha Cygni variables, show irregular pulsations, while others like Luminous Blue Variables experience dramatic eruptions and mass loss events.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <h3>Supernova Progenitors</h3>
+                    <p>Most supergiants end their lives as core-collapse supernovae (Type II, Ib, or Ic). These spectacular explosions can outshine entire galaxies and leave behind neutron stars or black holes, depending on the progenitor mass.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Examples Section -->
+    <section class="examples" id="examples">
+        <div class="container">
+            <h2 class="section-title">Famous Supergiant Stars</h2>
+            <div class="examples-grid">
+                <div class="example-card">
+                    <div class="example-image">
+                        <img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Betelgeuse">
+                    </div>
+                    <div class="example-content">
+                        <h3>Betelgeuse</h3>
+                        <p class="example-type">M1-2 Ia-ab (Red Supergiant)</p>
+                        <p class="example-desc">A red supergiant in the constellation Orion, one of the largest and most luminous stars known. It's a semiregular variable star that has shown dramatic dimming events, sparking speculation about an imminent supernova.</p>
+                        <div class="example-specs">
+                            <span>Distance: 548 ly</span>
+                            <span>Size: 887 R☉</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="example-card">
+                    <div class="example-image">
+                        <img src="https://images.unsplash.com/photo-1465101162946-4377e57745c3?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Rigel">
+                    </div>
+                    <div class="example-content">
+                        <h3>Rigel</h3>
+                        <p class="example-type">B8 Ia (Blue Supergiant)</p>
+                        <p class="example-desc">The brightest star in Orion and a blue supergiant, approximately 120,000 times more luminous than the Sun. It's actually a multiple star system, with the primary component being this massive, hot supergiant.</p>
+                        <div class="example-specs">
+                            <span>Distance: 860 ly</span>
+                            <span>Luminosity: 120,000 L☉</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="example-card">
+                    <div class="example-image">
+                        <img src="https://images.unsplash.com/photo-1446776877081-d282a0f896e2?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Antares">
+                    </div>
+                    <div class="example-content">
+                        <h3>Antares</h3>
+                        <p class="example-type">M1.5 Iab (Red Supergiant)</p>
+                        <p class="example-desc">A red supergiant in Scorpius and one of the largest known stars, with a radius approximately 680 times that of the Sun. Its name means "rival of Mars" due to its similar reddish appearance.</p>
+                        <div class="example-specs">
+                            <span>Distance: 550 ly</span>
+                            <span>Size: 680 R☉</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="timeline-section" id="timeline">
+        <div class="container">
+            <h2 class="section-title">Supergiant Evolution Timeline</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Main Sequence (O/B-type)</h3>
+                        <p>The star begins its life as a hot, massive O or B-type main sequence star, fusing hydrogen via the CNO cycle. This phase lasts only 3-30 million years due to rapid fuel consumption.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Blue Supergiant Phase</h3>
+                        <p>After hydrogen exhaustion, the star expands and may become a blue supergiant. Some massive stars oscillate between blue and red supergiant phases during their evolution.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Red Supergiant Phase</h3>
+                        <p>The star expands dramatically to become a red supergiant, developing the characteristic onion-like structure with multiple burning shells. This phase typically lasts 100,000-1,000,000 years.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Advanced Burning Stages</h3>
+                        <p>The star progresses through successive nuclear burning stages (helium, carbon, neon, oxygen, silicon), each lasting shorter than the previous. Silicon burning may last only days.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Iron Core Formation</h3>
+                        <p>Fusion culminates in the production of an iron core. Since iron fusion consumes rather than produces energy, the core becomes unstable and begins to collapse under its own gravity.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Core-Collapse Supernova</h3>
+                        <p>The iron core collapses catastrophically, triggering a supernova explosion that outshines entire galaxies. The remnant becomes either a neutron star or black hole, depending on initial mass.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Supergiant Stars</h3>
+                    <p>The most massive and luminous stars in the universe, representing the final stages of stellar evolution for high-mass stars. These cosmic behemoths live fast, die young, and seed the universe with heavy elements through spectacular supernova explosions.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#overview">Overview</a></li>
+                        <li><a href="#characteristics">Characteristics</a></li>
+                        <li><a href="#structure">Structure</a></li>
+                        <li><a href="#classification">Classification</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="https://science.nasa.gov/universe/stars/" target="_blank">NASA Stars</a></li>
+                        <li><a href="https://en.wikipedia.org/wiki/Supergiant_star" target="_blank">Wikipedia</a></li>
+                        <li><a href="https://www.eso.org/public/" target="_blank">ESO</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Stellar Explorer. All information sourced from astronomical research and observations.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Space Background with Stars
+        const canvas = document.getElementById('space-canvas');
+        const ctx = canvas.getContext('2d');
+        let stars = [];
+        
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            initStars();
+        }
+        
+        function initStars() {
+            stars = [];
+            const starCount = Math.min(200, Math.floor((canvas.width * canvas.height) / 5000));
+            
+            for (let i = 0; i < starCount; i++) {
+                stars.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    size: Math.random() * 2 + 0.5,
+                    speed: Math.random() * 0.5 + 0.1,
+                    brightness: Math.random() * 0.5 + 0.5
+                });
+            }
+        }
+        
+        function drawStars() {
+            ctx.fillStyle = 'black';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            stars.forEach(star => {
+                ctx.beginPath();
+                ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 255, 255, ${star.brightness})`;
+                ctx.fill();
+                
+                // Move stars for parallax effect
+                star.x -= star.speed;
+                if (star.x < -10) {
+                    star.x = canvas.width + 10;
+                    star.y = Math.random() * canvas.height;
+                }
+            });
+            
+            requestAnimationFrame(drawStars);
+        }
+        
+        // Initialize space background
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+        drawStars();
+
+        // Mobile Navigation Toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+
+        if (hamburger && navMenu) {
+            hamburger.addEventListener('click', () => {
+                hamburger.classList.toggle('active');
+                navMenu.classList.toggle('active');
+            });
+
+            // Close mobile menu when clicking on a link
+            document.querySelectorAll('.nav-link').forEach(n => n.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            }));
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Interactive Supergiant
+        const supergiant = document.getElementById('interactive-supergiant');
+        let isRotating = true;
+
+        if (supergiant) {
+            supergiant.addEventListener('click', () => {
+                if (isRotating) {
+                    supergiant.style.animationPlayState = 'paused';
+                } else {
+                    supergiant.style.animationPlayState = 'running';
+                }
+                isRotating = !isRotating;
+            });
+        }
+
+        // Parallax effect for floating panels
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const panels = document.querySelectorAll('.info-panel');
+            
+            panels.forEach((panel, index) => {
+                const speed = 0.1 + (index * 0.05);
+                panel.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections for fade-in animation
+        document.querySelectorAll('section').forEach(section => {
+            section.classList.add('fade-in');
+            observer.observe(section);
+        });
+
+        console.log('Interactive Supergiant Star Explorer Loaded!');
+    </script>
+</body>
+</html>

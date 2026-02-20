@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SolarSphere - 3D Eclipse Explorer</title>
+    <link rel="stylesheet" href="../css/solarE.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Star Background -->
+    <div class="stars" id="stars"></div>
+    
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loader"></div>
+        <p>Loading 3D Universe...</p>
+    </div>
+    
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-globe-americas"></i>
+                SolarSphere
+            </div>
+            <div class="nav-menu">
+                <a href="#home" class="nav-link active"><i class="fas fa-home"></i> Home</a>
+                <a href="#eclipse-types" class="nav-link"><i class="fas fa-moon"></i> Eclipse Types</a>
+                <a href="#3d-viewer" class="nav-link"><i class="fas fa-cube"></i> 3D Viewer</a>
+                <a href="#comparison" class="nav-link"><i class="fas fa-chart-bar"></i> Comparison</a>
+                <a href="#resources" class="nav-link"><i class="fas fa-book"></i> Resources</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">
+                        <span class="gradient-text">Solar Sphere</span><br>
+                        <span class="hero-subtitle">3D Eclipse Explorer</span>
+                    </h1>
+                    <p class="hero-description">
+                        Explore the magnificent world of solar eclipses through interactive 3D visualizations, 
+                        detailed information, and stunning celestial phenomena.
+                    </p>
+                    <div class="hero-buttons">
+                        <button class="btn-primary" onclick="scrollToSection('eclipse-types')">
+                            <i class="fas fa-rocket"></i> Explore Eclipses
+                        </button>
+                        <button class="btn-secondary" onclick="scrollToSection('3d-viewer')">
+                            <i class="fas fa-cube"></i> 3D Viewer
+                        </button>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <div class="stat-number">3</div>
+                            <div class="stat-label">Eclipse Types</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">Real-time</div>
+                            <div class="stat-label">Simulations</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">24/7</div>
+                            <div class="stat-label">Access</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="eclipse-animation">
+                        <div class="sun"></div>
+                        <div class="moon"></div>
+                        <div class="earth-orbit"></div>
+                        <div class="glow-effect"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Eclipse Types Section -->
+    <section id="eclipse-types" class="eclipse-types-section">
+        <div class="container">
+            <h2 class="section-title">Explore Solar Eclipses</h2>
+            <p class="section-subtitle">Choose an eclipse type to see amazing visuals and 3D experiences</p>
+            
+            <div class="eclipse-cards">
+                <div class="eclipse-card" data-type="total" onclick="loadEclipse('total')">
+                    <div class="card-icon">
+                        <i class="fas fa-sun"></i>
+                        <i class="fas fa-moon overlay-icon"></i>
+                    </div>
+                    <h3>Total Solar Eclipse</h3>
+                    <p>Experience the complete coverage of the Sun by the Moon, revealing the stunning corona</p>
+                    <div class="card-features">
+                        <span><i class="fas fa-star"></i> Corona Visible</span>
+                        <span><i class="fas fa-clock"></i> 2-7 minutes</span>
+                    </div>
+                    <button class="card-btn" onclick="event.stopPropagation(); loadEclipse('total')">
+                        Explore <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+                
+                <div class="eclipse-card" data-type="partial" onclick="loadEclipse('partial')">
+                    <div class="card-icon">
+                        <i class="fas fa-sun"></i>
+                        <i class="fas fa-moon overlay-icon partial"></i>
+                    </div>
+                    <h3>Partial Solar Eclipse</h3>
+                    <p>Witness the partial covering of the Sun's disk creating beautiful crescent shapes</p>
+                    <div class="card-features">
+                        <span><i class="fas fa-eye"></i> Safe Viewing</span>
+                        <span><i class="fas fa-globe"></i> Wide Visibility</span>
+                    </div>
+                    <button class="card-btn" onclick="event.stopPropagation(); loadEclipse('partial')">
+                        Explore <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+                
+                <div class="eclipse-card" data-type="annular" onclick="loadEclipse('annular')">
+                    <div class="card-icon">
+                        <i class="fas fa-ring"></i>
+                    </div>
+                    <h3>Annular Solar Eclipse</h3>
+                    <p>See the spectacular "Ring of Fire" when the Moon is too far to cover the Sun completely</p>
+                    <div class="card-features">
+                        <span><i class="fas fa-fire"></i> Ring of Fire</span>
+                        <span><i class="fas fa-hourglass"></i> 10+ minutes</span>
+                    </div>
+                    <button class="card-btn" onclick="event.stopPropagation(); loadEclipse('annular')">
+                        Explore <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3D Viewer Section -->
+    <section id="3d-viewer" class="viewer-section">
+        <div class="container">
+            <h2 class="section-title">Interactive 3D Eclipse Explorer</h2>
+            <p class="section-subtitle">Select any eclipse type to view amazing 3D visuals and simulations</p>
+            
+            <div class="viewer-container">
+                <div class="viewer-controls">
+                    <div class="control-group">
+                        <h4><i class="fas fa-cog"></i> Eclipse Type</h4>
+                        <select id="eclipse-type-select" class="control-select" onchange="changeEclipseType()">
+                            <option value="total">Total Solar Eclipse</option>
+                            <option value="partial">Partial Solar Eclipse</option>
+                            <option value="annular">Annular Solar Eclipse</option>
+                        </select>
+                    </div>
+                    
+                    <div class="control-group">
+                        <h4><i class="fas fa-camera"></i> View Angle</h4>
+                        <div class="view-buttons">
+                            <button class="view-btn active" data-view="earth" onclick="setView('earth')">
+                                <i class="fas fa-globe-americas"></i> Earth View
+                            </button>
+                            <button class="view-btn" data-view="space" onclick="setView('space')">
+                                <i class="fas fa-satellite"></i> Space View
+                            </button>
+                            <button class="view-btn" data-view="moon" onclick="setView('moon')">
+                                <i class="fas fa-moon"></i> Moon View
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="control-group">
+                        <h4><i class="fas fa-play-circle"></i> Animation</h4>
+                        <div class="animation-controls">
+                            <button class="anim-btn" id="play-anim" onclick="playAnimation()">
+                                <i class="fas fa-play"></i> Play
+                            </button>
+                            <button class="anim-btn" id="pause-anim" onclick="pauseAnimation()">
+                                <i class="fas fa-pause"></i> Pause
+                            </button>
+                            <button class="anim-btn" id="reset-anim" onclick="resetAnimation()">
+                                <i class="fas fa-redo"></i> Reset
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <h4><i class="fas fa-tachometer-alt"></i> Speed</h4>
+                        <input type="range" id="speedControl" min="0.5" max="3" value="1" step="0.1" class="speed-slider" oninput="updateSpeed(this.value)">
+                        <span id="speedValue" class="speed-value">1x</span>
+                    </div>
+
+                    <div class="control-group">
+                        <h4><i class="fas fa-search"></i> Zoom</h4>
+                        <input type="range" id="zoomControl" min="0.5" max="2" value="1" step="0.1" class="zoom-slider" oninput="updateZoom(this.value)">
+                        <span id="zoomValue" class="zoom-value">1x</span>
+                    </div>
+                </div>
+                
+                <div class="viewer-display">
+                    <div id="3d-scene" class="three-scene">
+                        <!-- Three.js canvas will be inserted here -->
+                    </div>
+                    <div class="viewer-info">
+                        <h4 id="viewer-title">
+                            <i class="fas fa-info-circle"></i> <span id="eclipse-type-title">Total Solar Eclipse</span>
+                        </h4>
+                        <p id="viewer-description">The Moon completely covers the Sun, revealing the Sun's corona.</p>
+                        <div class="viewer-stats">
+                            <div class="viewer-stat">
+                                <i class="fas fa-clock"></i>
+                                <span>Duration: <strong id="duration">2-7 minutes</strong></span>
+                            </div>
+                            <div class="viewer-stat">
+                                <i class="fas fa-eye"></i>
+                                <span>Visibility: <strong id="visibility">Narrow path on Earth</strong></span>
+                            </div>
+                            <div class="viewer-stat">
+                                <i class="fas fa-calendar"></i>
+                                <span>Next: <strong id="next-eclipse">April 8, 2024</strong></span>
+                            </div>
+                        </div>
+                        <div class="viewer-progress">
+                            <div class="progress-bar" id="eclipse-progress">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                            <span id="progress-text">Earth Orbit: 0%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Eclipse Comparison Section -->
+    <section id="comparison" class="comparison-section">
+        <div class="container">
+            <h2 class="section-title">Eclipse Type Comparison</h2>
+            <p class="section-subtitle">Understand the key differences between each solar eclipse phenomenon</p>
+            
+            <div class="comparison-container">
+                <!-- Total Eclipse Card -->
+                <div class="comparison-card total-card" id="compare-total">
+                    <div class="card-header">
+                        <div class="eclipse-badge total-badge">
+                            <i class="fas fa-sun"></i>
+                            <i class="fas fa-moon"></i>
+                        </div>
+                        <h3>Total Solar Eclipse</h3>
+                    </div>
+                    
+                    <div class="visual-indicator">
+                        <div class="sun-indicator"></div>
+                        <div class="moon-indicator total-moon"></div>
+                        <div class="corona-indicator"></div>
+                    </div>
+                    
+                    <div class="comparison-details">
+                        <div class="detail-row">
+                            <span class="detail-label"><i class="fas fa-ruler"></i> Moon Distance:</span>
+                            <span class="detail-value">Closest to Earth</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label"><i class="fas fa-clock"></i> Duration:</span>
+                            <span class="detail-value">2-7 minutes</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label"><i class="fas fa-eye"></i> Visibility:</span>
+                            <span class="detail-value">Very narrow path</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label"><i class="fas fa-star"></i> Corona:</span>
+                            <span class="detail-value highlight">Visible! ✨</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label"><i class="fas fa-sun"></i> Sun Appearance:</span>
+                            <span class="detail-value">Completely blocked</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label"><i class="fas fa-chart-line"></i> Darkness Level:</span>
+                            <span class="detail-value">
+                                <div class="darkness-meter">
+                                    <div class="meter-fill total-fill"></div>
+                                </div>
+                                100%
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="scientific-note">
+                        <i class="fas fa-flask"></i>
+                        <p><strong>Scientific Fact:</strong> During totality, the Sun's corona becomes visible - a million-degree plasma that's usually hidden.</p>
+                    </div>
+                </div>
+                
+                <!-- Partial Eclipse Card -->
+                <div class="comparison-card partial-card" id="compare-partial">
+                    <div class="card-header">
+                        <div class="eclipse-badge partial-badge">
+                            <i class="fas fa-sun"></i>
+                            <i class="fas fa-moon partial-moon"></i>
+                        </div>
+                        <h3>Partial Solar Eclipse</h3>
+                    </div>
+                    
+                    <div class="visual-indicator">
+                        <div class="sun-indicator"></div>
+                        <div class="moon-indicator partial-moon-pos"></div>
+                        <div class="crescent-indicator"></div>
+                    </div>
+                    
+                    <div class="comparison-details">
+                        <div class="detail-row">
+                            <span class="detail-label"><i class="fas fa-ruler"></i> Moon Distance:</span>
+                            <span class="detail-value">Medium distance</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label"><i class="fas fa-clock"></i> Duration:</span>
+                            <span class="detail-value">1-3 hours</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label"><i class="fas fa-eye"></i> Visibility:</span>
+                            <span class="detail-value">Wide region</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label"><i class="fas fa-star"></i> Corona:</span>
+                            <span class="detail-value">Not visible</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label"><i class="fas fa-sun"></i> Sun Appearance:</span>
+                            <span class="detail-value">Crescent shape</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label"><i class="fas fa-chart-line"></i> Darkness Level:</span>
+                            <span class="detail-value">
+                                <div class="darkness-meter">
+                                    <div class="meter-fill partial-fill"></div>
+                                </div>
+                                30-70%
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="scientific-note">
+                        <i class="fas fa-flask"></i>
+                        <p><strong>Scientific Fact:</strong> Partial eclipses occur when the Sun, Moon, and Earth aren't perfectly aligned.</p>
+                    </div>
+                </div>
+                
+                <!-- Annular Eclipse Card -->
+                <div class="comparison-card annular-card" id="compare-annular">
+                    <div class="card-header">
+                        <div class="eclipse-badge annular-badge">
+                            <i class="fas fa-ring"></i>
+                        </div>
+                        <h3>Annular Solar Eclipse</h3>
+                    </div>
+                    
+                    <div class="visual-indicator">
+                        <div class="sun-indicator"></div>
+                        <div class="moon-indicator annular-moon"></div>
+                        <div class="ring-indicator"></div>
+                    </div>
+                    
+                    <div class="comparison-details">
+                        <div class="detail-row">
+                            <span class="detail-label"><i class="fas fa-ruler"></i> Moon Distance:</span>
+                            <span class="detail-value">Farthest from Earth</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label"><i class="fas fa-clock"></i> Duration:</span>
+                            <span class="detail-value">5-12 minutes</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label"><i class="fas fa-eye"></i> Visibility:</span>
+                            <span class="detail-value">Narrow annular path</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label"><i class="fas fa-star"></i> Corona:</span>
+                            <span class="detail-value">Not visible</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label"><i class="fas fa-sun"></i> Sun Appearance:</span>
+                            <span class="detail-value highlight">Ring of Fire! 🔥</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label"><i class="fas fa-chart-line"></i> Darkness Level:</span>
+                            <span class="detail-value">
+                                <div class="darkness-meter">
+                                    <div class="meter-fill annular-fill"></div>
+                                </div>
+                                80-90%
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="scientific-note">
+                        <i class="fas fa-flask"></i>
+                        <p><strong>Scientific Fact:</strong> The "Ring of Fire" happens because the Moon is at apogee, appearing too small to cover the Sun.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Comparison Table -->
+            <div class="comparison-table-container">
+                <h3 class="table-title"><i class="fas fa-table"></i> Quick Comparison Table</h3>
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th class="total-th">Total</th>
+                            <th class="partial-th">Partial</th>
+                            <th class="annular-th">Annular</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><i class="fas fa-moon"></i> Moon's Size vs Sun</td>
+                            <td class="total-cell">Larger</td>
+                            <td class="partial-cell">Partially overlapping</td>
+                            <td class="annular-cell">Smaller</td>
+                        </tr>
+                        <tr>
+                            <td><i class="fas fa-eye"></i> Safe to View Naked Eye?</td>
+                            <td class="total-cell">Only during totality</td>
+                            <td class="partial-cell">Never (need protection)</td>
+                            <td class="annular-cell">Never (need protection)</td>
+                        </tr>
+                        <tr>
+                            <td><i class="fas fa-temperature-high"></i> Temperature Drop</td>
+                            <td class="total-cell">10-15°F (5-8°C)</td>
+                            <td class="partial-cell">2-5°F (1-3°C)</td>
+                            <td class="annular-cell">5-10°F (3-5°C)</td>
+                        </tr>
+                        <tr>
+                            <td><i class="fas fa-clock"></i> Max Duration</td>
+                            <td class="total-cell">7 minutes 32 seconds</td>
+                            <td class="partial-cell">Several hours</td>
+                            <td class="annular-cell">12 minutes 30 seconds</td>
+                        </tr>
+                        <tr>
+                            <td><i class="fas fa-globe-americas"></i> Frequency (% of eclipses)</td>
+                            <td class="total-cell">28%</td>
+                            <td class="partial-cell">35%</td>
+                            <td class="annular-cell">32%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Eclipse Frequency Chart -->
+            <div class="frequency-chart">
+                <h3><i class="fas fa-chart-pie"></i> Eclipse Type Distribution</h3>
+                <div class="chart-bars">
+                    <div class="chart-item">
+                        <div class="bar-label">Total</div>
+                        <div class="bar-container">
+                            <div class="bar total-bar" style="width: 28%">28%</div>
+                        </div>
+                    </div>
+                    <div class="chart-item">
+                        <div class="bar-label">Partial</div>
+                        <div class="bar-container">
+                            <div class="bar partial-bar" style="width: 35%">35%</div>
+                        </div>
+                    </div>
+                    <div class="chart-item">
+                        <div class="bar-label">Annular</div>
+                        <div class="bar-container">
+                            <div class="bar annular-bar" style="width: 32%">32%</div>
+                        </div>
+                    </div>
+                    <div class="chart-item">
+                        <div class="bar-label">Hybrid</div>
+                        <div class="bar-container">
+                            <div class="bar hybrid-bar" style="width: 5%">5%</div>
+                        </div>
+                    </div>
+                </div>
+                <p class="chart-note">* Hybrid eclipses are rare and shift between total and annular</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources Section -->
+    <section id="resources" class="resources-section">
+        <div class="container">
+            <h2 class="section-title">Learning Resources</h2>
+            <p class="section-subtitle">Expand your knowledge with these trusted astronomy resources</p>
+            
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <div class="resource-icon">
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <h3>NASA Eclipse</h3>
+                    <p>Official NASA eclipse predictions, maps, and scientific data</p>
+                    <a href="https://eclipse.gsfc.nasa.gov/solar.html" target="_blank" class="resource-link">
+                        Visit Site <i class="fas fa-external-link-alt"></i>
+                    </a>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3>Time and Date</h3>
+                    <p>Eclipse timings, live streams, and local visibility information</p>
+                    <a href="https://www.timeanddate.com/eclipse/" target="_blank" class="resource-link">
+                        Visit Site <i class="fas fa-external-link-alt"></i>
+                    </a>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>Space Weather</h3>
+                    <p>Real-time solar activity and space weather predictions</p>
+                    <a href="https://www.spaceweather.com/" target="_blank" class="resource-link">
+                        Visit Site <i class="fas fa-external-link-alt"></i>
+                    </a>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3>Eclipse Videos</h3>
+                    <p>Collection of stunning eclipse footage and documentaries</p>
+                    <a href="https://www.youtube.com/results?search_query=solar+eclipse" target="_blank" class="resource-link">
+                        Watch Now <i class="fas fa-external-link-alt"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-globe-americas"></i>
+                    SolarSphere
+                </div>
+                <p class="footer-text">
+                    © 2024 SolarSphere | 3D Eclipse Explorer<br>
+                    Exploring the wonders of our solar system through interactive education
+                </p>
+                <div class="footer-links">
+                    <a href="#privacy">Privacy Policy</a>
+                    <a href="#terms">Terms of Service</a>
+                    <a href="mailto:contact@solarsphere.com">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="../js/solarE.js"></script>
+</body>
+</html>

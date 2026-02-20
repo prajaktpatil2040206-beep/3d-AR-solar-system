@@ -1,0 +1,31 @@
+/* common.css */
+:root{
+  --bg:#010916;
+  --glass: rgba(255,255,255,0.04);
+  --accent:#f6c46e;
+  --text:#eaf6ff;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:Inter,system-ui,Arial;
+  background:var(--bg);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  overflow-y: auto;
+}
+a{color:inherit}
+.site-header{
+  position:fixed; left:18px; right:18px; top:18px;
+  display:flex; justify-content:space-between; align-items:center;
+  padding:10px 16px; border-radius:12px; z-index:40;
+  background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  backdrop-filter: blur(6px);
+}
+.brand{font-weight:700}
+.main-nav a{margin-left:14px; text-decoration:none; font-weight:600; color:#cfefff}
+.page-wrap{padding:110px 20px 60px; max-width:1200px; margin:0 auto}
+.glass{background:var(--glass); border-radius:12px; padding:18px; box-shadow: 0 8px 30px rgba(0,0,0,0.6); backdrop-filter: blur(6px)}
+.site-footer{position:relative; max-width:1200px; margin:40px auto 60px; text-align:center; color:#bfeaff}

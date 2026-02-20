@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Main Sequence Stars - Interactive Space Explorer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Exo+2:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #ffd166;
+            --primary-dark: #e6b850;
+            --secondary: #ffa62e;
+            --accent: #ff6b6b;
+            --dark: #0a0a1a;
+            --darker: #050510;
+            --light: #e0e0e0;
+            --gray: #8a8a9a;
+        }
+
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background: #000;
+            color: var(--light);
+            overflow-x: hidden;
+            height: 100vh;
+        }
+
+        #space-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 26, 0.7);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255, 209, 102, 0.3);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo h1 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .nav-logo span {
+            color: var(--gray);
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--light);
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* Hero Section - 3D Main Sequence Star */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .star-container {
+            position: relative;
+            width: 500px;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .star-3d {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #ffffff, #ffd166, #e6b850);
+            box-shadow: 
+                0 0 100px rgba(255, 209, 102, 0.8),
+                0 0 200px rgba(255, 209, 102, 0.6),
+                inset 0 0 50px rgba(255, 255, 255, 0.5);
+            position: relative;
+            transform-style: preserve-3d;
+            animation: rotate3d 20s infinite linear;
+        }
+
+        .star-info {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(10, 10, 26, 0.8);
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 209, 102, 0.3);
+        }
+
+        .star-info h2 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        @keyframes rotate3d {
+            0% { transform: rotateY(0deg) rotateX(10deg); }
+            100% { transform: rotateY(360deg) rotateX(10deg); }
+        }
+
+        /* Floating Info Panels */
+        .info-panels {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .info-panel {
+            position: absolute;
+            background: rgba(10, 10, 26, 0.8);
+            padding: 1.5rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 209, 102, 0.3);
+            width: 280px;
+            pointer-events: auto;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .info-panel:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255, 209, 102, 0.3);
+        }
+
+        .panel-1 {
+            top: 20%;
+            left: 10%;
+        }
+
+        .panel-2 {
+            top: 60%;
+            right: 10%;
+        }
+
+        .panel-3 {
+            bottom: 20%;
+            left: 20%;
+        }
+
+        .info-panel h3 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .info-panel p {
+            color: var(--gray);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .info-panel .value {
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Quick Facts Section */
+        .quick-facts {
+            padding: 5rem 0;
+            background: rgba(10, 10, 26, 0.5);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .fact-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 209, 102, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .fact-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(255, 209, 102, 0.2);
+        }
+
+        .fact-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .fact-card h3 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .fact-value {
+            font-size: 1.5rem;
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .fact-desc {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Characteristics Section */
+        .characteristics {
+            padding: 5rem 0;
+        }
+
+        .char-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .char-text h3 {
+            color: var(--secondary);
+            margin: 2rem 0 1rem 0;
+            font-size: 1.5rem;
+        }
+
+        .char-text h3:first-child {
+            margin-top: 0;
+        }
+
+        .char-text p {
+            margin-bottom: 1.5rem;
+            color: var(--gray);
+            line-height: 1.8;
+        }
+
+        .data-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 166, 46, 0.2);
+        }
+
+        .data-card h4 {
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-size: 1.3rem;
+        }
+
+        .data-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .data-item:last-child {
+            border-bottom: none;
+        }
+
+        .data-item span:first-child {
+            color: var(--gray);
+        }
+
+        .data-item span:last-child {
+            color: var(--light);
+            font-weight: 500;
+        }
+
+        /* Structure Section */
+        .structure {
+            padding: 5rem 0;
+            background: rgba(10, 10, 26, 0.5);
+        }
+
+        .structure-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .stellar-layers {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .layer {
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .layer.core {
+            top: 0;
+            left: 25%;
+            right: 25%;
+            bottom: 75%;
+            background: linear-gradient(to bottom, #ff8e53, #e55a2b);
+            border-radius: 50% 50% 0 0;
+        }
+
+        .layer.radiative {
+            top: 25%;
+            left: 15%;
+            right: 15%;
+            bottom: 50%;
+            background: linear-gradient(to bottom, #ffa76c, #ff8e53);
+        }
+
+        .layer.convective {
+            top: 50%;
+            left: 10%;
+            right: 10%;
+            bottom: 25%;
+            background: linear-gradient(to bottom, #ffc094, #ffa76c);
+        }
+
+        .layer.photosphere {
+            top: 75%;
+            left: 5%;
+            right: 5%;
+            bottom: 0;
+            background: linear-gradient(to bottom, #ffd166, #e6b850);
+            border-radius: 0 0 10px 10px;
+        }
+
+        .layer-label {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .layer p {
+            font-size: 0.8rem;
+            margin: 0;
+            opacity: 0.9;
+        }
+
+        .structure-info h3 {
+            color: var(--secondary);
+            margin: 1.5rem 0 1rem 0;
+        }
+
+        .structure-info h3:first-child {
+            margin-top: 0;
+        }
+
+        .structure-info p {
+            color: var(--gray);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        /* HR Diagram Section */
+        .hr-diagram {
+            padding: 5rem 0;
+        }
+
+        .hr-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: rgba(10, 10, 26, 0.7);
+            border-radius: 20px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 209, 102, 0.3);
+        }
+
+        .diagram-visual {
+            height: 400px;
+            background: linear-gradient(45deg, #1a0b2e, #0a0a1a, #0a1a2e);
+            border-radius: 10px;
+            margin: 2rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .main-sequence {
+            position: absolute;
+            width: 80%;
+            height: 70%;
+            bottom: 10%;
+            left: 10%;
+            border-left: 2px solid var(--primary);
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .ms-line {
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(to right, #ff6b6b, #ffd166, #8fbfff);
+            bottom: 0;
+            left: 0;
+            border-radius: 1px;
+        }
+
+        .star-point {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            transform: translate(-50%, 50%);
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .star-point:hover {
+            transform: translate(-50%, 50%) scale(1.5);
+            box-shadow: 0 0 15px currentColor;
+        }
+
+        .diagram-info {
+            display: none;
+            margin-top: 1rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+
+        .diagram-info.active {
+            display: block;
+        }
+
+        /* Stellar Features Section */
+        .stellar-features {
+            padding: 5rem 0;
+            background: rgba(10, 10, 26, 0.5);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2.5rem 2rem;
+            border-radius: 15px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 209, 102, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(255, 209, 102, 0.2);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .feature-card h3 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        .feature-card p {
+            color: var(--gray);
+            line-height: 1.7;
+        }
+
+        /* Examples Section */
+        .examples {
+            padding: 5rem 0;
+            background: rgba(10, 10, 26, 0.5);
+        }
+
+        .examples-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .example-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 209, 102, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .example-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .example-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .example-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .example-card:hover .example-image img {
+            transform: scale(1.1);
+        }
+
+        .example-content {
+            padding: 1.5rem;
+        }
+
+        .example-card h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.4rem;
+        }
+
+        .example-type {
+            color: var(--secondary);
+            font-family: 'Orbitron', sans-serif;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .example-desc {
+            color: var(--gray);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .example-specs {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .example-specs span {
+            background: rgba(255, 209, 102, 0.1);
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            color: var(--light);
+        }
+
+        /* Timeline Section */
+        .timeline-section {
+            padding: 5rem 0;
+            background: rgba(10, 10, 26, 0.5);
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+            border-radius: 10px;
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+
+        .timeline-content {
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 209, 102, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-5px);
+        }
+
+        .timeline-content h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-content p {
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--secondary);
+            border: 4px solid var(--primary);
+            top: 20px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .timeline-item:nth-child(odd)::after {
+            right: -10px;
+        }
+
+        .timeline-item:nth-child(even)::after {
+            left: -10px;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--darker);
+            padding: 3rem 0 1rem;
+            border-top: 1px solid rgba(255, 209, 102, 0.3);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .footer-section h4 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        .footer-section p {
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section ul li a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section ul li a:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Scroll Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background-color: var(--dark);
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
+                padding: 2rem 0;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .star-container {
+                width: 300px;
+                height: 300px;
+            }
+
+            .star-3d {
+                width: 200px;
+                height: 200px;
+            }
+
+            .info-panel {
+                width: 250px;
+            }
+
+            .panel-1, .panel-2, .panel-3 {
+                position: static;
+                margin: 1rem auto;
+            }
+
+            .info-panels {
+                position: static;
+                height: auto;
+            }
+
+            .char-content,
+            .structure-content {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline::after {
+                left: 31px;
+            }
+
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+
+            .timeline-item::after {
+                left: 21px;
+            }
+
+            .timeline-item:nth-child(odd)::after {
+                right: auto;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .stellar-layers {
+                height: 300px;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .diagram-visual {
+                height: 300px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .star-container {
+                width: 250px;
+                height: 250px;
+            }
+
+            .star-3d {
+                width: 150px;
+                height: 150px;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .stellar-layers {
+                height: 250px;
+            }
+
+            .diagram-visual {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Space Background Canvas -->
+    <canvas id="space-canvas"></canvas>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h1>MAIN SEQUENCE STARS</h1>
+                <span>Interactive Space Explorer</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#overview" class="nav-link">Overview</a></li>
+                <li><a href="#characteristics" class="nav-link">Characteristics</a></li>
+                <li><a href="#structure" class="nav-link">Structure</a></li>
+                <li><a href="#hr-diagram" class="nav-link">HR Diagram</a></li>
+                <li><a href="#examples" class="nav-link">Examples</a></li>
+                <li><a href="#timeline" class="nav-link">Evolution</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with 3D Main Sequence Star -->
+    <section class="hero">
+        <div class="star-container">
+            <div class="star-3d" id="interactive-star"></div>
+            <div class="star-info">
+                <h2>Main Sequence Star</h2>
+                <p>Hydrogen Fusion Phase | Stable Energy Production</p>
+            </div>
+        </div>
+
+        <!-- Floating Info Panels -->
+        <div class="info-panels">
+            <div class="info-panel panel-1">
+                <h3>Hydrogen Fusion</h3>
+                <p>Main sequence stars generate energy through nuclear fusion of hydrogen into helium in their cores.</p>
+                <p class="value">Proton-Proton Chain</p>
+                <p>This is the primary fusion process for stars like our Sun.</p>
+            </div>
+            <div class="info-panel panel-2">
+                <h3>Hydrostatic Equilibrium</h3>
+                <p>These stars maintain a perfect balance between</p>
+                <p class="value">Gravity vs. Radiation Pressure</p>
+                <p>This equilibrium keeps the star stable for millions to billions of years.</p>
+            </div>
+            <div class="info-panel panel-3">
+                <h3>Mass-Luminosity Relation</h3>
+                <p>A star's luminosity is proportional to its mass raised to approximately the 3.5 power.</p>
+                <p class="value">L ∝ M³·⁵</p>
+                <p>More massive stars are much brighter but have shorter lifetimes.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Facts Section -->
+    <section class="quick-facts" id="overview">
+        <div class="container">
+            <h2 class="section-title">Main Sequence Quick Facts</h2>
+            <div class="facts-grid">
+                <div class="fact-card">
+                    <div class="fact-icon"><i class="fas fa-fire"></i></div>
+                    <h3>Energy Source</h3>
+                    <p class="fact-value">Hydrogen Fusion</p>
+                    <p class="fact-desc">Stable nuclear fusion in core</p>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-icon"><i class="fas fa-balance-scale"></i></div>
+                    <h3>Equilibrium</h3>
+                    <p class="fact-value">Hydrostatic Balance</p>
+                    <p class="fact-desc">Gravity vs. radiation pressure</p>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-icon"><i class="fas fa-hourglass-half"></i></div>
+                    <h3>Lifespan</h3>
+                    <p class="fact-value">Millions to Billions of Years</p>
+                    <p class="fact-desc">Depends on stellar mass</p>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>Mass-Luminosity</h3>
+                    <p class="fact-value">L ∝ M³·⁵</p>
+                    <p class="fact-desc">Brighter stars have shorter lives</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Characteristics Section -->
+    <section class="characteristics" id="characteristics">
+        <div class="container">
+            <h2 class="section-title">Main Sequence Characteristics</h2>
+            <div class="char-content">
+                <div class="char-text">
+                    <h3>Stable Phase of Stellar Evolution</h3>
+                    <p>Main sequence stars represent the longest and most stable phase in a star's life cycle. During this period, stars fuse hydrogen into helium in their cores, maintaining a delicate balance between gravitational collapse and radiation pressure. This equilibrium allows stars to maintain relatively constant size and luminosity for extended periods.</p>
+                    
+                    <h3>Mass Determines Everything</h3>
+                    <p>A star's mass is the primary factor determining its main sequence characteristics - including temperature, luminosity, size, and lifespan. Low-mass red dwarfs can remain on the main sequence for trillions of years, while massive O-type stars exhaust their fuel in just a few million years.</p>
+                    
+                    <h3>Spectral Classification</h3>
+                    <p>Main sequence stars are classified by temperature and spectral features using the Morgan-Keenan system: O, B, A, F, G, K, M (from hottest to coolest). Our Sun is a G-type main sequence star, positioned in the middle of this sequence.</p>
+                </div>
+                <div class="char-visual">
+                    <div class="data-card">
+                        <h4>Main Sequence Data</h4>
+                        <div class="data-item">
+                            <span>Temperature Range:</span>
+                            <span>2,500-50,000 K</span>
+                        </div>
+                        <div class="data-item">
+                            <span>Luminosity Range:</span>
+                            <span>0.0001-1,000,000 L☉</span>
+                        </div>
+                        <div class="data-item">
+                            <span>Mass Range:</span>
+                            <span>0.08-150 M☉</span>
+                        </div>
+                        <div class="data-item">
+                            <span>Radius Range:</span>
+                            <span>0.1-20 R☉</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Structure Section -->
+    <section class="structure" id="structure">
+        <div class="container">
+            <h2 class="section-title">Internal Structure & Fusion</h2>
+            <div class="structure-content">
+                <div class="structure-image">
+                    <div class="stellar-layers">
+                        <div class="layer core">
+                            <div class="layer-label">Core</div>
+                            <p>Hydrogen fusion via proton-proton chain or CNO cycle</p>
+                        </div>
+                        <div class="layer radiative">
+                            <div class="layer-label">Radiative Zone</div>
+                            <p>Energy transport via radiation</p>
+                        </div>
+                        <div class="layer convective">
+                            <div class="layer-label">Convective Zone</div>
+                            <p>Outer layer with convection currents</p>
+                        </div>
+                        <div class="layer photosphere">
+                            <div class="layer-label">Photosphere</div>
+                            <p>Visible surface emitting stellar radiation</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="structure-info">
+                    <h3>Core Fusion Processes</h3>
+                    <p>Main sequence stars generate energy through nuclear fusion in their cores. Lower-mass stars like our Sun primarily use the proton-proton chain, while more massive stars (above ~1.3 solar masses) utilize the more efficient CNO cycle, which uses carbon, nitrogen, and oxygen as catalysts.</p>
+                    
+                    <h3>Energy Transport</h3>
+                    <p>Energy generated in the core travels outward through the star via two main mechanisms: radiation (photons bouncing between atoms) and convection (bulk movement of plasma). The balance between these mechanisms depends on the star's mass and determines its internal structure.</p>
+                    
+                    <h3>Hydrostatic Equilibrium</h3>
+                    <p>Main sequence stars maintain a stable size through hydrostatic equilibrium - the outward pressure from fusion reactions exactly balances the inward pull of gravity. This equilibrium allows stars to remain stable for long periods while steadily consuming their hydrogen fuel.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HR Diagram Section -->
+    <section class="hr-diagram" id="hr-diagram">
+        <div class="container">
+            <h2 class="section-title">Hertzsprung-Russell Diagram</h2>
+            <div class="hr-container">
+                <h3>The Main Sequence on the HR Diagram</h3>
+                <p>The Hertzsprung-Russell diagram plots stars according to their luminosity and temperature, revealing distinct groupings. The main sequence appears as a diagonal band running from hot, luminous stars in the upper left to cool, dim stars in the lower right.</p>
+                
+                <p>Click on the star points to learn more about different types of main sequence stars:</p>
+                
+                <div class="diagram-visual">
+                    <div class="main-sequence">
+                        <div class="ms-line"></div>
+                        <!-- O-type star -->
+                        <div class="star-point" style="left: 85%; bottom: 85%; background: #8fbfff;" data-info="o-type"></div>
+                        <!-- B-type star -->
+                        <div class="star-point" style="left: 75%; bottom: 70%; background: #a8c7ff;" data-info="b-type"></div>
+                        <!-- A-type star -->
+                        <div class="star-point" style="left: 65%; bottom: 50%; background: #c2d7ff;" data-info="a-type"></div>
+                        <!-- F-type star -->
+                        <div class="star-point" style="left: 55%; bottom: 30%; background: #dbe7ff;" data-info="f-type"></div>
+                        <!-- G-type star (Sun) -->
+                        <div class="star-point" style="left: 45%; bottom: 15%; background: #ffd166;" data-info="g-type"></div>
+                        <!-- K-type star -->
+                        <div class="star-point" style="left: 35%; bottom: 8%; background: #ffb347;" data-info="k-type"></div>
+                        <!-- M-type star -->
+                        <div class="star-point" style="left: 25%; bottom: 3%; background: #ff6b6b;" data-info="m-type"></div>
+                    </div>
+                </div>
+                
+                <div class="diagram-info" id="o-type-info">
+                    <h3>O-Type Stars</h3>
+                    <p>Massive, hot blue stars with temperatures over 30,000K. They have short main sequence lifetimes of only a few million years due to rapid fuel consumption. These stars dominate their galactic environments through intense UV radiation and powerful stellar winds.</p>
+                </div>
+                
+                <div class="diagram-info" id="b-type-info">
+                    <h3>B-Type Stars</h3>
+                    <p>Hot blue-white stars with temperatures between 10,000-30,000K. They have moderate masses and lifetimes of tens to hundreds of million years. Many bright stars in the night sky, like Rigel, are B-type main sequence stars.</p>
+                </div>
+                
+                <div class="diagram-info" id="a-type-info">
+                    <h3>A-Type Stars</h3>
+                    <p>White stars with temperatures around 7,500-10,000K. They have masses of about 1.5-3 solar masses and main sequence lifetimes of hundreds of million to a billion years. Sirius, the brightest star in the night sky, is an A-type main sequence star.</p>
+                </div>
+                
+                <div class="diagram-info" id="f-type-info">
+                    <h3>F-Type Stars</h3>
+                    <p>Yellow-white stars with temperatures of 6,000-7,500K. Slightly more massive and hotter than the Sun, they have main sequence lifetimes of 2-5 billion years. Procyon is a well-known F-type main sequence star.</p>
+                </div>
+                
+                <div class="diagram-info" id="g-type-info">
+                    <h3>G-Type Stars</h3>
+                    <p>Yellow stars like our Sun, with temperatures of 5,200-6,000K. They have masses of 0.8-1.1 solar masses and main sequence lifetimes of about 10 billion years. These stars are prime candidates in the search for habitable planets.</p>
+                </div>
+                
+                <div class="diagram-info" id="k-type-info">
+                    <h3>K-Type Stars</h3>
+                    <p>Orange stars with temperatures of 3,700-5,200K. They are less massive than the Sun but have longer main sequence lifetimes of 15-30 billion years. Alpha Centauri B is a prominent K-type main sequence star.</p>
+                </div>
+                
+                <div class="diagram-info" id="m-type-info">
+                    <h3>M-Type Stars</h3>
+                    <p>Red dwarfs with temperatures below 3,700K. These are the most common stars in the universe, with masses of 0.08-0.5 solar masses. They have extremely long main sequence lifetimes of trillions of years, far longer than the current age of the universe.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stellar Features Section -->
+    <section class="stellar-features">
+        <div class="container">
+            <h2 class="section-title">Key Stellar Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h3>Habitable Zones</h3>
+                    <p>Main sequence stars of appropriate temperature and stability can host habitable zones where liquid water could exist on planetary surfaces, making them prime targets in the search for life.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-magnet"></i>
+                    </div>
+                    <h3>Stellar Activity</h3>
+                    <p>Main sequence stars exhibit various levels of magnetic activity, including sunspots, flares, and stellar winds. This activity typically follows cycles, with the Sun's 11-year cycle being the most well-studied example.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-atom"></i>
+                    </div>
+                    <h3>Nuclear Fusion</h3>
+                    <p>The defining characteristic of main sequence stars is stable hydrogen fusion in their cores. This process converts mass to energy according to E=mc², providing the radiation that makes stars shine.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-satellite"></i>
+                    </div>
+                    <h3>Planet Hosts</h3>
+                    <p>Most known exoplanets orbit main sequence stars, with planetary systems showing incredible diversity. The stability of main sequence stars provides environments where planetary systems can develop and potentially host life.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Examples Section -->
+    <section class="examples" id="examples">
+        <div class="container">
+            <h2 class="section-title">Famous Main Sequence Stars</h2>
+            <div class="examples-grid">
+                <div class="example-card">
+                    <div class="example-image">
+                        <img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Sun">
+                    </div>
+                    <div class="example-content">
+                        <h3>The Sun</h3>
+                        <p class="example-type">G2 V</p>
+                        <p class="example-desc">Our home star, a yellow dwarf that has been on the main sequence for about 4.6 billion years. It provides the energy that sustains life on Earth and will remain on the main sequence for another 5 billion years.</p>
+                        <div class="example-specs">
+                            <span>Mass: 1.0 M☉</span>
+                            <span>Temp: 5,772 K</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="example-card">
+                    <div class="example-image">
+                        <img src="https://images.unsplash.com/photo-1465101162946-4377e57745c3?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Sirius">
+                    </div>
+                    <div class="example-content">
+                        <h3>Sirius A</h3>
+                        <p class="example-type">A1 V</p>
+                        <p class="example-desc">The brightest star in the night sky, located in the constellation Canis Major. It's a hot, white main sequence star about twice as massive as the Sun and 25 times more luminous.</p>
+                        <div class="example-specs">
+                            <span>Mass: 2.1 M☉</span>
+                            <span>Temp: 9,940 K</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="example-card">
+                    <div class="example-image">
+                        <img src="https://images.unsplash.com/photo-1446776877081-d282a0f896e2?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Proxima Centauri">
+                    </div>
+                    <div class="example-content">
+                        <h3>Proxima Centauri</h3>
+                        <p class="example-type">M5.5 V</p>
+                        <p class="example-desc">The closest star to the Sun, a red dwarf located just 4.24 light-years away. It hosts at least one planet in its habitable zone and will remain on the main sequence for trillions of years.</p>
+                        <div class="example-specs">
+                            <span>Mass: 0.12 M☉</span>
+                            <span>Temp: 3,050 K</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="timeline-section" id="timeline">
+        <div class="container">
+            <h2 class="section-title">Stellar Evolution Timeline</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Stellar Nebula</h3>
+                        <p>Stars form from the gravitational collapse of dense regions within giant molecular clouds over millions of years.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Protostar Phase</h3>
+                        <p>The collapsing cloud forms a protostar that gradually heats up through gravitational contraction before reaching the main sequence.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Zero-Age Main Sequence</h3>
+                        <p>The star begins sustained hydrogen fusion in its core, marking the start of its main sequence lifetime.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Main Sequence Phase</h3>
+                        <p>The star spends 90% of its life on the main sequence, steadily fusing hydrogen into helium while maintaining hydrostatic equilibrium.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Subgiant Phase</h3>
+                        <p>After hydrogen exhaustion in the core, the star expands and begins hydrogen shell burning around an inert helium core.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Red Giant / Supergiant</h3>
+                        <p>Depending on mass, the star expands dramatically, becoming a red giant (low-mass) or supergiant (high-mass) as it begins helium fusion.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Main Sequence Stars</h3>
+                    <p>The stable phase of stellar evolution where stars spend most of their lives, fusing hydrogen into helium in their cores while maintaining hydrostatic equilibrium.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#overview">Overview</a></li>
+                        <li><a href="#characteristics">Characteristics</a></li>
+                        <li><a href="#structure">Structure</a></li>
+                        <li><a href="#hr-diagram">HR Diagram</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="https://solarsystem.nasa.gov/sun/overview/" target="_blank">NASA Sun</a></li>
+                        <li><a href="https://en.wikipedia.org/wiki/Main_sequence" target="_blank">Wikipedia</a></li>
+                        <li><a href="https://www.eso.org/public/" target="_blank">ESO</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Stellar Explorer. All information sourced from astronomical research and observations.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Space Background with Stars
+        const canvas = document.getElementById('space-canvas');
+        const ctx = canvas.getContext('2d');
+        let stars = [];
+        
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            initStars();
+        }
+        
+        function initStars() {
+            stars = [];
+            const starCount = Math.min(200, Math.floor((canvas.width * canvas.height) / 5000));
+            
+            for (let i = 0; i < starCount; i++) {
+                stars.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    size: Math.random() * 2 + 0.5,
+                    speed: Math.random() * 0.5 + 0.1,
+                    brightness: Math.random() * 0.5 + 0.5
+                });
+            }
+        }
+        
+        function drawStars() {
+            ctx.fillStyle = 'black';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            stars.forEach(star => {
+                ctx.beginPath();
+                ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 255, 255, ${star.brightness})`;
+                ctx.fill();
+                
+                // Move stars for parallax effect
+                star.x -= star.speed;
+                if (star.x < -10) {
+                    star.x = canvas.width + 10;
+                    star.y = Math.random() * canvas.height;
+                }
+            });
+            
+            requestAnimationFrame(drawStars);
+        }
+        
+        // Initialize space background
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+        drawStars();
+
+        // Mobile Navigation Toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+
+        if (hamburger && navMenu) {
+            hamburger.addEventListener('click', () => {
+                hamburger.classList.toggle('active');
+                navMenu.classList.toggle('active');
+            });
+
+            // Close mobile menu when clicking on a link
+            document.querySelectorAll('.nav-link').forEach(n => n.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            }));
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Interactive Star
+        const star = document.getElementById('interactive-star');
+        let isRotating = true;
+
+        if (star) {
+            star.addEventListener('click', () => {
+                if (isRotating) {
+                    star.style.animationPlayState = 'paused';
+                } else {
+                    star.style.animationPlayState = 'running';
+                }
+                isRotating = !isRotating;
+            });
+        }
+
+        // Interactive HR Diagram
+        const starPoints = document.querySelectorAll('.star-point');
+        const diagramInfos = document.querySelectorAll('.diagram-info');
+
+        starPoints.forEach(point => {
+            point.addEventListener('click', () => {
+                const infoType = point.getAttribute('data-info');
+                
+                // Hide all info panels
+                diagramInfos.forEach(info => {
+                    info.classList.remove('active');
+                });
+                
+                // Show the selected info panel
+                document.getElementById(`${infoType}-info`).classList.add('active');
+            });
+        });
+
+        // Parallax effect for floating panels
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const panels = document.querySelectorAll('.info-panel');
+            
+            panels.forEach((panel, index) => {
+                const speed = 0.1 + (index * 0.05);
+                panel.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections for fade-in animation
+        document.querySelectorAll('section').forEach(section => {
+            section.classList.add('fade-in');
+            observer.observe(section);
+        });
+
+        console.log('Interactive Main Sequence Star Explorer Loaded!');
+    </script>
+</body>
+</html>

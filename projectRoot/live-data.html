@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Data - SolarSphere</title>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/live-data.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="stars" id="stars"></div>
+    <div class="shooting-stars" id="shooting-stars"></div>
+    <div class="data-streams" id="data-streams"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-icon">🌌</span>
+                SolarSphere
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="satellites.html">Satellites</a></li>
+                <li><a href="real-time-tracking.html">Live Tracking</a></li>
+                <li><a href="3d-visualization.html">3D Visualization</a></li>
+                <li><a href="live-data.html" class="active">Live Data</a></li>
+                <li><a href="ai-insights.html">AI Features</a></li>
+            </ul>
+            <a href="index.html" class="cta-button">Open SolarSphere</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <!-- Hero Section -->
+        <section class="data-hero">
+            <div class="hero-content">
+                <h1 class="main-title">
+                    <span class="title-glow">Live Space Data</span>
+                    <span class="title-sub">Real-time Telemetry & Analytics</span>
+                </h1>
+                <p class="hero-description">
+                    Access real-time satellite telemetry, space weather data, and mission analytics. 
+                    Monitor spacecraft health, orbital parameters, and scientific data streams.
+                </p>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <div class="stat-number" id="dataRate">2.5 GB/s</div>
+                        <div class="stat-label">Data Stream</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number" id="activeFeeds">47</div>
+                        <div class="stat-label">Live Feeds</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number" id="updateFreq">100ms</div>
+                        <div class="stat-label">Update Frequency</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="data-flow-animation">
+                    <div class="satellite-node">
+                        <div class="node-icon">🛰️</div>
+                        <div class="node-label">Satellite</div>
+                    </div>
+                    <div class="data-stream"></div>
+                    <div class="ground-station">
+                        <div class="station-icon">📡</div>
+                        <div class="station-label">Ground Station</div>
+                    </div>
+                    <div class="data-center">
+                        <div class="center-icon">💻</div>
+                        <div class="center-label">Data Center</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Live Data Dashboard -->
+        <section class="dashboard-section">
+            <div class="dashboard-header">
+                <h2 class="section-title">Live Data Dashboard</h2>
+                <div class="dashboard-controls">
+                    <div class="time-range">
+                        <label>Time Range:</label>
+                        <select id="timeRangeSelect">
+                            <option value="1h">Last Hour</option>
+                            <option value="6h" selected>Last 6 Hours</option>
+                            <option value="24h">Last 24 Hours</option>
+                            <option value="7d">Last 7 Days</option>
+                        </select>
+                    </div>
+                    <button class="refresh-btn" id="refreshData">
+                        <i class="fas fa-sync-alt"></i>
+                        Refresh Data
+                    </button>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <!-- Telemetry Data -->
+                <div class="data-card large">
+                    <div class="card-header">
+                        <h3>Satellite Telemetry</h3>
+                        <div class="card-actions">
+                            <button class="action-btn" data-action="export">
+                                <i class="fas fa-download"></i>
+                            </button>
+                            <button class="action-btn" data-action="fullscreen">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="telemetry-grid">
+                        <div class="telemetry-item critical">
+                            <div class="telemetry-icon">
+                                <i class="fas fa-temperature-high"></i>
+                            </div>
+                            <div class="telemetry-data">
+                                <div class="data-value">42.7°C</div>
+                                <div class="data-label">Temperature</div>
+                                <div class="data-trend up">+2.3°</div>
+                            </div>
+                        </div>
+                        <div class="telemetry-item">
+                            <div class="telemetry-icon">
+                                <i class="fas fa-battery-half"></i>
+                            </div>
+                            <div class="telemetry-data">
+                                <div class="data-value">78%</div>
+                                <div class="data-label">Battery</div>
+                                <div class="data-trend down">-5%</div>
+                            </div>
+                        </div>
+                        <div class="telemetry-item">
+                            <div class="telemetry-icon">
+                                <i class="fas fa-tachometer-alt"></i>
+                            </div>
+                            <div class="telemetry-data">
+                                <div class="data-value">7.6 km/s</div>
+                                <div class="data-label">Velocity</div>
+                                <div class="data-trend stable">±0.1</div>
+                            </div>
+                        </div>
+                        <div class="telemetry-item">
+                            <div class="telemetry-icon">
+                                <i class="fas fa-satellite-dish"></i>
+                            </div>
+                            <div class="telemetry-data">
+                                <div class="data-value">547 km</div>
+                                <div class="data-label">Altitude</div>
+                                <div class="data-trend stable">±2 km</div>
+                            </div>
+                        </div>
+                        <div class="telemetry-item">
+                            <div class="telemetry-icon">
+                                <i class="fas fa-solar-panel"></i>
+                            </div>
+                            <div class="telemetry-data">
+                                <div class="data-value">2.1 kW</div>
+                                <div class="data-label">Power Gen</div>
+                                <div class="data-trend up">+0.3 kW</div>
+                            </div>
+                        </div>
+                        <div class="telemetry-item warning">
+                            <div class="telemetry-icon">
+                                <i class="fas fa-radiation"></i>
+                            </div>
+                            <div class="telemetry-data">
+                                <div class="data-value">High</div>
+                                <div class="data-label">Radiation</div>
+                                <div class="data-trend up">+15%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Real-time Charts -->
+                <div class="data-card">
+                    <div class="card-header">
+                        <h3>Orbital Parameters</h3>
+                        <div class="card-badge live">LIVE</div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="orbitalChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="data-card">
+                    <div class="card-header">
+                        <h3>Power Consumption</h3>
+                        <div class="card-badge live">LIVE</div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="powerChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Data Streams -->
+                <div class="data-card">
+                    <div class="card-header">
+                        <h3>Data Streams</h3>
+                        <div class="card-badge active">ACTIVE</div>
+                    </div>
+                    <div class="streams-list">
+                        <div class="stream-item">
+                            <div class="stream-info">
+                                <div class="stream-name">Telemetry</div>
+                                <div class="stream-rate">256 kbps</div>
+                            </div>
+                            <div class="stream-status active"></div>
+                        </div>
+                        <div class="stream-item">
+                            <div class="stream-info">
+                                <div class="stream-name">Imagery</div>
+                                <div class="stream-rate">1.2 Mbps</div>
+                            </div>
+                            <div class="stream-status active"></div>
+                        </div>
+                        <div class="stream-item">
+                            <div class="stream-info">
+                                <div class="stream-name">Science Data</div>
+                                <div class="stream-rate">512 kbps</div>
+                            </div>
+                            <div class="stream-status active"></div>
+                        </div>
+                        <div class="stream-item">
+                            <div class="stream-info">
+                                <div class="stream-name">Navigation</div>
+                                <div class="stream-rate">128 kbps</div>
+                            </div>
+                            <div class="stream-status warning"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Space Weather -->
+                <div class="data-card">
+                    <div class="card-header">
+                        <h3>Space Weather</h3>
+                        <div class="card-badge">ALERT</div>
+                    </div>
+                    <div class="weather-data">
+                        <div class="weather-item">
+                            <div class="weather-icon">
+                                <i class="fas fa-sun"></i>
+                            </div>
+                            <div class="weather-info">
+                                <div class="weather-value">Solar Flare: M2.4</div>
+                                <div class="weather-status moderate">Moderate</div>
+                            </div>
+                        </div>
+                        <div class="weather-item">
+                            <div class="weather-icon">
+                                <i class="fas fa-radiation"></i>
+                            </div>
+                            <div class="weather-info">
+                                <div class="weather-value">Radiation: High</div>
+                                <div class="weather-status high">High Risk</div>
+                            </div>
+                        </div>
+                        <div class="weather-item">
+                            <div class="weather-icon">
+                                <i class="fas fa-magnet"></i>
+                            </div>
+                            <div class="weather-info">
+                                <div class="weather-value">Geomagnetic: G1</div>
+                                <div class="weather-status low">Minor Storm</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- System Health -->
+                <div class="data-card">
+                    <div class="card-header">
+                        <h3>System Health</h3>
+                        <div class="card-badge normal">NORMAL</div>
+                    </div>
+                    <div class="health-metrics">
+                        <div class="health-item">
+                            <div class="health-label">Communication</div>
+                            <div class="health-bar">
+                                <div class="health-progress" style="width: 92%"></div>
+                            </div>
+                            <div class="health-value">92%</div>
+                        </div>
+                        <div class="health-item">
+                            <div class="health-label">Power Systems</div>
+                            <div class="health-bar">
+                                <div class="health-progress" style="width: 87%"></div>
+                            </div>
+                            <div class="health-value">87%</div>
+                        </div>
+                        <div class="health-item">
+                            <div class="health-label">Propulsion</div>
+                            <div class="health-bar">
+                                <div class="health-progress" style="width: 95%"></div>
+                            </div>
+                            <div class="health-value">95%</div>
+                        </div>
+                        <div class="health-item">
+                            <div class="health-label">Payload</div>
+                            <div class="health-bar">
+                                <div class="health-progress" style="width: 98%"></div>
+                            </div>
+                            <div class="health-value">98%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Anomaly Detection -->
+                <div class="data-card">
+                    <div class="card-header">
+                        <h3>Anomaly Detection</h3>
+                        <div class="card-badge ai">AI POWERED</div>
+                    </div>
+                    <div class="anomaly-list">
+                        <div class="anomaly-item">
+                            <div class="anomaly-icon">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="anomaly-details">
+                                <div class="anomaly-title">Temperature Spike</div>
+                                <div class="anomaly-description">Module 4B exceeded threshold</div>
+                                <div class="anomaly-time">2 minutes ago</div>
+                            </div>
+                            <div class="anomaly-severity high">HIGH</div>
+                        </div>
+                        <div class="anomaly-item">
+                            <div class="anomaly-icon">
+                                <i class="fas fa-info-circle"></i>
+                            </div>
+                            <div class="anomaly-details">
+                                <div class="anomaly-title">Signal Degradation</div>
+                                <div class="anomaly-description">Minor signal quality drop</div>
+                                <div class="anomaly-time">15 minutes ago</div>
+                            </div>
+                            <div class="anomaly-severity medium">MEDIUM</div>
+                        </div>
+                        <div class="anomaly-item">
+                            <div class="anomaly-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="anomaly-details">
+                                <div class="anomaly-title">Memory Usage</div>
+                                <div class="anomaly-description">Returned to normal levels</div>
+                                <div class="anomaly-time">1 hour ago</div>
+                            </div>
+                            <div class="anomaly-severity resolved">RESOLVED</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Satellite Selection -->
+        <section class="satellite-section">
+            <h2 class="section-title">Select Satellite</h2>
+            <div class="satellite-tabs">
+                <div class="satellite-tab active" data-satellite="hubble">
+                    <div class="tab-icon">🔭</div>
+                    <div class="tab-name">Hubble</div>
+                    <div class="tab-status active"></div>
+                </div>
+                <div class="satellite-tab" data-satellite="iss">
+                    <div class="tab-icon">🛰️</div>
+                    <div class="tab-name">ISS</div>
+                    <div class="tab-status active"></div>
+                </div>
+                <div class="satellite-tab" data-satellite="james-webb">
+                    <div class="tab-icon">🌟</div>
+                    <div class="tab-name">James Webb</div>
+                    <div class="tab-status active"></div>
+                </div>
+                <div class="satellite-tab" data-satellite="gps">
+                    <div class="tab-icon">📡</div>
+                    <div class="tab-name">GPS</div>
+                    <div class="tab-status warning"></div>
+                </div>
+                <div class="satellite-tab" data-satellite="landsat">
+                    <div class="tab-icon">🌍</div>
+                    <div class="tab-name">Landsat</div>
+                    <div class="tab-status active"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Historical Data -->
+        <section class="historical-section">
+            <h2 class="section-title">Historical Data Analysis</h2>
+            <div class="historical-grid">
+                <div class="data-card large">
+                    <div class="card-header">
+                        <h3>Performance Trends</h3>
+                        <div class="time-filter">
+                            <select id="trendTimeRange">
+                                <option value="7d">7 Days</option>
+                                <option value="30d" selected>30 Days</option>
+                                <option value="90d">90 Days</option>
+                                <option value="1y">1 Year</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="chart-container large">
+                        <canvas id="performanceChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="data-card">
+                    <div class="card-header">
+                        <h3>Data Volume</h3>
+                        <div class="data-stats">
+                            <div class="stat">2.4 TB Total</div>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="volumeChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Data Export -->
+        <section class="export-section">
+            <h2 class="section-title">Data Export & API</h2>
+            <div class="export-options">
+                <div class="export-card">
+                    <div class="export-icon">
+                        <i class="fas fa-file-csv"></i>
+                    </div>
+                    <h3>CSV Export</h3>
+                    <p>Download telemetry data in CSV format for analysis in Excel or other tools.</p>
+                    <button class="export-btn">
+                        <i class="fas fa-download"></i>
+                        Export CSV
+                    </button>
+                </div>
+                <div class="export-card">
+                    <div class="export-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3>API Access</h3>
+                    <p>Access real-time data through our REST API with comprehensive documentation.</p>
+                    <button class="export-btn">
+                        <i class="fas fa-key"></i>
+                        API Docs
+                    </button>
+                </div>
+                <div class="export-card">
+                    <div class="export-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Live Feed</h3>
+                    <p>Subscribe to live data streams for real-time monitoring and applications.</p>
+                    <button class="export-btn">
+                        <i class="fas fa-rss"></i>
+                        Subscribe
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="logo-icon">🌌</span>
+                    <h3>SolarSphere</h3>
+                    <p>Real-time Space Data Platform</p>
+                </div>
+                <div class="footer-links">
+                    <div class="link-group">
+                        <h4>Data Services</h4>
+                        <a href="#">Telemetry</a>
+                        <a href="#">Weather Data</a>
+                        <a href="#">Orbital Data</a>
+                        <a href="#">Science Data</a>
+                    </div>
+                    <div class="link-group">
+                        <h4>Tools</h4>
+                        <a href="#">API Access</a>
+                        <a href="#">Data Export</a>
+                        <a href="#">Analytics</a>
+                        <a href="#">Monitoring</a>
+                    </div>
+                    <div class="link-group">
+                        <h4>Support</h4>
+                        <a href="#">Documentation</a>
+                        <a href="#">Contact</a>
+                        <a href="#">Community</a>
+                        <a href="#">Status</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 SolarSphere • Live data updates every 100ms</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <h3>Loading Live Data</h3>
+            <p>Connecting to data streams...</p>
+        </div>
+    </div>
+
+    <!-- External Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script src="../js/live-data.js"></script>
+</body>
+</html>

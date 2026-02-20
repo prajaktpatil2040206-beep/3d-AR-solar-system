@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Planets - SolarSphere</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/planets.css">
+</head>
+<body>
+  <!-- Animated Background Elements -->
+  <div class="background-elements">
+    <div class="floating-orb orb-1"></div>
+    <div class="floating-orb orb-2"></div>
+    <div class="floating-orb orb-3"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="brand">
+      <i class="fas fa-globe-americas"></i>
+      <span>SolarSphere</span>
+    </div>
+    <nav class="main-nav">
+      <a href="index.html" class="nav-link">
+        <i class="fas fa-cube"></i>
+        <span>3D View</span>
+      </a>
+      <a href="home.html" class="nav-link">
+        <i class="fas fa-home"></i>
+        <span>Home</span>
+      </a>
+      <a href="space.html" class="nav-link">
+        <i class="fas fa-star"></i>
+        <span>Space</span>
+      </a>
+    </nav>
+    <div class="header-actions">
+      <button class="theme-toggle" id="themeToggle">
+        <i class="fas fa-moon"></i>
+      </button>
+    </div>
+  </header>
+
+  <main class="content">
+    <div class="hero-section">
+      <h1 class="page-title">
+        <span class="title-glow">Explore Our Solar System</span>
+      </h1>
+      <p class="page-subtitle">Journey through our cosmic neighborhood and discover the wonders of each celestial body</p>
+      <div class="search-bar">
+        <i class="fas fa-search"></i>
+        <input type="text" id="planetSearch" placeholder="Search celestial bodies...">
+      </div>
+    </div>
+
+    <!-- Statistics Bar -->
+    <div class="stats-bar">
+      <div class="stat-item">
+        <div class="stat-number" id="totalCelestial">10</div>
+        <div class="stat-label">Celestial Bodies</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">1</div>
+        <div class="stat-label">Star</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">8</div>
+        <div class="stat-label">Planets</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">1</div>
+        <div class="stat-label">Moon</div>
+      </div>
+    </div>
+
+    <!-- Planet Cards -->
+    <section id="planetGrid" class="planet-grid">
+      <!-- Cards will be injected from planets.js -->
+    </section>
+
+    <!-- Loading State -->
+    <div id="loadingState" class="loading-state">
+      <div class="spinner"></div>
+      <p>Loading celestial bodies...</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <div class="footer-brand">
+          <i class="fas fa-globe-americas"></i>
+          SolarSphere
+        </div>
+        <p>Exploring the wonders of our solar system</p>
+      </div>
+      <div class="footer-section">
+        <div class="footer-links">
+          <a href="home.html" class="footer-link">
+            <i class="fas fa-arrow-left"></i>
+            Back to Home
+          </a>
+          <a href="#" class="footer-link">
+            <i class="fas fa-info-circle"></i>
+            About
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>&copy; 2025 SolarSphere. All rights reserved.</div>
+      <div class="footer-social">
+        <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+        <a href="#" class="social-link"><i class="fab fa-discord"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <canvas id="starCanvas"></canvas>
+
+  <script src="../js/planets.js"></script>
+  <script src="../js/star.js"></script>
+</body>
+</html>

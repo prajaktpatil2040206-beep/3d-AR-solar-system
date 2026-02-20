@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LunarSphere - Lunar Eclipse Explorer</title>
+    <link rel="stylesheet" href="../css/lunarE.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Star Background -->
+    <div class="stars" id="stars"></div>
+    
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-moon"></i>
+                LunarSphere
+            </div>
+            <div class="nav-menu">
+                <a href="../projectRoot/eclipse.html" class="nav-link active"><i class="fas fa-home"></i> Home</a>
+                <a href="#eclipse-types" class="nav-link"><i class="fas fa-moon"></i> Eclipse Types</a>
+                <a href="#3d-viewer" class="nav-link"><i class="fas fa-cube"></i> 3D Viewer</a>
+                <a href="#resources" class="nav-link"><i class="fas fa-book"></i> Resources</a>
+                <a href="../projectroot/solarE.html" class="nav-link"><i class="fas fa-sun"></i> Solar Eclipses</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">
+                        <span class="gradient-text">Lunar Sphere</span><br>
+                        <span class="hero-subtitle">Lunar Eclipse Explorer</span>
+                    </h1>
+                    <p class="hero-description">
+                        Discover the mesmerizing world of lunar eclipses through interactive 3D visualizations, 
+                        detailed explanations, and stunning celestial phenomena.
+                    </p>
+                    <div class="hero-buttons">
+                        <button class="btn-primary" onclick="scrollToSection('eclipse-types')">
+                            <i class="fas fa-rocket"></i> Explore Eclipses
+                        </button>
+                        <button class="btn-secondary" onclick="scrollToSection('3d-viewer')">
+                            <i class="fas fa-cube"></i> 3D Viewer
+                        </button>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <div class="stat-number">3</div>
+                            <div class="stat-label">Eclipse Types</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">100%</div>
+                            <div class="stat-label">Safe Viewing</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">🌎</div>
+                            <div class="stat-label">Global Visibility</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="eclipse-animation">
+                        <div class="earth"></div>
+                        <div class="moon"></div>
+                        <div class="shadow"></div>
+                        <div class="glow-effect"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Eclipse Types Section -->
+    <section id="eclipse-types" class="eclipse-types-section">
+        <div class="container">
+            <h2 class="section-title">Explore Lunar Eclipses</h2>
+            <p class="section-subtitle">Choose a lunar eclipse type to see amazing visuals and 3D experiences</p>
+            
+            <div class="eclipse-cards">
+                <div class="eclipse-card" data-type="total">
+                    <div class="card-icon">
+                        <i class="fas fa-moon"></i>
+                        <i class="fas fa-globe overlay-icon"></i>
+                    </div>
+                    <h3>Total Lunar Eclipse</h3>
+                    <p>Witness the Moon completely immersed in Earth's shadow, creating the spectacular Blood Moon</p>
+                    <div class="card-features">
+                        <span><i class="fas fa-tint"></i> Blood Moon</span>
+                        <span><i class="fas fa-clock"></i> 1-2 hours</span>
+                    </div>
+                    <a href="../projectRoot/total-lunarE.html" class="card-btn">
+                        Explore <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                
+                <div class="eclipse-card" data-type="partial">
+                    <div class="card-icon">
+                        <i class="fas fa-moon"></i>
+                        <i class="fas fa-globe-americas overlay-icon partial"></i>
+                    </div>
+                    <h3>Partial Lunar Eclipse</h3>
+                    <p>Observe as Earth's shadow covers only a portion of the Moon's surface</p>
+                    <div class="card-features">
+                        <span><i class="fas fa-eye"></i> Safe Viewing</span>
+                        <span><i class="fas fa-globe"></i> Wide Visibility</span>
+                    </div>
+                    <a href="../projectRoot/partial-lunarE.html" class="card-btn">
+                        Explore <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                
+                <div class="eclipse-card" data-type="penumbral">
+                    <div class="card-icon">
+                        <i class="fas fa-moon"></i>
+                        <i class="fas fa-cloud overlay-icon"></i>
+                    </div>
+                    <h3>Penumbral Lunar Eclipse</h3>
+                    <p>Experience the subtle shading as the Moon passes through Earth's outer shadow</p>
+                    <div class="card-features">
+                        <span><i class="fas fa-cloud"></i> Subtle Effect</span>
+                        <span><i class="fas fa-hourglass"></i> Long Duration</span>
+                    </div>
+                    <a href="../projectRoot/pernumbral-lunarE.html" class="card-btn">
+                        Explore <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3D Viewer Section -->
+    <section id="3d-viewer" class="viewer-section">
+        <div class="container">
+            <h2 class="section-title">Interactive 3D Lunar Eclipse Explorer</h2>
+            <p class="section-subtitle">Select any lunar eclipse type to view amazing 3D visuals and simulations</p>
+            
+            <div class="viewer-container">
+                <div class="viewer-controls">
+                    <div class="control-group">
+                        <h4><i class="fas fa-cog"></i> Eclipse Type</h4>
+                        <select id="eclipse-type-select" class="control-select">
+                            <option value="total">Total Lunar Eclipse</option>
+                            <option value="partial">Partial Lunar Eclipse</option>
+                            <option value="penumbral">Penumbral Lunar Eclipse</option>
+                        </select>
+                    </div>
+                    
+                    <div class="control-group">
+                        <h4><i class="fas fa-camera"></i> View Angle</h4>
+                        <div class="view-buttons">
+                            <button class="view-btn active" data-view="earth">
+                                <i class="fas fa-globe-americas"></i> Earth
+                            </button>
+                            <button class="view-btn" data-view="space">
+                                <i class="fas fa-satellite"></i> Space
+                            </button>
+                            <button class="view-btn" data-view="moon">
+                                <i class="fas fa-moon"></i> Moon
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="control-group">
+                        <h4><i class="fas fa-play-circle"></i> Animation</h4>
+                        <div class="animation-controls">
+                            <button class="anim-btn" id="play-anim">
+                                <i class="fas fa-play"></i> Play
+                            </button>
+                            <button class="anim-btn" id="pause-anim">
+                                <i class="fas fa-pause"></i> Pause
+                            </button>
+                            <button class="anim-btn" id="reset-anim">
+                                <i class="fas fa-redo"></i> Reset
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <h4><i class="fas fa-tachometer-alt"></i> Speed</h4>
+                        <input type="range" id="speedControl" min="1" max="10" value="5" class="speed-slider">
+                    </div>
+
+                    <div class="control-group">
+                        <h4><i class="fas fa-palette"></i> Moon Phase</h4>
+                        <select id="moon-phase" class="control-select">
+                            <option value="full">Full Moon</option>
+                            <option value="waning">Waning Gibbous</option>
+                            <option value="waxing">Waxing Gibbous</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="viewer-display">
+                    <div id="3d-scene" class="three-scene">
+                        <div class="scene-placeholder">
+                            <div class="celestial-demo">
+                                <div class="demo-earth"></div>
+                                <div class="demo-moon"></div>
+                                <div class="demo-shadow"></div>
+                                <div class="demo-orbit"></div>
+                            </div>
+                            <p><i class="fas fa-sync-alt fa-spin"></i> 3D Visualization Loading...</p>
+                        </div>
+                    </div>
+                    <div class="viewer-info">
+                        <h4 id="viewer-title">
+                            <i class="fas fa-info-circle"></i> Lunar Eclipse Information
+                        </h4>
+                        <p id="viewer-description">Select a lunar eclipse type to view detailed information and 3D visualization.</p>
+                        <div class="viewer-stats">
+                            <div class="viewer-stat">
+                                <i class="fas fa-clock"></i>
+                                <span>Duration: <strong id="duration">-</strong></span>
+                            </div>
+                            <div class="viewer-stat">
+                                <i class="fas fa-eye"></i>
+                                <span>Visibility: <strong id="visibility">-</strong></span>
+                            </div>
+                            <div class="viewer-stat">
+                                <i class="fas fa-calendar"></i>
+                                <span>Next: <strong id="next-eclipse">-</strong></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources Section -->
+    <section id="resources" class="resources-section">
+        <div class="container">
+            <h2 class="section-title">Lunar Eclipse Resources</h2>
+            <p class="section-subtitle">Expand your knowledge with these trusted astronomy resources</p>
+            
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <div class="resource-icon">
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <h3>NASA Lunar Eclipses</h3>
+                    <p>Official NASA lunar eclipse predictions, maps, and scientific data</p>
+                    <a href="https://eclipse.gsfc.nasa.gov/lunar.html" target="_blank" class="resource-link">
+                        Visit Site <i class="fas fa-external-link-alt"></i>
+                    </a>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3>Time and Date</h3>
+                    <p>Lunar eclipse timings, live streams, and local visibility information</p>
+                    <a href="https://www.timeanddate.com/eclipse/lunar.html" target="_blank" class="resource-link">
+                        Visit Site <i class="fas fa-external-link-alt"></i>
+                    </a>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-icon">
+                        <i class="fas fa-moon"></i>
+                    </div>
+                    <h3>Lunar Phases</h3>
+                    <p>Complete lunar phase calendar and moonrise/moonset times</p>
+                    <a href="https://www.moonconnection.com/" target="_blank" class="resource-link">
+                        Visit Site <i class="fas fa-external-link-alt"></i>
+                    </a>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3>Eclipse Videos</h3>
+                    <p>Collection of stunning lunar eclipse footage and documentaries</p>
+                    <a href="https://www.youtube.com/results?search_query=lunar+eclipse" target="_blank" class="resource-link">
+                        Watch Now <i class="fas fa-external-link-alt"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-moon"></i>
+                    LunarSphere
+                </div>
+                <p class="footer-text">
+                    © 2024 LunarSphere | Lunar Eclipse Explorer<br>
+                    Exploring the wonders of our night sky through interactive education
+                </p>
+                <div class="footer-links">
+                    <a href="#privacy">Privacy Policy</a>
+                    <a href="#terms">Terms of Service</a>
+                    <a href="mailto:contact@lunarsphere.com">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="../js/lunarE.js"></script>
+</body>
+</html>

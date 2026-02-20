@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>SolarSphere — Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/home.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">🌌 <span>SolarSphere</span></div>
+    <nav class="main-nav">
+      <a href="home.html">Home</a>
+      <a href="#features">Features</a>
+      <a href="#topics">Topics</a>
+       <a href="https://solar-system-ar-application.vercel.app/">AR</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Stars background -->
+  <canvas id="starCanvas"></canvas>
+
+  <!-- Hero Section -->
+  <main class="hero">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <h1>Explore the Cosmos</h1>
+        <p class="subtitle">Interactive • Smart • Visual</p>
+        <p class="hero-description">A 3D solar system experience combined with live satellite visualisations and AI-driven insights.</p>
+        <div class="cta-row">
+          <button class="primary" id="open-solar">
+            <span class="btn-icon">▶</span>
+            Open SolarSphere
+          </button>
+          <a class="ghost" href="#topics">
+            <span class="btn-icon">🌠</span>
+            Explore Topics
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Features Section -->
+  <section id="features" class="features">
+    <div class="section-header">
+      <h2>Why SolarSphere?</h2>
+      <p>Experience space like never before with our cutting-edge features</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🪐</div>
+        <h3>Immersive 3D</h3>
+        <p>Real-time 3D solar view with planetary orbits and astronaut animation.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📡</div>
+        <h3>Interactive Data</h3>
+        <p>Satellite and mission visuals, plus contextual info cards.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🤖</div>
+        <h3>AI Insights</h3>
+        <p>Smart annotations, auto camera positioning and guided tours.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Topics Section -->
+  <section id="topics" class="topics">
+    <div class="section-header">
+      <h2>Explore Topics</h2>
+      <p>Dive deeper into specific areas of space exploration</p>
+    </div>
+    <div class="topic-grid">
+      <a class="topic" href="../projectRoot/space.html">
+        <div class="topic-icon">🛰️</div>
+        <div class="topic-content">
+          <h4>Space</h4>
+          <p>Planets, stars & science.</p>
+        </div>
+        <div class="topic-arrow">→</div>
+      </a>
+      <a class="topic" href="../projectRoot/satellites.html">
+        <div class="topic-icon">📶</div>
+        <div class="topic-content">
+          <h4>Satellites</h4>
+          <p>Tracking & orbital visualisations.</p>
+        </div>
+        <div class="topic-arrow">→</div>
+      </a>
+      <a class="topic" href="../projectRoot/ai.html">
+        <div class="topic-icon">🧠</div>
+        <div class="topic-content">
+          <h4>AI in Space</h4>
+          <p>Automation, vision & analytics.</p>
+        </div>
+        <div class="topic-arrow">→</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact" class="site-footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <div class="brand">🌌 SolarSphere</div>
+        <p>Built for explorers, by explorers</p>
+      </div>
+      <div class="footer-links">
+        <a href="#">Privacy</a>
+        <a href="#">Docs</a>
+        <a href="#">GitHub</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2025 SolarSphere • Exploring the cosmos together</div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="../js/home.js"></script>
+</body>
+</html>

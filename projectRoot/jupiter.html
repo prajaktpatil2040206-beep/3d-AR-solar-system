@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jupiter - The Giant Planet</title>
+    <link rel="stylesheet" href="../css/jupiter.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Exo+2:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Add Three.js library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.min.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h1>JUPITER</h1>
+                <span>The Giant Planet</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#overview" class="nav-link">Overview</a></li>
+                <li><a href="#characteristics" class="nav-link">Characteristics</a></li>
+                <li><a href="#structure" class="nav-link">Structure</a></li>
+                <li><a href="#atmosphere" class="nav-link">Atmosphere</a></li>
+                <li><a href="#visualization" class="nav-link">3D Visualization</a></li>
+                <li><a href="#exploration" class="nav-link">Exploration</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">JUPITER</h1>
+                <p class="hero-subtitle">King of the Planets</p>
+                <p class="hero-description">
+                    Jupiter is the fifth planet from the Sun and the largest in the Solar System. 
+                    It's a gas giant with a mass one-thousandth that of the Sun, but two-and-a-half times that of all other planets combined.
+                </p>
+                <button class="cta-button">Explore Jupiter</button>
+            </div>
+            <div class="planet-visualization">
+                <div class="planet-container">
+                    <div class="planet" id="jupiter-planet"></div>
+                    <div class="orbit-ring"></div>
+                    <div class="planet-info">
+                        <h3>Jupiter</h3>
+                        <p>Diameter: 139,820 km</p>
+                        <p>Distance from Sun: 778.5M km</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Facts -->
+    <section class="quick-facts" id="overview">
+        <div class="container">
+            <h2 class="section-title">Quick Facts</h2>
+            <div class="facts-grid">
+                <div class="fact-card">
+                    <div class="fact-icon">🪐</div>
+                    <h3>Mass</h3>
+                    <p class="fact-value">1.898 × 10²⁷ kg</p>
+                    <p class="fact-desc">318 Earth masses</p>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-icon">🌡️</div>
+                    <h3>Average Temperature</h3>
+                    <p class="fact-value">-145°C</p>
+                    <p class="fact-desc">Cloud tops</p>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-icon">🛰️</div>
+                    <h3>Known Moons</h3>
+                    <p class="fact-value">95+</p>
+                    <p class="fact-desc">Largest: Ganymede</p>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-icon">🌀</div>
+                    <h3>Rotation Speed</h3>
+                    <p class="fact-value">45,300 km/h</p>
+                    <p class="fact-desc">Fastest rotation</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Physical Characteristics -->
+    <section class="characteristics" id="characteristics">
+        <div class="container">
+            <h2 class="section-title">Physical Characteristics</h2>
+            <div class="char-content">
+                <div class="char-text">
+                    <h3>Orbit and Rotation</h3>
+                    <p>Jupiter orbits the Sun at an average distance of 778.5 million kilometers, taking about 11.86 Earth years to complete one revolution. It has the shortest day of all planets, rotating once every 9 hours and 56 minutes.</p>
+                    
+                    <h3>Great Red Spot</h3>
+                    <p>Jupiter's most famous feature is the Great Red Spot, a persistent high-pressure region producing an anticyclonic storm larger than Earth. This storm has been observed since at least 1830 and possibly since 1665.</p>
+                    
+                    <h3>Magnetic Field</h3>
+                    <p>Jupiter has the strongest magnetic field of any planet in the Solar System, about 20,000 times stronger than Earth's. This creates enormous radiation belts that pose challenges for spacecraft.</p>
+                </div>
+                <div class="char-visual">
+                    <div class="data-card">
+                        <h4>Orbital Data</h4>
+                        <div class="data-item">
+                            <span>Orbital Period:</span>
+                            <span>11.86 years</span>
+                        </div>
+                        <div class="data-item">
+                            <span>Rotation Period:</span>
+                            <span>9h 56m</span>
+                        </div>
+                        <div class="data-item">
+                            <span>Orbital Speed:</span>
+                            <span>13.1 km/s</span>
+                        </div>
+                        <div class="data-item">
+                            <span>Axial Tilt:</span>
+                            <span>3.13°</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Internal Structure -->
+    <section class="structure" id="structure">
+        <div class="container">
+            <h2 class="section-title">Internal Structure</h2>
+            <div class="structure-content">
+                <div class="structure-image">
+                    <img src="../images/jupiter/JupiterInternalStructure.jpg" alt="Jupiter Internal Structure">
+                </div>
+                <div class="structure-info">
+                    <h3>Gas Giant Composition</h3>
+                    <p>Jupiter is primarily composed of hydrogen (90%) and helium (10%), with trace amounts of other elements. It may have a solid core of heavier elements, surrounded by a layer of metallic hydrogen.</p>
+                    
+                    <h3>Layered Atmosphere</h3>
+                    <p>The atmosphere shows distinct cloud layers at different altitudes: ammonia ice clouds at the top, ammonium hydrosulfide clouds in the middle, and water ice clouds at lower levels.</p>
+                    
+                    <h3>Heat Source</h3>
+                    <p>Jupiter radiates more heat than it receives from the Sun, likely due to the Kelvin-Helmholtz mechanism of gradual gravitational contraction or from heat left over from its formation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Atmosphere Section -->
+    <section class="atmosphere" id="atmosphere">
+        <div class="container">
+            <h2 class="section-title">Atmosphere & Storms</h2>
+            <div class="atmosphere-content">
+                <div class="atmosphere-info">
+                    <h3>The Dynamic Atmosphere</h3>
+                    <p>Jupiter's atmosphere features colorful cloud bands and massive storms. The rapid rotation creates strong jet streams that separate the clouds into light zones and dark belts, with the Great Red Spot as the most prominent feature.</p>
+                    
+                    <div class="feature-grid">
+                        <div class="feature">
+                            <h4>Cloud Bands</h4>
+                            <p>Alternating light zones and dark belts created by powerful east-west winds</p>
+                        </div>
+                        <div class="feature">
+                            <h4>Great Red Spot</h4>
+                            <p>Giant storm larger than Earth, rotating counterclockwise for centuries</p>
+                        </div>
+                        <div class="feature">
+                            <h4>Auroras</h4>
+                            <p>Brilliant polar lights thousands of times more powerful than Earth's</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="atmosphere-gallery">
+                    <div class="gallery-item">
+                        <img src="../images/jupiter/JupiterCloudBands.webp" alt="Jupiter Cloud Bands">
+                        <p>Colorful cloud bands and atmospheric features</p>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="../images/jupiter/GreatRedSpot.webp" alt="Great Red Spot">
+                        <p>The Great Red Spot - massive storm system</p>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="../images/jupiter/JupiterAurora.jpeg" alt="Jupiter Aurora">
+                        <p>Polar auroras visible in ultraviolet light</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3D Visualization Section -->
+    <section class="visualization-3d" id="visualization">
+        <div class="container">
+            <h2 class="section-title">3D Jupiter Visualization</h2>
+            <div class="visualization-content">
+                <div class="visualization-info">
+                    <h3>Interactive Jupiter Experience</h3>
+                    <p>Explore the largest planet in our Solar System in stunning 3D! Rotate, zoom, and examine Jupiter's cloud bands, 
+                    Great Red Spot, and atmospheric features using real imagery from space missions.</p>
+                    
+                    <div class="controls-info">
+                        <h4>Controls:</h4>
+                        <div class="control-item">
+                            <span class="control-icon">🖱️</span>
+                            <span>Click & Drag: Rotate view</span>
+                        </div>
+                        <div class="control-item">
+                            <span class="control-icon">🔍</span>
+                            <span>Mouse Wheel: Zoom in/out</span>
+                        </div>
+                        <div class="control-item">
+                            <span class="control-icon">↔️</span>
+                            <span>Right Click & Drag: Pan view</span>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-highlights">
+                        <h4>Features Visible:</h4>
+                        <ul>
+                            <li>Colorful cloud bands and zones</li>
+                            <li>The Great Red Spot storm system</li>
+                            <li>Smaller white ovals and brown barges</li>
+                            <li>Atmospheric turbulence and eddies</li>
+                            <li>Polar regions and auroral ovals</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="visualization-canvas">
+                    <canvas id="jupiter-3d-canvas"></canvas>
+                    <div class="loading-indicator" id="loading-indicator">
+                        <div class="spinner"></div>
+                        <p>Loading High-Resolution 3D Jupiter...</p>
+                    </div>
+                    <div class="canvas-controls">
+                        <button id="reset-view">Reset View</button>
+                        <button id="auto-rotate">Auto Rotate: ON</button>
+                        <button id="toggle-clouds">Cloud Details</button>
+                        <button id="toggle-storm">Great Red Spot</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Exploration -->
+    <section class="exploration" id="exploration">
+        <div class="container">
+            <h2 class="section-title">Jupiter Exploration</h2>
+            <div class="missions-timeline">
+                <div class="mission">
+                    <div class="mission-year">1973</div>
+                    <h3>Pioneer 10</h3>
+                    <p>First spacecraft to visit Jupiter, provided close-up images and data on radiation belts</p>
+                    <div class="mission-image">
+                        <img src="../images/jupiter/Pioneer10.jpeg" alt="Pioneer 10">
+                    </div>
+                </div>
+                <div class="mission">
+                    <div class="mission-year">1979</div>
+                    <h3>Voyager 1 & 2</h3>
+                    <p>Revolutionized our understanding with detailed images of atmosphere and moons</p>
+                    <div class="mission-image">
+                        <img src="../images/jupiter/Voyager1&2.jpg" alt="Voyager">
+                    </div>
+                </div>
+                <div class="mission">
+                    <div class="mission-year">1995-2003</div>
+                    <h3>Galileo Orbiter</h3>
+                    <p>First spacecraft to orbit Jupiter, studied atmosphere and moons for 8 years</p>
+                    <div class="mission-image">
+                        <img src="../images/jupiter/GalileoOrbiter.jpeg" alt="Galileo">
+                    </div>
+                </div>
+                <div class="mission">
+                    <div class="mission-year">2016-Present</div>
+                    <h3>Juno Mission</h3>
+                    <p>Currently studying Jupiter's composition, gravity field, and polar magnetosphere</p>
+                    <div class="mission-image">
+                        <img src="../images/jupiter/juno.webp" alt="Juno">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Jupiter</h3>
+                    <p>The fifth planet from the Sun and the largest in our Solar System. A gas giant with a dynamic atmosphere, 
+                    powerful magnetic field, and a system of numerous moons including the Galilean satellites.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#overview">Overview</a></li>
+                        <li><a href="#characteristics">Characteristics</a></li>
+                        <li><a href="#atmosphere">Atmosphere</a></li>
+                        <li><a href="#visualization">3D Visualization</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="https://solarsystem.nasa.gov/planets/jupiter/overview/" target="_blank">NASA Jupiter</a></li>
+                        <li><a href="https://en.wikipedia.org/wiki/Jupiter" target="_blank">Wikipedia</a></li>
+                        <li><a href="https://www.nasa.gov/mission_pages/juno/main/index.html" target="_blank">Juno Mission</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Jupiter Exploration. All information sourced from NASA and Wikipedia.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Files -->
+    <script src="../js/jupiter.js"></script>
+</body>
+</html>

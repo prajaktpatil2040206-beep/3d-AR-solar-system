@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Protostars - Interactive Space Explorer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Exo+2:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #ff6b35;
+            --primary-dark: #e65a2b;
+            --secondary: #ff8e53;
+            --accent: #ffa76c;
+            --dark: #0a0a1a;
+            --darker: #050510;
+            --light: #e0e0e0;
+            --gray: #8a8a9a;
+        }
+
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background: #000;
+            color: var(--light);
+            overflow-x: hidden;
+            height: 100vh;
+        }
+
+        #space-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 26, 0.7);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255, 107, 53, 0.3);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo h1 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .nav-logo span {
+            color: var(--gray);
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--light);
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* Hero Section - 3D Protostar */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .protostar-container {
+            position: relative;
+            width: 500px;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .protostar-3d {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #ff8e53, #ff6b35, #e65a2b);
+            box-shadow: 
+                0 0 100px rgba(255, 107, 53, 0.8),
+                0 0 200px rgba(255, 107, 53, 0.6),
+                inset 0 0 50px rgba(255, 255, 255, 0.3);
+            position: relative;
+            transform-style: preserve-3d;
+            animation: rotate3d 20s infinite linear;
+        }
+
+        .accretion-disk {
+            position: absolute;
+            width: 450px;
+            height: 150px;
+            background: 
+                radial-gradient(circle at center, transparent 30%, rgba(255, 107, 53, 0.1) 50%, transparent 70%),
+                conic-gradient(from 0deg, 
+                    transparent 0deg, 
+                    rgba(255, 107, 53, 0.2) 30deg, 
+                    rgba(255, 142, 83, 0.3) 90deg, 
+                    rgba(255, 107, 53, 0.4) 150deg, 
+                    rgba(255, 167, 108, 0.5) 210deg, 
+                    rgba(255, 107, 53, 0.4) 270deg, 
+                    rgba(255, 107, 53, 0.2) 330deg, 
+                    transparent 360deg);
+            border-radius: 50%;
+            transform: rotateX(75deg);
+            animation: rotateDisk 15s infinite linear;
+        }
+
+        .protostar-info {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(10, 10, 26, 0.8);
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 107, 53, 0.3);
+        }
+
+        .protostar-info h2 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        @keyframes rotate3d {
+            0% { transform: rotateY(0deg) rotateX(10deg); }
+            100% { transform: rotateY(360deg) rotateX(10deg); }
+        }
+
+        @keyframes rotateDisk {
+            0% { transform: rotateX(75deg) rotateZ(0deg); }
+            100% { transform: rotateX(75deg) rotateZ(360deg); }
+        }
+
+        /* Floating Info Panels */
+        .info-panels {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .info-panel {
+            position: absolute;
+            background: rgba(10, 10, 26, 0.8);
+            padding: 1.5rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 107, 53, 0.3);
+            width: 280px;
+            pointer-events: auto;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .info-panel:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255, 107, 53, 0.3);
+        }
+
+        .panel-1 {
+            top: 20%;
+            left: 10%;
+        }
+
+        .panel-2 {
+            top: 60%;
+            right: 10%;
+        }
+
+        .panel-3 {
+            bottom: 20%;
+            left: 20%;
+        }
+
+        .info-panel h3 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .info-panel p {
+            color: var(--gray);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .info-panel .value {
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Quick Facts Section */
+        .quick-facts {
+            padding: 5rem 0;
+            background: rgba(10, 10, 26, 0.5);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .fact-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 107, 53, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .fact-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(255, 107, 53, 0.2);
+        }
+
+        .fact-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .fact-card h3 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .fact-value {
+            font-size: 1.5rem;
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .fact-desc {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Characteristics Section */
+        .characteristics {
+            padding: 5rem 0;
+        }
+
+        .char-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .char-text h3 {
+            color: var(--secondary);
+            margin: 2rem 0 1rem 0;
+            font-size: 1.5rem;
+        }
+
+        .char-text h3:first-child {
+            margin-top: 0;
+        }
+
+        .char-text p {
+            margin-bottom: 1.5rem;
+            color: var(--gray);
+            line-height: 1.8;
+        }
+
+        .data-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 142, 83, 0.2);
+        }
+
+        .data-card h4 {
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-size: 1.3rem;
+        }
+
+        .data-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .data-item:last-child {
+            border-bottom: none;
+        }
+
+        .data-item span:first-child {
+            color: var(--gray);
+        }
+
+        .data-item span:last-child {
+            color: var(--light);
+            font-weight: 500;
+        }
+
+        /* Formation Section */
+        .formation {
+            padding: 5rem 0;
+            background: rgba(10, 10, 26, 0.5);
+        }
+
+        .formation-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .formation-stages {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .stage {
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .stage.molecular-cloud {
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 75%;
+            background: linear-gradient(to bottom, #1a0b2e, #0a0a1a);
+            border-radius: 10px 10px 0 0;
+        }
+
+        .stage.collapse {
+            top: 25%;
+            left: 0;
+            right: 0;
+            bottom: 50%;
+            background: linear-gradient(to bottom, #2a1b3e, #1a0b2e);
+        }
+
+        .stage.proto-disk {
+            top: 50%;
+            left: 0;
+            right: 0;
+            bottom: 25%;
+            background: linear-gradient(to bottom, #3a2b4e, #2a1b3e);
+        }
+
+        .stage.protostar {
+            top: 75%;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, #ff6b35, #e65a2b);
+            border-radius: 0 0 10px 10px;
+        }
+
+        .stage-label {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .stage p {
+            font-size: 0.8rem;
+            margin: 0;
+            opacity: 0.9;
+        }
+
+        .formation-info h3 {
+            color: var(--secondary);
+            margin: 1.5rem 0 1rem 0;
+        }
+
+        .formation-info h3:first-child {
+            margin-top: 0;
+        }
+
+        .formation-info p {
+            color: var(--gray);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Interactive Spectrum */
+        .spectrum-section {
+            padding: 5rem 0;
+        }
+
+        .spectrum-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: rgba(10, 10, 26, 0.7);
+            border-radius: 20px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 107, 53, 0.3);
+        }
+
+        .spectrum-visual {
+            height: 200px;
+            background: linear-gradient(to right, #1a0b2e, #0a0a1a, #0a1a2e);
+            border-radius: 10px;
+            margin: 2rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .spectrum-line {
+            position: absolute;
+            width: 4px;
+            height: 100%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 10px currentColor;
+            cursor: pointer;
+            transition: height 0.3s ease;
+        }
+
+        .spectrum-line:hover {
+            height: 120%;
+        }
+
+        .spectrum-info {
+            display: none;
+            margin-top: 1rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+
+        .spectrum-info.active {
+            display: block;
+        }
+
+        /* Stellar Features Section */
+        .stellar-features {
+            padding: 5rem 0;
+            background: rgba(10, 10, 26, 0.5);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2.5rem 2rem;
+            border-radius: 15px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 107, 53, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(255, 107, 53, 0.2);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .feature-card h3 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        .feature-card p {
+            color: var(--gray);
+            line-height: 1.7;
+        }
+
+        /* Examples Section */
+        .examples {
+            padding: 5rem 0;
+            background: rgba(10, 10, 26, 0.5);
+        }
+
+        .examples-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .example-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 107, 53, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .example-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .example-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .example-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .example-card:hover .example-image img {
+            transform: scale(1.1);
+        }
+
+        .example-content {
+            padding: 1.5rem;
+        }
+
+        .example-card h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.4rem;
+        }
+
+        .example-type {
+            color: var(--secondary);
+            font-family: 'Orbitron', sans-serif;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .example-desc {
+            color: var(--gray);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .example-specs {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .example-specs span {
+            background: rgba(255, 107, 53, 0.1);
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            color: var(--light);
+        }
+
+        /* Timeline Section */
+        .timeline-section {
+            padding: 5rem 0;
+            background: rgba(10, 10, 26, 0.5);
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+            border-radius: 10px;
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+
+        .timeline-content {
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 107, 53, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-5px);
+        }
+
+        .timeline-content h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-content p {
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--secondary);
+            border: 4px solid var(--primary);
+            top: 20px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .timeline-item:nth-child(odd)::after {
+            right: -10px;
+        }
+
+        .timeline-item:nth-child(even)::after {
+            left: -10px;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--darker);
+            padding: 3rem 0 1rem;
+            border-top: 1px solid rgba(255, 107, 53, 0.3);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .footer-section h4 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        .footer-section p {
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section ul li a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section ul li a:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Scroll Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background-color: var(--dark);
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
+                padding: 2rem 0;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .protostar-container {
+                width: 300px;
+                height: 300px;
+            }
+
+            .protostar-3d {
+                width: 200px;
+                height: 200px;
+            }
+
+            .accretion-disk {
+                width: 270px;
+                height: 90px;
+            }
+
+            .info-panel {
+                width: 250px;
+            }
+
+            .panel-1, .panel-2, .panel-3 {
+                position: static;
+                margin: 1rem auto;
+            }
+
+            .info-panels {
+                position: static;
+                height: auto;
+            }
+
+            .char-content,
+            .formation-content {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline::after {
+                left: 31px;
+            }
+
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+
+            .timeline-item::after {
+                left: 21px;
+            }
+
+            .timeline-item:nth-child(odd)::after {
+                right: auto;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .formation-stages {
+                height: 300px;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .protostar-container {
+                width: 250px;
+                height: 250px;
+            }
+
+            .protostar-3d {
+                width: 150px;
+                height: 150px;
+            }
+
+            .accretion-disk {
+                width: 225px;
+                height: 75px;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .formation-stages {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Space Background Canvas -->
+    <canvas id="space-canvas"></canvas>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h1>PROTOSTARS</h1>
+                <span>Interactive Space Explorer</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#overview" class="nav-link">Overview</a></li>
+                <li><a href="#characteristics" class="nav-link">Characteristics</a></li>
+                <li><a href="#formation" class="nav-link">Formation</a></li>
+                <li><a href="#spectrum" class="nav-link">Spectrum</a></li>
+                <li><a href="#examples" class="nav-link">Examples</a></li>
+                <li><a href="#timeline" class="nav-link">Evolution</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with 3D Protostar -->
+    <section class="hero">
+        <div class="protostar-container">
+            <div class="accretion-disk"></div>
+            <div class="protostar-3d" id="interactive-protostar"></div>
+            <div class="protostar-info">
+                <h2>Protostar</h2>
+                <p>Temperature: 2,000-3,000K | Mass: 0.1-10 Solar Masses</p>
+            </div>
+        </div>
+
+        <!-- Floating Info Panels -->
+        <div class="info-panels">
+            <div class="info-panel panel-1">
+                <h3>Formation Process</h3>
+                <p>Protostars form from the gravitational collapse of dense regions within molecular clouds.</p>
+                <p class="value">100,000 - 1 Million Years</p>
+                <p>This is the typical formation timescale for a protostar.</p>
+            </div>
+            <div class="info-panel panel-2">
+                <h3>Energy Source</h3>
+                <p>Unlike main-sequence stars, protostars derive energy primarily from</p>
+                <p class="value">Gravitational Contraction</p>
+                <p>Not yet undergoing nuclear fusion in their cores.</p>
+            </div>
+            <div class="info-panel panel-3">
+                <h3>Accretion Disk</h3>
+                <p>Protostars are surrounded by accretion disks of gas and dust that feed material onto the forming star.</p>
+                <p class="value">Planet Formation</p>
+                <p>These disks are where planets begin to form.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Facts Section -->
+    <section class="quick-facts" id="overview">
+        <div class="container">
+            <h2 class="section-title">Protostar Quick Facts</h2>
+            <div class="facts-grid">
+                <div class="fact-card">
+                    <div class="fact-icon"><i class="fas fa-temperature-high"></i></div>
+                    <h3>Surface Temperature</h3>
+                    <p class="fact-value">2,000-3,000 K</p>
+                    <p class="fact-desc">Relatively cool for stars</p>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-icon"><i class="fas fa-sun"></i></div>
+                    <h3>Luminosity</h3>
+                    <p class="fact-value">1-100 L☉</p>
+                    <p class="fact-desc">Variable luminosity</p>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-icon"><i class="fas fa-weight-hanging"></i></div>
+                    <h3>Mass</h3>
+                    <p class="fact-value">0.1-10 M☉</p>
+                    <p class="fact-desc">Wide mass range</p>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-icon"><i class="fas fa-hourglass-end"></i></div>
+                    <h3>Protostar Phase</h3>
+                    <p class="fact-value">100,000 - 1M Years</p>
+                    <p class="fact-desc">Relatively short phase</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Characteristics Section -->
+    <section class="characteristics" id="characteristics">
+        <div class="container">
+            <h2 class="section-title">Protostar Characteristics</h2>
+            <div class="char-content">
+                <div class="char-text">
+                    <h3>Formation Process</h3>
+                    <p>Protostars represent the earliest stage of stellar evolution, forming from the gravitational collapse of dense molecular cloud cores. As material falls inward, conservation of angular momentum causes it to form an accretion disk around the central protostar.</p>
+                    
+                    <h3>Energy Generation</h3>
+                    <p>Unlike main-sequence stars that generate energy through nuclear fusion, protostars are powered by gravitational contraction. The energy released as material falls onto the protostar heats it, causing it to glow primarily in the infrared spectrum.</p>
+                    
+                    <h3>Observational Features</h3>
+                    <p>Protostars are often embedded within their natal molecular clouds, making them difficult to observe in visible light. They are best detected through infrared observations and radio telescopes that can penetrate the surrounding dust.</p>
+                </div>
+                <div class="char-visual">
+                    <div class="data-card">
+                        <h4>Protostar Data</h4>
+                        <div class="data-item">
+                            <span>Radius:</span>
+                            <span>2-10 R☉</span>
+                        </div>
+                        <div class="data-item">
+                            <span>Density:</span>
+                            <span>10⁻¹⁰ g/cm³</span>
+                        </div>
+                        <div class="data-item">
+                            <span>Central Temp:</span>
+                            <span>1-3 Million K</span>
+                        </div>
+                        <div class="data-item">
+                            <span>Accretion Rate:</span>
+                            <span>10⁻⁷-10⁻⁵ M☉/yr</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formation Section -->
+    <section class="formation" id="formation">
+        <div class="container">
+            <h2 class="section-title">Formation Process & Structure</h2>
+            <div class="formation-content">
+                <div class="formation-image">
+                    <div class="formation-stages">
+                        <div class="stage molecular-cloud">
+                            <div class="stage-label">Molecular Cloud</div>
+                            <p>Dense region of gas and dust</p>
+                        </div>
+                        <div class="stage collapse">
+                            <div class="stage-label">Gravitational Collapse</div>
+                            <p>Cloud fragment begins to collapse</p>
+                        </div>
+                        <div class="stage proto-disk">
+                            <div class="stage-label">Protostar & Disk</div>
+                            <p>Central protostar with accretion disk</p>
+                        </div>
+                        <div class="stage protostar">
+                            <div class="stage-label">T Tauri Phase</div>
+                            <p>Pre-main sequence star</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="formation-info">
+                    <h3>Initial Collapse</h3>
+                    <p>The formation of a protostar begins when a dense region within a molecular cloud becomes gravitationally unstable. Triggered by external shocks or internal turbulence, this region begins to collapse under its own gravity.</p>
+                    
+                    <h3>Accretion Phase</h3>
+                    <p>As material falls inward, conservation of angular momentum causes it to form a rotating accretion disk around the central protostar. Material from this disk gradually accretes onto the protostar, increasing its mass.</p>
+                    
+                    <h3>Outflows and Jets</h3>
+                    <p>Protostars often exhibit bipolar outflows - jets of material ejected perpendicular to the accretion disk. These outflows help carry away excess angular momentum and can impact the surrounding interstellar medium.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Spectrum Section -->
+    <section class="spectrum-section" id="spectrum">
+        <div class="container">
+            <h2 class="section-title">Protostar Spectrum & Observation</h2>
+            <div class="spectrum-container">
+                <h3>Protostar Spectral Characteristics</h3>
+                <p>Protostars emit most of their radiation in the infrared due to their relatively low surface temperatures and the presence of surrounding dust. Their spectra show features of both the protostar itself and the surrounding envelope and disk.</p>
+                
+                <p>Click on the spectral features to learn more about protostar characteristics:</p>
+                
+                <div class="spectrum-visual">
+                    <div class="spectrum-line" style="left: 20%; color: #ff6b35;" data-info="infrared"></div>
+                    <div class="spectrum-line" style="left: 35%; color: #ff8e53;" data-info="molecular"></div>
+                    <div class="spectrum-line" style="left: 50%; color: #ffa76c;" data-info="dust"></div>
+                    <div class="spectrum-line" style="left: 65%; color: #8fbfff;" data-info="outflows"></div>
+                </div>
+                
+                <div class="spectrum-info" id="infrared-info">
+                    <h3>Infrared Emission</h3>
+                    <p>Protostars are strong infrared emitters due to their relatively cool surfaces and the presence of warm dust in their surrounding envelopes. This makes infrared telescopes essential for studying these early stellar objects.</p>
+                </div>
+                
+                <div class="spectrum-info" id="molecular-info">
+                    <h3>Molecular Lines</h3>
+                    <p>Protostellar environments are rich in molecular gas, producing strong molecular emission lines in radio and submillimeter wavelengths. These lines help astronomers study the chemistry and kinematics of star-forming regions.</p>
+                </div>
+                
+                <div class="spectrum-info" id="dust-info">
+                    <h3>Dust Features</h3>
+                    <p>Silicate and ice features are commonly observed in protostar spectra, indicating the presence of dust grains in the surrounding envelope. These features provide clues about the composition and processing of interstellar dust.</p>
+                </div>
+                
+                <div class="spectrum-info" id="outflows-info">
+                    <h3>Outflow Signatures</h3>
+                    <p>Protostars often drive powerful bipolar outflows that produce shock-excited emission lines. These outflows are important for removing angular momentum from the system and can be observed across multiple wavelengths.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stellar Features Section -->
+    <section class="stellar-features">
+        <div class="container">
+            <h2 class="section-title">Key Protostar Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-cloud"></i>
+                    </div>
+                    <h3>Embedded Objects</h3>
+                    <p>Protostars are deeply embedded within their natal molecular clouds, surrounded by envelopes of gas and dust that obscure them at visible wavelengths.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-compress-arrows-alt"></i>
+                    </div>
+                    <h3>Accretion Processes</h3>
+                    <p>Material from the surrounding envelope and disk accretes onto the protostar, gradually increasing its mass until it reaches the main sequence.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-wind"></i>
+                    </div>
+                    <h3>Bipolar Outflows</h3>
+                    <p>Many protostars drive powerful bipolar jets and outflows that help transport excess angular momentum away from the system.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-satellite-dish"></i>
+                    </div>
+                    <h3>Planet Formation</h3>
+                    <p>The accretion disks surrounding protostars are the birthplaces of planetary systems, where dust grains coagulate to form planets.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Examples Section -->
+    <section class="examples" id="examples">
+        <div class="container">
+            <h2 class="section-title">Famous Protostars & Star-Forming Regions</h2>
+            <div class="examples-grid">
+                <div class="example-card">
+                    <div class="example-image">
+                        <img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Orion Nebula">
+                    </div>
+                    <div class="example-content">
+                        <h3>Orion Molecular Cloud</h3>
+                        <p class="example-type">Protostar Nursery</p>
+                        <p class="example-desc">One of the closest and most active star-forming regions, containing hundreds of protostars at various stages of formation.</p>
+                        <div class="example-specs">
+                            <span>Distance: 1,344 ly</span>
+                            <span>Mass: 2,000 M☉</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="example-card">
+                    <div class="example-image">
+                        <img src="https://images.unsplash.com/photo-1465101162946-4377e57745c3?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="L1527 IRS">
+                    </div>
+                    <div class="example-content">
+                        <h3>L1527 IRS</h3>
+                        <p class="example-type">Class 0 Protostar</p>
+                        <p class="example-desc">A very young protostar in the Taurus molecular cloud, still deeply embedded in its natal envelope.</p>
+                        <div class="example-specs">
+                            <span>Distance: 460 ly</span>
+                            <span>Age: ~300,000 yr</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="example-card">
+                    <div class="example-image">
+                        <img src="https://images.unsplash.com/photo-1446776877081-d282a0f896e2?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="HH 212">
+                    </div>
+                    <div class="example-content">
+                        <h3>HH 212</h3>
+                        <p class="example-type">Protostar with Jet</p>
+                        <p class="example-desc">Famous for its spectacular bipolar jet, this protostar provides insights into the outflow processes of young stars.</p>
+                        <div class="example-specs">
+                            <span>Distance: 1,300 ly</span>
+                            <span>Jet Length: 4 ly</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="timeline-section" id="timeline">
+        <div class="container">
+            <h2 class="section-title">Protostar Evolution Timeline</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Molecular Cloud Core</h3>
+                        <p>Dense regions within molecular clouds become gravitationally unstable, beginning the star formation process.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Class 0 Protostar</h3>
+                        <p>The earliest protostellar phase, deeply embedded and primarily detected through submillimeter observations.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Class I Protostar</h3>
+                        <p>The protostar continues to accrete material from its envelope, developing a more defined accretion disk.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Class II Protostar (T Tauri)</h3>
+                        <p>Most of the envelope has dissipated, revealing a pre-main sequence star with a prominent circumstellar disk.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Class III Protostar</h3>
+                        <p>The protostar has largely cleared its surrounding material and approaches the main sequence.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Zero-Age Main Sequence</h3>
+                        <p>The star begins sustained hydrogen fusion in its core, marking the end of the protostellar phase.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Protostars</h3>
+                    <p>The earliest stage of stellar evolution, where stars are born from the collapse of molecular clouds and begin their journey to the main sequence.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#overview">Overview</a></li>
+                        <li><a href="#characteristics">Characteristics</a></li>
+                        <li><a href="#formation">Formation</a></li>
+                        <li><a href="#spectrum">Observation</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="https://science.nasa.gov/universe/stars/" target="_blank">NASA Star Formation</a></li>
+                        <li><a href="https://en.wikipedia.org/wiki/Protostar" target="_blank">Wikipedia</a></li>
+                        <li><a href="https://www.eso.org/public/" target="_blank">ESO</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Stellar Explorer. All information sourced from astronomical research and observations.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Space Background with Stars
+        const canvas = document.getElementById('space-canvas');
+        const ctx = canvas.getContext('2d');
+        let stars = [];
+        
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            initStars();
+        }
+        
+        function initStars() {
+            stars = [];
+            const starCount = Math.min(200, Math.floor((canvas.width * canvas.height) / 5000));
+            
+            for (let i = 0; i < starCount; i++) {
+                stars.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    size: Math.random() * 2 + 0.5,
+                    speed: Math.random() * 0.5 + 0.1,
+                    brightness: Math.random() * 0.5 + 0.5
+                });
+            }
+        }
+        
+        function drawStars() {
+            ctx.fillStyle = 'black';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            stars.forEach(star => {
+                ctx.beginPath();
+                ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 255, 255, ${star.brightness})`;
+                ctx.fill();
+                
+                // Move stars for parallax effect
+                star.x -= star.speed;
+                if (star.x < -10) {
+                    star.x = canvas.width + 10;
+                    star.y = Math.random() * canvas.height;
+                }
+            });
+            
+            requestAnimationFrame(drawStars);
+        }
+        
+        // Initialize space background
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+        drawStars();
+
+        // Mobile Navigation Toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+
+        if (hamburger && navMenu) {
+            hamburger.addEventListener('click', () => {
+                hamburger.classList.toggle('active');
+                navMenu.classList.toggle('active');
+            });
+
+            // Close mobile menu when clicking on a link
+            document.querySelectorAll('.nav-link').forEach(n => n.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            }));
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Interactive Protostar
+        const protostar = document.getElementById('interactive-protostar');
+        let isRotating = true;
+
+        if (protostar) {
+            protostar.addEventListener('click', () => {
+                if (isRotating) {
+                    protostar.style.animationPlayState = 'paused';
+                    document.querySelector('.accretion-disk').style.animationPlayState = 'paused';
+                } else {
+                    protostar.style.animationPlayState = 'running';
+                    document.querySelector('.accretion-disk').style.animationPlayState = 'running';
+                }
+                isRotating = !isRotating;
+            });
+        }
+
+        // Interactive Spectrum
+        const spectrumLines = document.querySelectorAll('.spectrum-line');
+        const spectrumInfos = document.querySelectorAll('.spectrum-info');
+
+        spectrumLines.forEach(line => {
+            line.addEventListener('click', () => {
+                const infoType = line.getAttribute('data-info');
+                
+                // Hide all info panels
+                spectrumInfos.forEach(info => {
+                    info.classList.remove('active');
+                });
+                
+                // Show the selected info panel
+                document.getElementById(`${infoType}-info`).classList.add('active');
+            });
+        });
+
+        // Parallax effect for floating panels
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const panels = document.querySelectorAll('.info-panel');
+            
+            panels.forEach((panel, index) => {
+                const speed = 0.1 + (index * 0.05);
+                panel.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections for fade-in animation
+        document.querySelectorAll('section').forEach(section => {
+            section.classList.add('fade-in');
+            observer.observe(section);
+        });
+
+        console.log('Interactive Protostar Explorer Loaded!');
+    </script>
+</body>
+</html>

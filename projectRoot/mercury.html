@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mercury - The Swift Planet</title>
+    <link rel="stylesheet" href="../css/mercury.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Exo+2:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Add Three.js library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.min.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h1>MERCURY</h1>
+                <span>The Swift Planet</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#overview" class="nav-link">Overview</a></li>
+                <li><a href="#characteristics" class="nav-link">Characteristics</a></li>
+                <li><a href="#structure" class="nav-link">Structure</a></li>
+                <li><a href="#surface" class="nav-link">Surface</a></li>
+                <li><a href="#visualization" class="nav-link">3D Visualization</a></li>
+                <li><a href="#exploration" class="nav-link">Exploration</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">MERCURY</h1>
+                <p class="hero-subtitle">The Closest Planet to the Sun</p>
+                <p class="hero-description">
+                    Mercury is the smallest planet in our Solar System and the closest to the Sun. 
+                    Named after the Roman messenger god, it completes an orbit every 88 Earth days, 
+                    making it the fastest planet.
+                </p>
+                <button class="cta-button">Explore Mercury</button>
+            </div>
+            <div class="planet-visualization">
+                <div class="planet-container">
+                    <div class="planet" id="mercury-planet"></div>
+                    <div class="orbit-ring"></div>
+                    <div class="planet-info">
+                        <h3>Mercury</h3>
+                        <p>Diameter: 4,879 km</p>
+                        <p>Distance from Sun: 57.9M km</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Facts -->
+    <section class="quick-facts" id="overview">
+        <div class="container">
+            <h2 class="section-title">Quick Facts</h2>
+            <div class="facts-grid">
+                <div class="fact-card">
+                    <div class="fact-icon">🌡️</div>
+                    <h3>Surface Temperature</h3>
+                    <p class="fact-value">-173°C to 427°C</p>
+                    <p class="fact-desc">Most extreme temperature swings</p>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-icon">⚡</div>
+                    <h3>Orbital Period</h3>
+                    <p class="fact-value">88 Earth Days</p>
+                    <p class="fact-desc">Fastest orbit in solar system</p>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-icon">🌑</div>
+                    <h3>Day Length</h3>
+                    <p class="fact-value">176 Earth Days</p>
+                    <p class="fact-desc">One solar day duration</p>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-icon">💫</div>
+                    <h3>Gravity</h3>
+                    <p class="fact-value">0.38 g</p>
+                    <p class="fact-desc">38% of Earth's gravity</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Physical Characteristics -->
+    <section class="characteristics" id="characteristics">
+        <div class="container">
+            <h2 class="section-title">Physical Characteristics</h2>
+            <div class="char-content">
+                <div class="char-text">
+                    <h3>Orbit and Rotation</h3>
+                    <p>Mercury has the most eccentric orbit of all planets with an eccentricity of 0.2056. 
+                    It exhibits a unique 3:2 spin-orbit resonance, rotating three times for every two 
+                    revolutions around the Sun.</p>
+                    
+                    <h3>Magnetic Field</h3>
+                    <p>Despite its small size, Mercury has a global magnetic field about 1.1% the strength 
+                    of Earth's. This field is strong enough to deflect solar winds and create a magnetosphere.</p>
+                    
+                    <h3>Atmosphere</h3>
+                    <p>Mercury has only an extremely thin exosphere composed of atoms blasted off its surface 
+                    by solar wind. It contains oxygen, sodium, hydrogen, helium, and potassium.</p>
+                </div>
+                <div class="char-visual">
+                    <div class="data-card">
+                        <h4>Orbital Data</h4>
+                        <div class="data-item">
+                            <span>Aphelion:</span>
+                            <span>69.82 million km</span>
+                        </div>
+                        <div class="data-item">
+                            <span>Perihelion:</span>
+                            <span>46.00 million km</span>
+                        </div>
+                        <div class="data-item">
+                            <span>Orbital Period:</span>
+                            <span>87.969 days</span>
+                        </div>
+                        <div class="data-item">
+                            <span>Orbital Speed:</span>
+                            <span>47.36 km/s</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Internal Structure -->
+    <section class="structure" id="structure">
+        <div class="container">
+            <h2 class="section-title">Internal Structure</h2>
+            <div class="structure-content">
+                <div class="structure-image">
+                    <img src="../images/mission/mercury_internal_sturcture.jpeg" alt="Mercury Internal Structure">
+                </div>
+                <div class="structure-info">
+                    <h3>Core Dominance</h3>
+                    <p>Mercury has a massive iron core making up about 85% of the planet's radius. 
+                    This enormous core is partially molten and generates the planet's magnetic field.</p>
+                    
+                    <h3>High Density</h3>
+                    <p>With a density of 5.427 g/cm³, Mercury is the second densest planet after Earth. 
+                    Its uncompressed density is even higher than Earth's at 5.3 g/cm³.</p>
+                    
+                    <h3>Geological Activity</h3>
+                    <p>Recent thrust fault scarps suggest that Mercury may still be geologically active, 
+                    with the planet continuing to shrink as its core cools.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Surface Features -->
+    <section class="surface" id="surface">
+        <div class="container">
+            <h2 class="section-title">Surface Geology</h2>
+            <div class="surface-content">
+                <div class="surface-info">
+                    <h3>Heavily Cratered Landscape</h3>
+                    <p>Mercury's surface resembles the Moon, covered with impact craters from intense 
+                    bombardment during the early Solar System. The surface shows evidence of volcanic 
+                    activity and tectonic features.</p>
+                    
+                    <div class="feature-grid">
+                        <div class="feature">
+                            <h4>Caloris Basin</h4>
+                            <p>One of the largest impact basins in the solar system at 1,550 km diameter</p>
+                        </div>
+                        <div class="feature">
+                            <h4>Lobate Scarps</h4>
+                            <p>Long cliffs formed as the planet's interior cooled and contracted</p>
+                        </div>
+                        <div class="feature">
+                            <h4>Weird Terrain</h4>
+                            <p>Hilly area at the antipode of Caloris Basin formed by converging seismic waves</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="surface-gallery">
+                    <div class="gallery-item">
+                        <img src="../images/mercury/mercury1.jpg" alt="Mercury Surface Crater">
+                        <p>Detailed view of Mercury's cratered surface</p>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="../images/mercury/mercury5.jpg" alt="Mercury Color View">
+                        <p>Enhanced color view showing mineral variations</p>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="../images/mercury/mercury6.jpg" alt="Mercury Global View">
+                        <p>Global view of Mercury from MESSENGER spacecraft</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3D Visualization Section -->
+    <section class="visualization-3d" id="visualization">
+        <div class="container">
+            <h2 class="section-title">3D Mercury Visualization</h2>
+            <div class="visualization-content">
+                <div class="visualization-info">
+                    <h3>Interactive Mercury Experience</h3>
+                    <p>Explore Mercury in 3D! Rotate, zoom, and examine the planet's surface features, craters, and geological formations up close using the high-resolution texture from NASA's MESSENGER mission.</p>
+                    
+                    <div class="controls-info">
+                        <h4>Controls:</h4>
+                        <div class="control-item">
+                            <span class="control-icon">🖱️</span>
+                            <span>Click & Drag: Rotate view</span>
+                        </div>
+                        <div class="control-item">
+                            <span class="control-icon">🔍</span>
+                            <span>Mouse Wheel: Zoom in/out</span>
+                        </div>
+                        <div class="control-item">
+                            <span class="control-icon">↔️</span>
+                            <span>Right Click & Drag: Pan view</span>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-highlights">
+                        <h4>Features Visible:</h4>
+                        <ul>
+                            <li>Caloris Basin - One of the largest impact craters</li>
+                            <li>Lobate Scarps - Tectonic features from planetary contraction</li>
+                            <li>Polar regions with potential water ice deposits</li>
+                            <li>Heavily cratered southern hemisphere</li>
+                            <li>Smooth plains from ancient volcanic activity</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="visualization-canvas">
+                    <canvas id="mercury-3d-canvas"></canvas>
+                    <div class="loading-indicator" id="loading-indicator">
+                        <div class="spinner"></div>
+                        <p>Loading High-Resolution 3D Mercury...</p>
+                    </div>
+                    <div class="canvas-controls">
+                        <button id="reset-view">Reset View</button>
+                        <button id="auto-rotate">Auto Rotate: ON</button>
+                        <button id="toggle-lighting">Dynamic Lighting</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Exploration -->
+    <section class="exploration" id="exploration">
+        <div class="container">
+            <h2 class="section-title">Spacecraft Exploration</h2>
+            <div class="missions-timeline">
+                <div class="mission">
+                    <div class="mission-year">1974-1975</div>
+                    <h3>Mariner 10</h3>
+                    <p>First spacecraft to visit Mercury, mapped 45% of surface, discovered magnetic field</p>
+                    <div class="mission-image">
+                        <img src="../images/mission/mariner_10.jpg" alt="Mariner 10 Spacecraft">
+                    </div>
+                </div>
+                <div class="mission">
+                    <div class="mission-year">2004-2015</div>
+                    <h3>MESSENGER</h3>
+                    <p>First orbiter, mapped entire surface, discovered water ice at poles</p>
+                    <div class="mission-image">
+                        <img src="../images/mission/messenger.jpg" alt="MESSENGER Spacecraft">
+                    </div>
+                </div>
+                <div class="mission">
+                    <div class="mission-year">2018-Present</div>
+                    <h3>BepiColombo</h3>
+                    <p>Joint ESA-JAXA mission, studying magnetic field and surface composition</p>
+                    <div class="mission-image">
+                        <img src="../images/mission/bepicolombo.jpeg" alt="BepiColombo Spacecraft">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Mercury</h3>
+                    <p>The smallest and innermost planet in our Solar System, orbiting closest to the Sun.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#overview">Overview</a></li>
+                        <li><a href="#characteristics">Characteristics</a></li>
+                        <li><a href="#structure">Structure</a></li>
+                        <li><a href="#visualization">3D Visualization</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="https://solarsystem.nasa.gov/planets/mercury/overview/" target="_blank">NASA</a></li>
+                        <li><a href="https://en.wikipedia.org/wiki/Mercury_(planet)" target="_blank">Wikipedia</a></li>
+                        <li><a href="https://www.esa.int/Science_Exploration/Space_Science/BepiColombo" target="_blank">ESA</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Mercury Exploration. All information sourced from NASA and Wikipedia.</p>
+            </div>
+        </div>
+    </footer>
+>
+    <script src="../js/mercury.js"></script>
+</body>
+</html>

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Sun - Our Star</title>
+    <link rel="stylesheet" href="../css/sun.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Exo+2:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Add Three.js library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.min.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h1>THE SUN</h1>
+                <span>Our Star</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#overview" class="nav-link">Overview</a></li>
+                <li><a href="#characteristics" class="nav-link">Characteristics</a></li>
+                <li><a href="#structure" class="nav-link">Structure</a></li>
+                <li><a href="#activity" class="nav-link">Solar Activity</a></li>
+                <li><a href="#visualization" class="nav-link">3D Visualization</a></li>
+                <li><a href="#importance" class="nav-link">Importance</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">THE SUN</h1>
+                <p class="hero-subtitle">The Heart of Our Solar System</p>
+                <p class="hero-description">
+                    The Sun is a massive, glowing sphere of hot plasma at the center of our Solar System. 
+                    It provides the energy that sustains life on Earth and governs the orbits of all planets.
+                </p>
+                <button class="cta-button">Explore the Sun</button>
+            </div>
+            <div class="sun-visualization">
+                <div class="sun-container">
+                    <div class="sun" id="sun-main"></div>
+                    <div class="solar-flares">
+                        <div class="flare flare-1"></div>
+                        <div class="flare flare-2"></div>
+                        <div class="flare flare-3"></div>
+                    </div>
+                    <div class="sun-info">
+                        <h3>The Sun</h3>
+                        <p>Diameter: 1,392,684 km</p>
+                        <p>Surface Temp: 5,778 K</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Facts -->
+    <section class="quick-facts" id="overview">
+        <div class="container">
+            <h2 class="section-title">Solar Facts</h2>
+            <div class="facts-grid">
+                <div class="fact-card">
+                    <div class="fact-icon">🔥</div>
+                    <h3>Surface Temperature</h3>
+                    <p class="fact-value">5,778 K</p>
+                    <p class="fact-desc">Hot enough to vaporize diamonds</p>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-icon">💫</div>
+                    <h3>Mass</h3>
+                    <p class="fact-value">1.989 × 10³⁰ kg</p>
+                    <p class="fact-desc">99.86% of solar system mass</p>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-icon">⚡</div>
+                    <h3>Energy Output</h3>
+                    <p class="fact-value">3.8 × 10²⁶ W</p>
+                    <p class="fact-desc">Enough to power Earth for 500,000 years</p>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-icon">⏳</div>
+                    <h3>Age</h3>
+                    <p class="fact-value">4.6 Billion Years</p>
+                    <p class="fact-desc">Middle-aged for a star</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Physical Characteristics -->
+    <section class="characteristics" id="characteristics">
+        <div class="container">
+            <h2 class="section-title">Physical Characteristics</h2>
+            <div class="char-content">
+                <div class="char-text">
+                    <h3>Stellar Classification</h3>
+                    <p>The Sun is a G-type main-sequence star (G2V), commonly known as a yellow dwarf. 
+                    It formed approximately 4.6 billion years ago from the gravitational collapse of 
+                    matter within a region of a large molecular cloud.</p>
+                    
+                    <h3>Nuclear Fusion</h3>
+                    <p>The Sun's core fuses about 600 million tons of hydrogen into helium every second, 
+                    converting 4 million tons of matter into energy. This process has continued for 
+                    about 4.6 billion years and will continue for another 5 billion years.</p>
+                    
+                    <h3>Magnetic Field</h3>
+                    <p>The Sun has a complex and changing magnetic field that extends throughout the 
+                    Solar System. This magnetic field drives solar activity including sunspots, 
+                    solar flares, and coronal mass ejections.</p>
+                </div>
+                <div class="char-visual">
+                    <div class="data-card">
+                        <h4>Solar Data</h4>
+                        <div class="data-item">
+                            <span>Diameter:</span>
+                            <span>1,392,684 km</span>
+                        </div>
+                        <div class="data-item">
+                            <span>Mass:</span>
+                            <span>1.989 × 10³⁰ kg</span>
+                        </div>
+                        <div class="data-item">
+                            <span>Surface Gravity:</span>
+                            <span>274 m/s²</span>
+                        </div>
+                        <div class="data-item">
+                            <span>Escape Velocity:</span>
+                            <span>617.7 km/s</span>
+                        </div>
+                        <div class="data-item">
+                            <span>Rotation Period:</span>
+                            <span>25-35 days</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Internal Structure -->
+    <section class="structure" id="structure">
+        <div class="container">
+            <h2 class="section-title">Internal Structure</h2>
+            <div class="structure-content">
+                <div class="structure-image">
+                    <img src="../images/Sun/InternalStructureOf Sun.png" alt="Sun Internal Structure">
+                </div>
+                <div class="structure-info">
+                    <h3>Core</h3>
+                    <p>The Sun's core extends from the center to about 20-25% of the solar radius. 
+                    Here, temperatures reach 15 million K and nuclear fusion occurs, producing 
+                    virtually all the Sun's energy through proton-proton chain reactions.</p>
+                    
+                    <h3>Radiative Zone</h3>
+                    <p>Extending from the core to about 70% of the solar radius, this region transfers 
+                    energy outward through radiation. Photons may take thousands of years to pass 
+                    through this dense region.</p>
+                    
+                    <h3>Convective Zone</h3>
+                    <p>The outer 30% of the Sun where energy is transported by convection. Hot plasma 
+                    rises, cools at the surface, and falls back to be reheated in a continuous cycle.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solar Activity -->
+    <section class="activity" id="activity">
+        <div class="container">
+            <h2 class="section-title">Solar Activity</h2>
+            <div class="activity-content">
+                <div class="activity-info">
+                    <h3>Sunspots</h3>
+                    <p>Sunspots are temporary phenomena on the Sun's photosphere that appear as spots 
+                    darker than the surrounding areas. They are regions of reduced surface temperature 
+                    caused by concentrations of magnetic field flux.</p>
+                    
+                    <div class="activity-grid">
+                        <div class="activity-item">
+                            <h4>Solar Flares</h4>
+                            <p>Sudden flashes of increased brightness that release massive amounts of 
+                            energy across the electromagnetic spectrum.</p>
+                        </div>
+                        <div class="activity-item">
+                            <h4>Coronal Mass Ejections</h4>
+                            <p>Massive bursts of solar wind and magnetic fields rising above the solar 
+                            corona or being released into space.</p>
+                        </div>
+                        <div class="activity-item">
+                            <h4>Solar Wind</h4>
+                            <p>A stream of charged particles released from the upper atmosphere of the 
+                            Sun that permeates the Solar System.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="activity-gallery">
+                    <div class="gallery-item">
+                        <img src="../images/Sun/Sun Surface.jpeg" alt="Sun Surface">
+                        <p>High-resolution view of the Sun's surface showing granulation</p>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="../images/Sun/SolarFlare.jpeg" alt="Solar Flare">
+                        <p>Massive solar flare eruption captured by NASA's Solar Dynamics Observatory</p>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="../images/Sun/Solar Corona.jpeg" alt="Solar Corona">
+                        <p>The Sun's corona during a total solar eclipse</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3D Visualization Section -->
+    <section class="visualization-3d" id="visualization">
+        <div class="container">
+            <h2 class="section-title">3D Solar Visualization</h2>
+            <div class="visualization-content">
+                <div class="visualization-info">
+                    <h3>Interactive Solar Experience</h3>
+                    <p>Explore our Sun in stunning 3D! Witness the dynamic surface features, solar flares, 
+                    and magnetic activity of our closest star. The visualization uses real solar data 
+                    and high-resolution imagery from NASA's Solar Dynamics Observatory.</p>
+                    
+                    <div class="controls-info">
+                        <h4>Controls:</h4>
+                        <div class="control-item">
+                            <span class="control-icon">🖱️</span>
+                            <span>Click & Drag: Rotate view</span>
+                        </div>
+                        <div class="control-item">
+                            <span class="control-icon">🔍</span>
+                            <span>Mouse Wheel: Zoom in/out</span>
+                        </div>
+                        <div class="control-item">
+                            <span class="control-icon">↔️</span>
+                            <span>Right Click & Drag: Pan view</span>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-highlights">
+                        <h4>Features Visible:</h4>
+                        <ul>
+                            <li>Realistic solar texture with sunspots</li>
+                            <li>Dynamic solar flare animations</li>
+                            <li>Coronal loops and magnetic field lines</li>
+                            <li>Granulation patterns on the surface</li>
+                            <li>Real-time solar activity simulation</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="visualization-canvas">
+                    <canvas id="sun-3d-canvas"></canvas>
+                    <div class="loading-indicator" id="loading-indicator">
+                        <div class="spinner"></div>
+                        <p>Loading High-Resolution 3D Sun...</p>
+                    </div>
+                    <div class="canvas-controls">
+                        <button id="reset-view">Reset View</button>
+                        <button id="auto-rotate">Auto Rotate: ON</button>
+                        <button id="toggle-animation">Solar Activity</button>
+                        <button id="toggle-corona">Show Corona</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Importance to Earth -->
+    <section class="importance" id="importance">
+        <div class="container">
+            <h2 class="section-title">Importance to Earth</h2>
+            <div class="importance-content">
+                <div class="importance-text">
+                    <h3>Life-Sustaining Energy</h3>
+                    <p>The Sun is the primary source of energy for Earth's climate system and is essential 
+                    for life. Photosynthesis in plants converts solar energy into chemical energy, 
+                    which fuels nearly all ecosystems on Earth.</p>
+                    
+                    <h3>Climate and Weather</h3>
+                    <p>Solar radiation drives Earth's weather and climate patterns. The uneven heating 
+                    of the Earth's surface by the Sun creates atmospheric circulation patterns that 
+                    distribute heat around the globe.</p>
+                    
+                    <h3>Solar Power</h3>
+                    <p>Humans harness solar energy through various technologies including photovoltaics, 
+                    solar heating, and solar thermal energy. The amount of solar energy reaching Earth's 
+                    surface in one hour is more than the world's total energy consumption in a year.</p>
+                </div>
+                <div class="importance-visual">
+                    <div class="impact-grid">
+                        <div class="impact-item">
+                            <div class="impact-icon">🌱</div>
+                            <h4>Photosynthesis</h4>
+                            <p>Drives plant growth and oxygen production</p>
+                        </div>
+                        <div class="impact-item">
+                            <div class="impact-icon">🌡️</div>
+                            <h4>Climate Regulation</h4>
+                            <p>Maintains Earth's habitable temperature range</p>
+                        </div>
+                        <div class="impact-item">
+                            <div class="impact-icon">⚡</div>
+                            <h4>Renewable Energy</h4>
+                            <p>Clean, abundant source of power</p>
+                        </div>
+                        <div class="impact-item">
+                            <div class="impact-icon">⏰</div>
+                            <h4>Biological Rhythms</h4>
+                            <p>Regulates circadian rhythms in living organisms</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>The Sun</h3>
+                    <p>The heart of our Solar System, providing light, heat, and energy that sustains all life on Earth.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#overview">Overview</a></li>
+                        <li><a href="#characteristics">Characteristics</a></li>
+                        <li><a href="#structure">Structure</a></li>
+                        <li><a href="#visualization">3D Visualization</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="https://solarsystem.nasa.gov/solar-system/sun/overview/" target="_blank">NASA Sun</a></li>
+                        <li><a href="https://en.wikipedia.org/wiki/Sun" target="_blank">Wikipedia</a></li>
+                        <li><a href="https://sdo.gsfc.nasa.gov/" target="_blank">Solar Dynamics Observatory</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Solar Exploration. All information sourced from NASA and scientific resources.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/sun.js"></script>
+</body>
+</html>

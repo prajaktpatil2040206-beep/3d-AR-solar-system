@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Total Lunar Eclipse - LunarSphere</title>
+    <link rel="stylesheet" href="../css/lunarE.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Star Background -->
+    <div class="stars" id="stars"></div>
+    
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-moon"></i>
+                <a href="../projectRoot/lunarE.html" style="color: var(--purple); text-decoration: none;">LunarSphere</a>
+            </div>
+            <div class="nav-menu">
+                <a href="lunarE.html#home" class="nav-link"><i class="fas fa-home"></i> Home</a>
+                <a href="lunarE.html#eclipse-types" class="nav-link"><i class="fas fa-moon"></i> Eclipse Types</a>
+                <a href="lunarE.html#3d-viewer" class="nav-link"><i class="fas fa-cube"></i> 3D Viewer</a>
+                <a href="lunarE.html#resources" class="nav-link"><i class="fas fa-book"></i> Resources</a>
+                <a href="../projectRoot/solarE.html" class="nav-link"><i class="fas fa-sun"></i> Solar Eclipses</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Total Lunar Eclipse Section -->
+    <section class="eclipse-detail-page">
+        <div class="container">
+            <div class="back-nav">
+                <a href="lunarE.html#eclipse-types" class="back-btn">
+                    <i class="fas fa-arrow-left"></i> Back to Eclipse Types
+                </a>
+            </div>
+
+            <div class="eclipse-header">
+                <div class="eclipse-icon">
+                    <i class="fas fa-moon"></i>
+                    <i class="fas fa-globe overlay-icon"></i>
+                </div>
+                <h1 class="eclipse-title">Total Lunar Eclipse</h1>
+                <p class="eclipse-tagline">The Spectacular Blood Moon</p>
+            </div>
+
+            <div class="eclipse-content">
+                <div class="content-grid">
+                    <div class="main-content">
+                        <div class="info-card">
+                            <h2><i class="fas fa-info-circle"></i> Overview</h2>
+                            <p>A total lunar eclipse occurs when the Earth comes directly between the Sun and the Moon, casting its shadow completely over the Moon. This creates the breathtaking Blood Moon phenomenon.</p>
+                            
+                            <div class="key-facts">
+                                <h3>Key Characteristics</h3>
+                                <ul>
+                                    <li><strong>Duration:</strong> 1-2 hours of totality</li>
+                                    <li><strong>Visibility:</strong> Entire night side of Earth</li>
+                                    <li><strong>Frequency:</strong> Every 2.5 years on average</li>
+                                    <li><strong>Next Major:</strong> March 14, 2025</li>
+                                    <li><strong>Color:</strong> Red-orange (Blood Moon)</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="info-card">
+                            <h2><i class="fas fa-eye"></i> What to Expect</h2>
+                            <div class="expectation-grid">
+                                <div class="expectation-item">
+                                    <div class="expect-icon">🔴</div>
+                                    <h4>Blood Moon</h4>
+                                    <p>The Moon turns deep red or orange during totality</p>
+                                </div>
+                                <div class="expectation-item">
+                                    <div class="expect-icon">🌎</div>
+                                    <h4>Global Visibility</h4>
+                                    <p>Visible from anywhere on Earth's night side</p>
+                                </div>
+                                <div class="expectation-item">
+                                    <div class="expect-icon">👁️</div>
+                                    <h4>Safe Viewing</h4>
+                                    <p>Completely safe to view with naked eye</p>
+                                </div>
+                                <div class="expectation-item">
+                                    <div class="expect-icon">⏱️</div>
+                                    <h4>Long Duration</h4>
+                                    <p>Totality can last over 100 minutes</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="info-card">
+                            <h2><i class="fas fa-science"></i> The Science Behind the Blood Moon</h2>
+                            <p>The red color during a total lunar eclipse is caused by Rayleigh scattering - the same phenomenon that makes sunsets red. Earth's atmosphere bends sunlight and filters out blue light, allowing only red wavelengths to reach the Moon.</p>
+                            
+                            <div class="science-facts">
+                                <div class="science-item">
+                                    <h4>Rayleigh Scattering</h4>
+                                    <p>Atmosphere filters blue light</p>
+                                </div>
+                                <div class="science-item">
+                                    <h4>Earth's Shadow</h4>
+                                    <p>Umbra and penumbra regions</p>
+                                </div>
+                                <div class="science-item">
+                                    <h4>Atmospheric Conditions</h4>
+                                    <p>Affects color intensity</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="info-card">
+                            <h2><i class="fas fa-camera"></i> Photography Tips</h2>
+                            <p>Total lunar eclipses are excellent for photography. Here are some tips:</p>
+                            <ul class="safety-list">
+                                <li>Use a tripod for stability during long exposures</li>
+                                <li>Start with ISO 400 and adjust as needed</li>
+                                <li>Use manual focus for sharp images</li>
+                                <li>Bracket exposures to capture details</li>
+                                <li>Include landscape elements for context</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="sidebar">
+                        <div class="sidebar-card">
+                            <h3><i class="fas fa-images"></i> Gallery</h3>
+                            <div class="gallery-grid">
+                                <div class="gallery-item">
+                                    <img src="images/eclipse/lunar-total1.jpg" alt="Blood Moon" onclick="openFullScreen(this.src)">
+                                    <p>Blood Moon</p>
+                                </div>
+                                <div class="gallery-item">
+                                    <img src="images/eclipse/lunar-total2.jpg" alt="Total Eclipse Sequence" onclick="openFullScreen(this.src)">
+                                    <p>Eclipse Sequence</p>
+                                </div>
+                                <div class="gallery-item">
+                                    <img src="images/eclipse/lunar-total3.jpg" alt="Lunar Eclipse with Stars" onclick="openFullScreen(this.src)">
+                                    <p>With Stars</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="sidebar-card">
+                            <h3><i class="fas fa-video"></i> Videos</h3>
+                            <div class="video-list">
+                                <div class="video-item" onclick="playVideo('total-lunar')">
+                                    <i class="fas fa-play-circle"></i>
+                                    <div>
+                                        <h4>Blood Moon Time-lapse</h4>
+                                        <p>Complete eclipse progression</p>
+                                    </div>
+                                </div>
+                                <div class="video-item" onclick="playVideo('lunar-science')">
+                                    <i class="fas fa-play-circle"></i>
+                                    <div>
+                                        <h4>Science Explained</h4>
+                                        <p>How lunar eclipses work</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="sidebar-card">
+                            <h3><i class="fas fa-calendar-alt"></i> Upcoming Events</h3>
+                            <div class="events-list">
+                                <div class="event-item">
+                                    <div class="event-date">
+                                        <strong>Mar 14, 2025</strong>
+                                    </div>
+                                    <div class="event-location">
+                                        Americas, Europe, Africa
+                                    </div>
+                                </div>
+                                <div class="event-item">
+                                    <div class="event-date">
+                                        <strong>Sep 7, 2025</strong>
+                                    </div>
+                                    <div class="event-location">
+                                        Asia, Australia, Pacific
+                                    </div>
+                                </div>
+                                <div class="event-item">
+                                    <div class="event-date">
+                                        <strong>Mar 3, 2026</strong>
+                                    </div>
+                                    <div class="event-location">
+                                        Americas, Europe, Africa
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="sidebar-card">
+                            <h3><i class="fas fa-lightbulb"></i> Viewing Tips</h3>
+                            <ul class="tips-list">
+                                <li>No special equipment needed</li>
+                                <li>Best viewed from dark locations</li>
+                                <li>Watch for color changes</li>
+                                <li>Perfect for photography</li>
+                                <li>Great for group viewing</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-section">
+                    <h2>Experience in 3D</h2>
+                    <p>View this spectacular phenomenon in our interactive 3D viewer</p>
+                    <a href="lunarE.html#3d-viewer" class="btn-primary">
+                        <i class="fas fa-cube"></i> Open 3D Viewer
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Full Screen Image Viewer -->
+    <div class="full-screen-viewer">
+        <div class="full-screen-content">
+            <span class="close-btn">&times;</span>
+            <img src="" alt="Full Screen Image" class="full-screen-img">
+            <div class="zoom-controls">
+                <button class="zoom-in">➕</button>
+                <button class="zoom-out">➖</button>
+                <button class="reset-zoom">↺</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-moon"></i>
+                    LunarSphere
+                </div>
+                <p class="footer-text">
+                    © 2024 LunarSphere | Lunar Eclipse Explorer<br>
+                    Exploring the wonders of our night sky
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/eclipse-details.js"></script>
+</body>
+</html>

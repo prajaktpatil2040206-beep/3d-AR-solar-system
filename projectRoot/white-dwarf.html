@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>White Dwarf Stars - Interactive Space Explorer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Exo+2:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #8fbfff;
+            --primary-dark: #7aafff;
+            --secondary: #a8c7ff;
+            --accent: #c2d7ff;
+            --dark: #0a0a1a;
+            --darker: #050510;
+            --light: #e0e0e0;
+            --gray: #8a8a9a;
+        }
+
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background: #000;
+            color: var(--light);
+            overflow-x: hidden;
+            height: 100vh;
+        }
+
+        #space-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 26, 0.7);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(143, 191, 255, 0.3);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo h1 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .nav-logo span {
+            color: var(--gray);
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--light);
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* Hero Section - 3D White Dwarf */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dwarf-container {
+            position: relative;
+            width: 400px;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .dwarf-3d {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #ffffff, #c2d7ff, #8fbfff);
+            box-shadow: 
+                0 0 80px rgba(143, 191, 255, 0.8),
+                0 0 160px rgba(143, 191, 255, 0.6),
+                inset 0 0 40px rgba(255, 255, 255, 0.5);
+            position: relative;
+            transform-style: preserve-3d;
+            animation: rotate3d 30s infinite linear, subtle-pulsate 15s infinite ease-in-out;
+        }
+
+        .dwarf-info {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(10, 10, 26, 0.8);
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(143, 191, 255, 0.3);
+        }
+
+        .dwarf-info h2 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        @keyframes rotate3d {
+            0% { transform: rotateY(0deg) rotateX(15deg); }
+            100% { transform: rotateY(360deg) rotateX(15deg); }
+        }
+
+        @keyframes subtle-pulsate {
+            0% { 
+                transform: rotateY(0deg) rotateX(15deg) scale(1);
+                box-shadow: 0 0 80px rgba(143, 191, 255, 0.8), 0 0 160px rgba(143, 191, 255, 0.6);
+            }
+            50% { 
+                transform: rotateY(180deg) rotateX(15deg) scale(1.02);
+                box-shadow: 0 0 100px rgba(143, 191, 255, 0.9), 0 0 180px rgba(143, 191, 255, 0.7);
+            }
+            100% { 
+                transform: rotateY(360deg) rotateX(15deg) scale(1);
+                box-shadow: 0 0 80px rgba(143, 191, 255, 0.8), 0 0 160px rgba(143, 191, 255, 0.6);
+            }
+        }
+
+        /* Floating Info Panels */
+        .info-panels {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .info-panel {
+            position: absolute;
+            background: rgba(10, 10, 26, 0.8);
+            padding: 1.5rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(143, 191, 255, 0.3);
+            width: 280px;
+            pointer-events: auto;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .info-panel:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(143, 191, 255, 0.3);
+        }
+
+        .panel-1 {
+            top: 20%;
+            left: 10%;
+        }
+
+        .panel-2 {
+            top: 60%;
+            right: 10%;
+        }
+
+        .panel-3 {
+            bottom: 20%;
+            left: 20%;
+        }
+
+        .info-panel h3 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .info-panel p {
+            color: var(--gray);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .info-panel .value {
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Quick Facts Section */
+        .quick-facts {
+            padding: 5rem 0;
+            background: rgba(10, 10, 26, 0.5);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .fact-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(143, 191, 255, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .fact-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(143, 191, 255, 0.2);
+        }
+
+        .fact-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .fact-card h3 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .fact-value {
+            font-size: 1.5rem;
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .fact-desc {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Characteristics Section */
+        .characteristics {
+            padding: 5rem 0;
+        }
+
+        .char-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .char-text h3 {
+            color: var(--secondary);
+            margin: 2rem 0 1rem 0;
+            font-size: 1.5rem;
+        }
+
+        .char-text h3:first-child {
+            margin-top: 0;
+        }
+
+        .char-text p {
+            margin-bottom: 1.5rem;
+            color: var(--gray);
+            line-height: 1.8;
+        }
+
+        .data-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(168, 199, 255, 0.2);
+        }
+
+        .data-card h4 {
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-size: 1.3rem;
+        }
+
+        .data-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .data-item:last-child {
+            border-bottom: none;
+        }
+
+        .data-item span:first-child {
+            color: var(--gray);
+        }
+
+        .data-item span:last-child {
+            color: var(--light);
+            font-weight: 500;
+        }
+
+        /* Structure Section */
+        .structure {
+            padding: 5rem 0;
+            background: rgba(10, 10, 26, 0.5);
+        }
+
+        .structure-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .stellar-layers {
+            position: relative;
+            width: 100%;
+            height: 350px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .layer {
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .layer.core {
+            top: 0;
+            left: 35%;
+            right: 35%;
+            bottom: 70%;
+            background: linear-gradient(to bottom, #8fbfff, #7aafff);
+            border-radius: 50% 50% 0 0;
+        }
+
+        .layer.mantle {
+            top: 30%;
+            left: 20%;
+            right: 20%;
+            bottom: 30%;
+            background: linear-gradient(to bottom, #a8c7ff, #8fbfff);
+        }
+
+        .layer.atmosphere {
+            top: 70%;
+            left: 5%;
+            right: 5%;
+            bottom: 0;
+            background: linear-gradient(to bottom, #c2d7ff, #a8c7ff);
+            border-radius: 0 0 10px 10px;
+        }
+
+        .layer-label {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .layer p {
+            font-size: 0.8rem;
+            margin: 0;
+            opacity: 0.9;
+        }
+
+        .structure-info h3 {
+            color: var(--secondary);
+            margin: 1.5rem 0 1rem 0;
+        }
+
+        .structure-info h3:first-child {
+            margin-top: 0;
+        }
+
+        .structure-info p {
+            color: var(--gray);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Evolution Section */
+        .evolution {
+            padding: 5rem 0;
+        }
+
+        .evolution-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .evolution-stages {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .stage {
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .stage.main-sequence {
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 75%;
+            background: linear-gradient(to bottom, #ffd166, #e6b850);
+            border-radius: 10px 10px 0 0;
+        }
+
+        .stage.red-giant {
+            top: 25%;
+            left: 0;
+            right: 0;
+            bottom: 50%;
+            background: linear-gradient(to bottom, #ff6b35, #e65a2b);
+        }
+
+        .stage.planetary-nebula {
+            top: 50%;
+            left: 0;
+            right: 0;
+            bottom: 25%;
+            background: linear-gradient(to bottom, #9b4de3, #8a2be2);
+        }
+
+        .stage.white-dwarf {
+            top: 75%;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, #8fbfff, #7aafff);
+            border-radius: 0 0 10px 10px;
+        }
+
+        .stage-label {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .stage p {
+            font-size: 0.8rem;
+            margin: 0;
+            opacity: 0.9;
+        }
+
+        .evolution-info h3 {
+            color: var(--secondary);
+            margin: 1.5rem 0 1rem 0;
+        }
+
+        .evolution-info h3:first-child {
+            margin-top: 0;
+        }
+
+        .evolution-info p {
+            color: var(--gray);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Stellar Features Section */
+        .stellar-features {
+            padding: 5rem 0;
+            background: rgba(10, 10, 26, 0.5);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2.5rem 2rem;
+            border-radius: 15px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(143, 191, 255, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(143, 191, 255, 0.2);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .feature-card h3 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        .feature-card p {
+            color: var(--gray);
+            line-height: 1.7;
+        }
+
+        /* Examples Section */
+        .examples {
+            padding: 5rem 0;
+            background: rgba(10, 10, 26, 0.5);
+        }
+
+        .examples-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .example-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(143, 191, 255, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .example-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .example-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .example-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .example-card:hover .example-image img {
+            transform: scale(1.1);
+        }
+
+        .example-content {
+            padding: 1.5rem;
+        }
+
+        .example-card h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.4rem;
+        }
+
+        .example-type {
+            color: var(--secondary);
+            font-family: 'Orbitron', sans-serif;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .example-desc {
+            color: var(--gray);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .example-specs {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .example-specs span {
+            background: rgba(143, 191, 255, 0.1);
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            color: var(--light);
+        }
+
+        /* Timeline Section */
+        .timeline-section {
+            padding: 5rem 0;
+            background: rgba(10, 10, 26, 0.5);
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+            border-radius: 10px;
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+
+        .timeline-content {
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(143, 191, 255, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-5px);
+        }
+
+        .timeline-content h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-content p {
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--secondary);
+            border: 4px solid var(--primary);
+            top: 20px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .timeline-item:nth-child(odd)::after {
+            right: -10px;
+        }
+
+        .timeline-item:nth-child(even)::after {
+            left: -10px;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--darker);
+            padding: 3rem 0 1rem;
+            border-top: 1px solid rgba(143, 191, 255, 0.3);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .footer-section h4 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        .footer-section p {
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section ul li a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section ul li a:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Scroll Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background-color: var(--dark);
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
+                padding: 2rem 0;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .dwarf-container {
+                width: 300px;
+                height: 300px;
+            }
+
+            .dwarf-3d {
+                width: 150px;
+                height: 150px;
+            }
+
+            .info-panel {
+                width: 250px;
+            }
+
+            .panel-1, .panel-2, .panel-3 {
+                position: static;
+                margin: 1rem auto;
+            }
+
+            .info-panels {
+                position: static;
+                height: auto;
+            }
+
+            .char-content,
+            .structure-content,
+            .evolution-content {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline::after {
+                left: 31px;
+            }
+
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+
+            .timeline-item::after {
+                left: 21px;
+            }
+
+            .timeline-item:nth-child(odd)::after {
+                right: auto;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .stellar-layers {
+                height: 300px;
+            }
+            
+            .evolution-stages {
+                height: 350px;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .dwarf-container {
+                width: 250px;
+                height: 250px;
+            }
+
+            .dwarf-3d {
+                width: 120px;
+                height: 120px;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .stellar-layers {
+                height: 250px;
+            }
+            
+            .evolution-stages {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Space Background Canvas -->
+    <canvas id="space-canvas"></canvas>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h1>WHITE DWARF STARS</h1>
+                <span>Interactive Space Explorer</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#overview" class="nav-link">Overview</a></li>
+                <li><a href="#characteristics" class="nav-link">Characteristics</a></li>
+                <li><a href="#structure" class="nav-link">Structure</a></li>
+                <li><a href="#evolution" class="nav-link">Evolution</a></li>
+                <li><a href="#examples" class="nav-link">Examples</a></li>
+                <li><a href="#timeline" class="nav-link">Future</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with 3D White Dwarf -->
+    <section class="hero">
+        <div class="dwarf-container">
+            <div class="dwarf-3d" id="interactive-dwarf"></div>
+            <div class="dwarf-info">
+                <h2>White Dwarf Star</h2>
+                <p>Stellar Remnant | Dense & Degenerate</p>
+            </div>
+        </div>
+
+        <!-- Floating Info Panels -->
+        <div class="info-panels">
+            <div class="info-panel panel-1">
+                <h3>Extreme Density</h3>
+                <p>White dwarfs are incredibly dense, with masses comparable to the Sun but sizes similar to Earth.</p>
+                <p class="value">1,000,000 g/cm³</p>
+                <p>A teaspoon of white dwarf material would weigh about 5 tons on Earth.</p>
+            </div>
+            <div class="info-panel panel-2">
+                <h3>Electron Degeneracy</h3>
+                <p>White dwarfs are supported against gravity by</p>
+                <p class="value">Electron Degeneracy Pressure</p>
+                <p>A quantum mechanical effect that prevents further collapse.</p>
+            </div>
+            <div class="info-panel panel-3">
+                <h3>Slow Cooling</h3>
+                <p>White dwarfs have no energy sources and slowly radiate away their residual heat over billions of years.</p>
+                <p class="value">Cooling Time: Trillions of Years</p>
+                <p>Eventually becoming black dwarfs, though none exist yet in the universe.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Facts Section -->
+    <section class="quick-facts" id="overview">
+        <div class="container">
+            <h2 class="section-title">White Dwarf Quick Facts</h2>
+            <div class="facts-grid">
+                <div class="fact-card">
+                    <div class="fact-icon"><i class="fas fa-compress-arrows-alt"></i></div>
+                    <h3>Size</h3>
+                    <p class="fact-value">Earth-sized</p>
+                    <p class="fact-desc">~0.01 R☉ (Earth radius)</p>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-icon"><i class="fas fa-weight-hanging"></i></div>
+                    <h3>Mass</h3>
+                    <p class="fact-value">0.1-1.4 M☉</p>
+                    <p class="fact-desc">Solar mass in Earth volume</p>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-icon"><i class="fas fa-temperature-high"></i></div>
+                    <h3>Temperature</h3>
+                    <p class="fact-value">5,000-150,000 K</p>
+                    <p class="fact-desc">Initially very hot</p>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-icon"><i class="fas fa-hourglass-end"></i></div>
+                    <h3>Cooling Time</h3>
+                    <p class="fact-value">Billions of Years</p>
+                    <p class="fact-desc">Slowly fading over time</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Characteristics Section -->
+    <section class="characteristics" id="characteristics">
+        <div class="container">
+            <h2 class="section-title">White Dwarf Characteristics</h2>
+            <div class="char-content">
+                <div class="char-text">
+                    <h3>Stellar Remnants</h3>
+                    <p>White dwarfs represent the final evolutionary stage for the vast majority of stars, including our Sun. They form when low to intermediate-mass stars (up to about 8 solar masses) exhaust their nuclear fuel and expel their outer layers, leaving behind their hot, dense cores. These stellar remnants contain approximately the mass of the Sun compressed into a volume comparable to Earth.</p>
+                    
+                    <h3>Quantum Mechanical Support</h3>
+                    <p>Unlike main sequence stars supported by thermal pressure from nuclear fusion, white dwarfs are prevented from further gravitational collapse by electron degeneracy pressure - a quantum mechanical effect arising from the Pauli exclusion principle. This pressure depends only on density, not temperature, making white dwarfs incredibly stable but unable to generate new energy.</p>
+                    
+                    <h3>Composition and Classification</h3>
+                    <p>Most white dwarfs have carbon-oxygen cores, the ashes of helium fusion, surrounded by thin layers of helium and hydrogen. They are classified by their spectral features: DA (hydrogen-dominated atmospheres), DB (helium-dominated), and DC (featureless continuum). The majority (about 80%) are DA white dwarfs.</p>
+                </div>
+                <div class="char-visual">
+                    <div class="data-card">
+                        <h4>White Dwarf Data</h4>
+                        <div class="data-item">
+                            <span>Chandrasekhar Limit:</span>
+                            <span>1.44 M☉</span>
+                        </div>
+                        <div class="data-item">
+                            <span>Density:</span>
+                            <span>10⁵-10⁹ g/cm³</span>
+                        </div>
+                        <div class="data-item">
+                            <span>Surface Gravity:</span>
+                            <span>10⁵-10⁸ m/s²</span>
+                        </div>
+                        <div class="data-item">
+                            <span>Luminosity:</span>
+                            <span>0.0001-100 L☉</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Structure Section -->
+    <section class="structure" id="structure">
+        <div class="container">
+            <h2 class="section-title">Internal Structure & Composition</h2>
+            <div class="structure-content">
+                <div class="structure-image">
+                    <div class="stellar-layers">
+                        <div class="layer core">
+                            <div class="layer-label">Carbon-Oxygen Core</div>
+                            <p>Crystallizing degenerate matter</p>
+                        </div>
+                        <div class="layer mantle">
+                            <div class="layer-label">Helium Layer</div>
+                            <p>Non-degenerate helium envelope</p>
+                        </div>
+                        <div class="layer atmosphere">
+                            <div class="layer-label">Hydrogen Atmosphere</div>
+                            <p>Thin layer of hydrogen</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="structure-info">
+                    <h3>Degenerate Matter Core</h3>
+                    <p>The core of a white dwarf consists of electron-degenerate matter, primarily carbon and oxygen nuclei embedded in a sea of electrons. As white dwarfs cool, this core begins to crystallize, forming a giant crystal lattice. The crystallization process releases latent heat, slowing the white dwarf's cooling.</p>
+                    
+                    <h3>Layered Structure</h3>
+                    <p>White dwarfs have a stratified structure with the dense degenerate core surrounded by a mantle of non-degenerate helium. The outermost layer is a thin atmosphere of hydrogen (in DA white dwarfs) or helium (in DB white dwarfs). This atmosphere is only a few meters thick but contains virtually all the white dwarf's spectral features.</p>
+                    
+                    <h3>Gravitational Separation</h3>
+                    <p>In white dwarfs, elements separate by gravity with the heaviest elements sinking to the core. This gravitational settling creates the distinct layered structure and explains why most white dwarf atmospheres show almost pure hydrogen or helium, despite the star having previously fused heavier elements.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Evolution Section -->
+    <section class="evolution" id="evolution">
+        <div class="container">
+            <h2 class="section-title">Evolution to White Dwarf</h2>
+            <div class="evolution-content">
+                <div class="evolution-image">
+                    <div class="evolution-stages">
+                        <div class="stage main-sequence">
+                            <div class="stage-label">Main Sequence</div>
+                            <p>Hydrogen fusion in core</p>
+                        </div>
+                        <div class="stage red-giant">
+                            <div class="stage-label">Red Giant</div>
+                            <p>Shell hydrogen/helium burning</p>
+                        </div>
+                        <div class="stage planetary-nebula">
+                            <div class="stage-label">Planetary Nebula</div>
+                            <p>Expelled outer layers</p>
+                        </div>
+                        <div class="stage white-dwarf">
+                            <div class="stage-label">White Dwarf</div>
+                            <p>Exposed stellar core</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="evolution-info">
+                    <h3>From Main Sequence to White Dwarf</h3>
+                    <p>Stars with initial masses up to about 8 solar masses end their lives as white dwarfs. After exhausting hydrogen in their cores, they expand into red giants, then asymptotic giant branch stars, experiencing thermal pulses and heavy mass loss before finally expelling their envelopes to form planetary nebulae.</p>
+                    
+                    <h3>Planetary Nebula Phase</h3>
+                    <p>The transition to a white dwarf involves the spectacular planetary nebula phase, where the star expels its outer layers at high velocity. The exposed hot core (pre-white dwarf) ionizes this ejected material, creating beautiful, often symmetric nebulae that visible for about 10,000 years before dispersing into space.</p>
+                    
+                    <h3>Initial Cooling</h3>
+                    <p>Newly formed white dwarfs are extremely hot (100,000K or more) and luminous. They initially cool rapidly as their residual thermal energy escapes through neutrino emission. After about 100 million years, photon emission becomes the dominant cooling mechanism, and the cooling rate slows dramatically.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stellar Features Section -->
+    <section class="stellar-features">
+        <div class="container">
+            <h2 class="section-title">Key White Dwarf Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h3>Crystallization</h3>
+                    <p>As white dwarfs cool below about 10,000K, their carbon-oxygen cores begin to crystallize, forming giant diamond-like structures. This phase transition releases latent heat that significantly slows the cooling process.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-balance-scale"></i>
+                    </div>
+                    <h3>Mass-Radius Relation</h3>
+                    <p>White dwarfs follow an inverse mass-radius relationship - more massive white dwarfs are actually smaller due to stronger gravitational compression. This unique property distinguishes them from normal stars.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-hourglass-half"></i>
+                    </div>
+                    <h3>Cosmic Clocks</h3>
+                    <p>White dwarfs cool at predictable rates, making them excellent cosmic clocks for dating stellar populations. Their cooling sequences allow astronomers to determine the ages of star clusters and the galactic disk.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bomb"></i>
+                    </div>
+                    <h3>Type Ia Supernovae</h3>
+                    <p>White dwarfs in binary systems can accrete matter from companions. If they approach the Chandrasekhar limit (1.44 solar masses), they may undergo thermonuclear explosions as Type Ia supernovae.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Examples Section -->
+    <section class="examples" id="examples">
+        <div class="container">
+            <h2 class="section-title">Famous White Dwarf Stars</h2>
+            <div class="examples-grid">
+                <div class="example-card">
+                    <div class="example-image">
+                        <img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Sirius B">
+                    </div>
+                    <div class="example-content">
+                        <h3>Sirius B</h3>
+                        <p class="example-type">DA2</p>
+                        <p class="example-desc">The companion to Sirius A and the first white dwarf discovered. With a mass similar to the Sun but a radius only slightly larger than Earth, it demonstrates the extreme density of white dwarfs.</p>
+                        <div class="example-specs">
+                            <span>Distance: 8.6 ly</span>
+                            <span>Mass: 1.02 M☉</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="example-card">
+                    <div class="example-image">
+                        <img src="https://images.unsplash.com/photo-1465101162946-4377e57745c3?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Procyon B">
+                    </div>
+                    <div class="example-content">
+                        <h3>Procyon B</h3>
+                        <p class="example-type">DQZ</p>
+                        <p class="example-desc">The faint white dwarf companion to Procyon A. It's one of the closest white dwarfs to Earth and has a relatively low mass, suggesting it formed from a star that lost significant mass during its evolution.</p>
+                        <div class="example-specs">
+                            <span>Distance: 11.5 ly</span>
+                            <span>Mass: 0.60 M☉</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="example-card">
+                    <div class="example-image">
+                        <img src="https://images.unsplash.com/photo-1446776877081-d282a0f896e2?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Van Maanen's Star">
+                    </div>
+                    <div class="example-content">
+                        <h3>Van Maanen's Star</h3>
+                        <p class="example-type">DZ7</p>
+                        <p class="example-desc">The closest known solitary white dwarf to Earth, located just 14 light-years away. It's a relatively cool white dwarf with evidence of heavy elements in its atmosphere, suggesting accretion of planetary debris.</p>
+                        <div class="example-specs">
+                            <span>Distance: 14.1 ly</span>
+                            <span>Age: ~3 billion yr</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="timeline-section" id="timeline">
+        <div class="container">
+            <h2 class="section-title">White Dwarf Future Timeline</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Hot White Dwarf</h3>
+                        <p>Newly formed white dwarfs have temperatures over 100,000K and are extremely luminous. They initially cool rapidly through neutrino emission before settling into slower photon cooling.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Crystallization Begins</h3>
+                        <p>As the white dwarf cools below about 10,000K, its carbon-oxygen core begins to crystallize, forming a giant crystal lattice. This phase transition releases latent heat that slows cooling.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Cool White Dwarf</h3>
+                        <p>After billions of years, the white dwarf cools to temperatures similar to the Sun (~6,000K). Its luminosity has decreased dramatically, and it continues cooling at a very slow rate.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Black Dwarf</h3>
+                        <p>After trillions of years, the white dwarf would theoretically cool to become a black dwarf - a cold, dark stellar remnant. However, the universe is not old enough for any black dwarfs to exist yet.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Possible Supernova</h3>
+                        <p>If a white dwarf in a binary system accretes enough matter to approach the Chandrasekhar limit (1.44 solar masses), it may explode as a Type Ia supernova, completely disrupting the star.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Proton Decay Era</h3>
+                        <p>In the extremely distant future (10³⁴+ years), if protons are unstable as predicted by some theories, white dwarfs would slowly evaporate through proton decay, eventually disappearing entirely.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>White Dwarf Stars</h3>
+                    <p>The final evolutionary stage for the vast majority of stars, representing stellar cores that have exhausted their nuclear fuel and are supported against gravity by electron degeneracy pressure. These dense, Earth-sized remnants slowly cool over billions of years, serving as cosmic clocks and laboratories for extreme physics.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#overview">Overview</a></li>
+                        <li><a href="#characteristics">Characteristics</a></li>
+                        <li><a href="#structure">Structure</a></li>
+                        <li><a href="#evolution">Evolution</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="https://science.nasa.gov/universe/stars/" target="_blank">NASA Stars</a></li>
+                        <li><a href="https://en.wikipedia.org/wiki/White_dwarf" target="_blank">Wikipedia</a></li>
+                        <li><a href="https://www.eso.org/public/" target="_blank">ESO</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Stellar Explorer. All information sourced from astronomical research and observations.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Space Background with Stars
+        const canvas = document.getElementById('space-canvas');
+        const ctx = canvas.getContext('2d');
+        let stars = [];
+        
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            initStars();
+        }
+        
+        function initStars() {
+            stars = [];
+            const starCount = Math.min(200, Math.floor((canvas.width * canvas.height) / 5000));
+            
+            for (let i = 0; i < starCount; i++) {
+                stars.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    size: Math.random() * 2 + 0.5,
+                    speed: Math.random() * 0.5 + 0.1,
+                    brightness: Math.random() * 0.5 + 0.5
+                });
+            }
+        }
+        
+        function drawStars() {
+            ctx.fillStyle = 'black';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            stars.forEach(star => {
+                ctx.beginPath();
+                ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 255, 255, ${star.brightness})`;
+                ctx.fill();
+                
+                // Move stars for parallax effect
+                star.x -= star.speed;
+                if (star.x < -10) {
+                    star.x = canvas.width + 10;
+                    star.y = Math.random() * canvas.height;
+                }
+            });
+            
+            requestAnimationFrame(drawStars);
+        }
+        
+        // Initialize space background
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+        drawStars();
+
+        // Mobile Navigation Toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+
+        if (hamburger && navMenu) {
+            hamburger.addEventListener('click', () => {
+                hamburger.classList.toggle('active');
+                navMenu.classList.toggle('active');
+            });
+
+            // Close mobile menu when clicking on a link
+            document.querySelectorAll('.nav-link').forEach(n => n.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            }));
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Interactive White Dwarf
+        const dwarf = document.getElementById('interactive-dwarf');
+        let isRotating = true;
+
+        if (dwarf) {
+            dwarf.addEventListener('click', () => {
+                if (isRotating) {
+                    dwarf.style.animationPlayState = 'paused';
+                } else {
+                    dwarf.style.animationPlayState = 'running';
+                }
+                isRotating = !isRotating;
+            });
+        }
+
+        // Parallax effect for floating panels
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const panels = document.querySelectorAll('.info-panel');
+            
+            panels.forEach((panel, index) => {
+                const speed = 0.1 + (index * 0.05);
+                panel.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections for fade-in animation
+        document.querySelectorAll('section').forEach(section => {
+            section.classList.add('fade-in');
+            observer.observe(section);
+        });
+
+        console.log('Interactive White Dwarf Star Explorer Loaded!');
+    </script>
+</body>
+</html>

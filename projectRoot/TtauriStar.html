@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>T Tauri Stars - Interactive Space Explorer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Exo+2:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #4a9fff;
+            --primary-dark: #3a8bef;
+            --secondary: #6bb5ff;
+            --accent: #8bcaff;
+            --dark: #0a0a1a;
+            --darker: #050510;
+            --light: #e0e0e0;
+            --gray: #8a8a9a;
+        }
+
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background: #000;
+            color: var(--light);
+            overflow-x: hidden;
+            height: 100vh;
+        }
+
+        #space-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 26, 0.7);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(74, 159, 255, 0.3);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo h1 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .nav-logo span {
+            color: var(--gray);
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--light);
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* Hero Section - 3D T Tauri Star */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ttauri-container {
+            position: relative;
+            width: 500px;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ttauri-3d {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #8bcaff, #4a9fff, #3a8bef);
+            box-shadow: 
+                0 0 100px rgba(74, 159, 255, 0.8),
+                0 0 200px rgba(74, 159, 255, 0.6),
+                inset 0 0 50px rgba(255, 255, 255, 0.3);
+            position: relative;
+            transform-style: preserve-3d;
+            animation: rotate3d 20s infinite linear, pulsate 5s infinite ease-in-out;
+        }
+
+        .accretion-disk {
+            position: absolute;
+            width: 450px;
+            height: 150px;
+            background: 
+                radial-gradient(circle at center, transparent 30%, rgba(74, 159, 255, 0.1) 50%, transparent 70%),
+                conic-gradient(from 0deg, 
+                    transparent 0deg, 
+                    rgba(74, 159, 255, 0.2) 30deg, 
+                    rgba(107, 181, 255, 0.3) 90deg, 
+                    rgba(74, 159, 255, 0.4) 150deg, 
+                    rgba(139, 202, 255, 0.5) 210deg, 
+                    rgba(74, 159, 255, 0.4) 270deg, 
+                    rgba(74, 159, 255, 0.2) 330deg, 
+                    transparent 360deg);
+            border-radius: 50%;
+            transform: rotateX(75deg);
+            animation: rotateDisk 15s infinite linear;
+        }
+
+        .ttauri-info {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(10, 10, 26, 0.8);
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(74, 159, 255, 0.3);
+        }
+
+        .ttauri-info h2 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        @keyframes rotate3d {
+            0% { transform: rotateY(0deg) rotateX(10deg); }
+            100% { transform: rotateY(360deg) rotateX(10deg); }
+        }
+
+        @keyframes rotateDisk {
+            0% { transform: rotateX(75deg) rotateZ(0deg); }
+            100% { transform: rotateX(75deg) rotateZ(360deg); }
+        }
+
+        @keyframes pulsate {
+            0% { box-shadow: 0 0 100px rgba(74, 159, 255, 0.8), 0 0 200px rgba(74, 159, 255, 0.6); }
+            50% { box-shadow: 0 0 120px rgba(74, 159, 255, 0.9), 0 0 240px rgba(74, 159, 255, 0.7); }
+            100% { box-shadow: 0 0 100px rgba(74, 159, 255, 0.8), 0 0 200px rgba(74, 159, 255, 0.6); }
+        }
+
+        /* Floating Info Panels */
+        .info-panels {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .info-panel {
+            position: absolute;
+            background: rgba(10, 10, 26, 0.8);
+            padding: 1.5rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(74, 159, 255, 0.3);
+            width: 280px;
+            pointer-events: auto;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .info-panel:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(74, 159, 255, 0.3);
+        }
+
+        .panel-1 {
+            top: 20%;
+            left: 10%;
+        }
+
+        .panel-2 {
+            top: 60%;
+            right: 10%;
+        }
+
+        .panel-3 {
+            bottom: 20%;
+            left: 20%;
+        }
+
+        .info-panel h3 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .info-panel p {
+            color: var(--gray);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .info-panel .value {
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Quick Facts Section */
+        .quick-facts {
+            padding: 5rem 0;
+            background: rgba(10, 10, 26, 0.5);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .fact-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(74, 159, 255, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .fact-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(74, 159, 255, 0.2);
+        }
+
+        .fact-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .fact-card h3 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .fact-value {
+            font-size: 1.5rem;
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .fact-desc {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Characteristics Section */
+        .characteristics {
+            padding: 5rem 0;
+        }
+
+        .char-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .char-text h3 {
+            color: var(--secondary);
+            margin: 2rem 0 1rem 0;
+            font-size: 1.5rem;
+        }
+
+        .char-text h3:first-child {
+            margin-top: 0;
+        }
+
+        .char-text p {
+            margin-bottom: 1.5rem;
+            color: var(--gray);
+            line-height: 1.8;
+        }
+
+        .data-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(107, 181, 255, 0.2);
+        }
+
+        .data-card h4 {
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-size: 1.3rem;
+        }
+
+        .data-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .data-item:last-child {
+            border-bottom: none;
+        }
+
+        .data-item span:first-child {
+            color: var(--gray);
+        }
+
+        .data-item span:last-child {
+            color: var(--light);
+            font-weight: 500;
+        }
+
+        /* Formation Section */
+        .formation {
+            padding: 5rem 0;
+            background: rgba(10, 10, 26, 0.5);
+        }
+
+        .formation-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .formation-stages {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .stage {
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .stage.protostar {
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 75%;
+            background: linear-gradient(to bottom, #ff6b35, #e65a2b);
+            border-radius: 10px 10px 0 0;
+        }
+
+        .stage.classical {
+            top: 25%;
+            left: 0;
+            right: 0;
+            bottom: 50%;
+            background: linear-gradient(to bottom, #4a9fff, #3a8bef);
+        }
+
+        .stage.weak-lined {
+            top: 50%;
+            left: 0;
+            right: 0;
+            bottom: 25%;
+            background: linear-gradient(to bottom, #6bb5ff, #4a9fff);
+        }
+
+        .stage.naked {
+            top: 75%;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, #8bcaff, #6bb5ff);
+            border-radius: 0 0 10px 10px;
+        }
+
+        .stage-label {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .stage p {
+            font-size: 0.8rem;
+            margin: 0;
+            opacity: 0.9;
+        }
+
+        .formation-info h3 {
+            color: var(--secondary);
+            margin: 1.5rem 0 1rem 0;
+        }
+
+        .formation-info h3:first-child {
+            margin-top: 0;
+        }
+
+        .formation-info p {
+            color: var(--gray);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Interactive Spectrum */
+        .spectrum-section {
+            padding: 5rem 0;
+        }
+
+        .spectrum-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: rgba(10, 10, 26, 0.7);
+            border-radius: 20px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(74, 159, 255, 0.3);
+        }
+
+        .spectrum-visual {
+            height: 200px;
+            background: linear-gradient(to right, #1a0b2e, #0a0a1a, #0a1a2e);
+            border-radius: 10px;
+            margin: 2rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .spectrum-line {
+            position: absolute;
+            width: 4px;
+            height: 100%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 10px currentColor;
+            cursor: pointer;
+            transition: height 0.3s ease;
+        }
+
+        .spectrum-line:hover {
+            height: 120%;
+        }
+
+        .spectrum-info {
+            display: none;
+            margin-top: 1rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+
+        .spectrum-info.active {
+            display: block;
+        }
+
+        /* Stellar Features Section */
+        .stellar-features {
+            padding: 5rem 0;
+            background: rgba(10, 10, 26, 0.5);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2.5rem 2rem;
+            border-radius: 15px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(74, 159, 255, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(74, 159, 255, 0.2);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .feature-card h3 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        .feature-card p {
+            color: var(--gray);
+            line-height: 1.7;
+        }
+
+        /* Examples Section */
+        .examples {
+            padding: 5rem 0;
+            background: rgba(10, 10, 26, 0.5);
+        }
+
+        .examples-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .example-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(74, 159, 255, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .example-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .example-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .example-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .example-card:hover .example-image img {
+            transform: scale(1.1);
+        }
+
+        .example-content {
+            padding: 1.5rem;
+        }
+
+        .example-card h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.4rem;
+        }
+
+        .example-type {
+            color: var(--secondary);
+            font-family: 'Orbitron', sans-serif;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .example-desc {
+            color: var(--gray);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .example-specs {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .example-specs span {
+            background: rgba(74, 159, 255, 0.1);
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            color: var(--light);
+        }
+
+        /* Timeline Section */
+        .timeline-section {
+            padding: 5rem 0;
+            background: rgba(10, 10, 26, 0.5);
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+            border-radius: 10px;
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+
+        .timeline-content {
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(74, 159, 255, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-5px);
+        }
+
+        .timeline-content h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-content p {
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--secondary);
+            border: 4px solid var(--primary);
+            top: 20px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .timeline-item:nth-child(odd)::after {
+            right: -10px;
+        }
+
+        .timeline-item:nth-child(even)::after {
+            left: -10px;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--darker);
+            padding: 3rem 0 1rem;
+            border-top: 1px solid rgba(74, 159, 255, 0.3);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .footer-section h4 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        .footer-section p {
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section ul li a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section ul li a:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Scroll Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background-color: var(--dark);
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
+                padding: 2rem 0;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .ttauri-container {
+                width: 300px;
+                height: 300px;
+            }
+
+            .ttauri-3d {
+                width: 200px;
+                height: 200px;
+            }
+
+            .accretion-disk {
+                width: 270px;
+                height: 90px;
+            }
+
+            .info-panel {
+                width: 250px;
+            }
+
+            .panel-1, .panel-2, .panel-3 {
+                position: static;
+                margin: 1rem auto;
+            }
+
+            .info-panels {
+                position: static;
+                height: auto;
+            }
+
+            .char-content,
+            .formation-content {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline::after {
+                left: 31px;
+            }
+
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+
+            .timeline-item::after {
+                left: 21px;
+            }
+
+            .timeline-item:nth-child(odd)::after {
+                right: auto;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .formation-stages {
+                height: 300px;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .ttauri-container {
+                width: 250px;
+                height: 250px;
+            }
+
+            .ttauri-3d {
+                width: 150px;
+                height: 150px;
+            }
+
+            .accretion-disk {
+                width: 225px;
+                height: 75px;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .formation-stages {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Space Background Canvas -->
+    <canvas id="space-canvas"></canvas>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h1>T TAURI STARS</h1>
+                <span>Interactive Space Explorer</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#overview" class="nav-link">Overview</a></li>
+                <li><a href="#characteristics" class="nav-link">Characteristics</a></li>
+                <li><a href="#formation" class="nav-link">Classification</a></li>
+                <li><a href="#spectrum" class="nav-link">Spectrum</a></li>
+                <li><a href="#examples" class="nav-link">Examples</a></li>
+                <li><a href="#timeline" class="nav-link">Evolution</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with 3D T Tauri Star -->
+    <section class="hero">
+        <div class="ttauri-container">
+            <div class="accretion-disk"></div>
+            <div class="ttauri-3d" id="interactive-ttauri"></div>
+            <div class="ttauri-info">
+                <h2>T Tauri Star</h2>
+                <p>Temperature: 3,500-5,000K | Mass: 0.1-3 Solar Masses</p>
+            </div>
+        </div>
+
+        <!-- Floating Info Panels -->
+        <div class="info-panels">
+            <div class="info-panel panel-1">
+                <h3>Pre-Main Sequence</h3>
+                <p>T Tauri stars are young stellar objects that have not yet begun sustained hydrogen fusion.</p>
+                <p class="value">0.1 - 10 Million Years</p>
+                <p>This is the typical age range for T Tauri stars.</p>
+            </div>
+            <div class="info-panel panel-2">
+                <h3>Variable Brightness</h3>
+                <p>These stars exhibit irregular brightness variations due to</p>
+                <p class="value">Starspots & Accretion</p>
+                <p>Making them challenging to study but scientifically valuable.</p>
+            </div>
+            <div class="info-panel panel-3">
+                <h3>Planet Formation</h3>
+                <p>T Tauri stars are surrounded by protoplanetary disks where planets are actively forming.</p>
+                <p class="value">Planetary Nurseries</p>
+                <p>These disks provide the raw materials for planet formation.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Facts Section -->
+    <section class="quick-facts" id="overview">
+        <div class="container">
+            <h2 class="section-title">T Tauri Star Quick Facts</h2>
+            <div class="facts-grid">
+                <div class="fact-card">
+                    <div class="fact-icon"><i class="fas fa-temperature-high"></i></div>
+                    <h3>Surface Temperature</h3>
+                    <p class="fact-value">3,500-5,000 K</p>
+                    <p class="fact-desc">Cooler than main sequence stars</p>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-icon"><i class="fas fa-sun"></i></div>
+                    <h3>Luminosity</h3>
+                    <p class="fact-value">0.5-10 L☉</p>
+                    <p class="fact-desc">Variable and often high</p>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-icon"><i class="fas fa-weight-hanging"></i></div>
+                    <h3>Mass</h3>
+                    <p class="fact-value">0.1-3 M☉</p>
+                    <p class="fact-desc">Low to moderate mass stars</p>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-icon"><i class="fas fa-hourglass-end"></i></div>
+                    <h3>T Tauri Phase</h3>
+                    <p class="fact-value">0.1-10 Million Years</p>
+                    <p class="fact-desc">Relatively brief stellar phase</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Characteristics Section -->
+    <section class="characteristics" id="characteristics">
+        <div class="container">
+            <h2 class="section-title">T Tauri Star Characteristics</h2>
+            <div class="char-content">
+                <div class="char-text">
+                    <h3>Youthful Stars</h3>
+                    <p>T Tauri stars represent an early stage in stellar evolution, occurring after the protostar phase but before the star reaches the main sequence. They are typically less than 10 million years old and are found in or near molecular clouds where star formation is ongoing.</p>
+                    
+                    <h3>Energy Generation</h3>
+                    <p>Unlike main-sequence stars that generate energy through hydrogen fusion, T Tauri stars are powered primarily by gravitational contraction. As they contract, gravitational potential energy is converted to thermal energy, causing them to shine brightly despite not yet fusing hydrogen in their cores.</p>
+                    
+                    <h3>Stellar Activity</h3>
+                    <p>T Tauri stars exhibit high levels of magnetic activity, with starspots covering large portions of their surfaces. They often have strong stellar winds and powerful flares that can increase their brightness significantly over short periods.</p>
+                </div>
+                <div class="char-visual">
+                    <div class="data-card">
+                        <h4>T Tauri Star Data</h4>
+                        <div class="data-item">
+                            <span>Radius:</span>
+                            <span>1-5 R☉</span>
+                        </div>
+                        <div class="data-item">
+                            <span>Rotation Period:</span>
+                            <span>1-10 Days</span>
+                        </div>
+                        <div class="data-item">
+                            <span>Lithium Abundance:</span>
+                            <span>High</span>
+                        </div>
+                        <div class="data-item">
+                            <span>X-ray Luminosity:</span>
+                            <span>10³⁰-10³¹ erg/s</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formation Section -->
+    <section class="formation" id="formation">
+        <div class="container">
+            <h2 class="section-title">T Tauri Classification & Structure</h2>
+            <div class="formation-content">
+                <div class="formation-image">
+                    <div class="formation-stages">
+                        <div class="stage protostar">
+                            <div class="stage-label">Protostar</div>
+                            <p>Young star still accreting from envelope</p>
+                        </div>
+                        <div class="stage classical">
+                            <div class="stage-label">Classical T Tauri</div>
+                            <p>Strong emission lines, active accretion</p>
+                        </div>
+                        <div class="stage weak-lined">
+                            <div class="stage-label">Weak-Lined T Tauri</div>
+                            <p>Weaker emission, less accretion</p>
+                        </div>
+                        <div class="stage naked">
+                            <div class="stage-label">Naked T Tauri</div>
+                            <p>No disk, approaching main sequence</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="formation-info">
+                    <h3>Classical T Tauri Stars</h3>
+                    <p>These stars show strong emission lines in their spectra, particularly H-alpha, and are actively accreting material from their circumstellar disks. They typically have infrared excess due to warm dust in their disks and exhibit irregular photometric variability.</p>
+                    
+                    <h3>Weak-Lined T Tauri Stars</h3>
+                    <p>Weak-lined T Tauri stars have weaker emission lines and show little evidence of ongoing accretion. They are generally older than classical T Tauri stars and have largely dissipated their primordial disks, though some may retain debris disks.</p>
+                    
+                    <h3>Evolutionary Sequence</h3>
+                    <p>T Tauri stars evolve from the embedded protostar phase through the classical T Tauri stage with active accretion, then to weak-lined T Tauri stars with diminished disk activity, and finally to main-sequence stars as they begin sustained hydrogen fusion.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Spectrum Section -->
+    <section class="spectrum-section" id="spectrum">
+        <div class="container">
+            <h2 class="section-title">T Tauri Spectrum & Observation</h2>
+            <div class="spectrum-container">
+                <h3>T Tauri Spectral Characteristics</h3>
+                <p>T Tauri stars exhibit complex spectra with both absorption and emission features. Their spectra are dominated by the effects of youth, including accretion, strong magnetic fields, and circumstellar material.</p>
+                
+                <p>Click on the spectral features to learn more about T Tauri characteristics:</p>
+                
+                <div class="spectrum-visual">
+                    <div class="spectrum-line" style="left: 20%; color: #4a9fff;" data-info="emission"></div>
+                    <div class="spectrum-line" style="left: 35%; color: #6bb5ff;" data-info="lithium"></div>
+                    <div class="spectrum-line" style="left: 50%; color: #8bcaff;" data-info="veiling"></div>
+                    <div class="spectrum-line" style="left: 65%; color: #ff6b6b;" data-info="forbidden"></div>
+                </div>
+                
+                <div class="spectrum-info" id="emission-info">
+                    <h3>Emission Lines</h3>
+                    <p>T Tauri stars show strong emission lines, particularly H-alpha, which is produced in the accretion flows and chromospheric activity. The strength of these lines correlates with the accretion rate and stellar activity.</p>
+                </div>
+                
+                <div class="spectrum-info" id="lithium-info">
+                    <h3>Lithium Absorption</h3>
+                    <p>The presence of strong lithium absorption at 6708 Å is a key indicator of stellar youth. Lithium is destroyed at relatively low temperatures in stellar interiors, so its presence indicates the star has not yet fully contracted.</p>
+                </div>
+                
+                <div class="spectrum-info" id="veiling-info">
+                    <h3>Continuum Veiling</h3>
+                    <p>Many T Tauri stars exhibit "veiling" - an excess continuum emission that fills in absorption lines. This is caused by accretion shocks where material from the disk impacts the stellar surface at high velocities.</p>
+                </div>
+                
+                <div class="spectrum-info" id="forbidden-info">
+                    <h3>Forbidden Lines</h3>
+                    <p>Some T Tauri stars show forbidden emission lines like [O I] and [S II], which originate in low-density regions such as stellar winds or the outer parts of accretion disks. These lines provide information about outflow processes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stellar Features Section -->
+    <section class="stellar-features">
+        <div class="container">
+            <h2 class="section-title">Key T Tauri Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-download"></i>
+                    </div>
+                    <h3>Active Accretion</h3>
+                    <p>T Tauri stars are actively accreting material from their circumstellar disks, with accretion rates typically between 10⁻⁸ and 10⁻⁷ solar masses per year.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-wind"></i>
+                    </div>
+                    <h3>Powerful Outflows</h3>
+                    <p>Many T Tauri stars drive bipolar outflows and jets that can extend for light-years, helping to carry away excess angular momentum from the system.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-magnet"></i>
+                    </div>
+                    <h3>Strong Magnetic Fields</h3>
+                    <p>These young stars have intense magnetic fields that channel accretion flows, create large starspots, and drive flaring activity.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-satellite-dish"></i>
+                    </div>
+                    <h3>Protoplanetary Disks</h3>
+                    <p>T Tauri stars are surrounded by protoplanetary disks where dust grains are coalescing to form planetesimals and eventually planets.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Examples Section -->
+    <section class="examples" id="examples">
+        <div class="container">
+            <h2 class="section-title">Famous T Tauri Stars & Regions</h2>
+            <div class="examples-grid">
+                <div class="example-card">
+                    <div class="example-image">
+                        <img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="T Tauri">
+                    </div>
+                    <div class="example-content">
+                        <h3>T Tauri</h3>
+                        <p class="example-type">Prototype Star</p>
+                        <p class="example-desc">The namesake of the class, located in the Taurus-Auriga star-forming region. It's a variable star with a complex circumstellar environment.</p>
+                        <div class="example-specs">
+                            <span>Distance: 460 ly</span>
+                            <span>Age: ~1M yr</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="example-card">
+                    <div class="example-image">
+                        <img src="https://images.unsplash.com/photo-1465101162946-4377e57745c3?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="RY Tauri">
+                    </div>
+                    <div class="example-content">
+                        <h3>RY Tauri</h3>
+                        <p class="example-type">Classical T Tauri</p>
+                        <p class="example-desc">A well-studied classical T Tauri star with strong emission lines and evidence of active accretion from its circumstellar disk.</p>
+                        <div class="example-specs">
+                            <span>Distance: 460 ly</span>
+                            <span>Mass: 1.5 M☉</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="example-card">
+                    <div class="example-image">
+                        <img src="https://images.unsplash.com/photo-1446776877081-d282a0f896e2?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Taurus Molecular Cloud">
+                    </div>
+                    <div class="example-content">
+                        <h3>Taurus Molecular Cloud</h3>
+                        <p class="example-type">Star-Forming Region</p>
+                        <p class="example-desc">One of the closest and most active regions of low-mass star formation, containing hundreds of T Tauri stars at various evolutionary stages.</p>
+                        <div class="example-specs">
+                            <span>Distance: 450 ly</span>
+                            <span>Size: 30 ly</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="timeline-section" id="timeline">
+        <div class="container">
+            <h2 class="section-title">T Tauri Evolution Timeline</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Class 0/I Protostar</h3>
+                        <p>The star is deeply embedded in its natal envelope, with strong accretion but little optical visibility.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Classical T Tauri</h3>
+                        <p>The star becomes optically visible with strong emission lines, active accretion, and significant infrared excess from the disk.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Weak-Lined T Tauri</h3>
+                        <p>Accretion diminishes, emission lines weaken, and the star begins to clear its inner disk region.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Naked T Tauri</h3>
+                        <p>The primordial disk has largely dissipated, leaving little infrared excess, though the star may retain a debris disk.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Zero-Age Main Sequence</h3>
+                        <p>The star begins sustained hydrogen fusion in its core, marking the end of the pre-main sequence phase.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Planetary System Formation</h3>
+                        <p>During the T Tauri phase, planets form in the circumstellar disk, with giant planets forming first followed by terrestrial planets.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>T Tauri Stars</h3>
+                    <p>Young pre-main-sequence stars that represent a critical phase in stellar evolution, bridging the gap between protostars and main-sequence stars like our Sun.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#overview">Overview</a></li>
+                        <li><a href="#characteristics">Characteristics</a></li>
+                        <li><a href="#formation">Classification</a></li>
+                        <li><a href="#spectrum">Spectrum</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="https://science.nasa.gov/universe/stars/" target="_blank">NASA Star Formation</a></li>
+                        <li><a href="https://en.wikipedia.org/wiki/T_Tauri_star" target="_blank">Wikipedia</a></li>
+                        <li><a href="https://www.eso.org/public/" target="_blank">ESO</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Stellar Explorer. All information sourced from astronomical research and observations.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Space Background with Stars
+        const canvas = document.getElementById('space-canvas');
+        const ctx = canvas.getContext('2d');
+        let stars = [];
+        
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            initStars();
+        }
+        
+        function initStars() {
+            stars = [];
+            const starCount = Math.min(200, Math.floor((canvas.width * canvas.height) / 5000));
+            
+            for (let i = 0; i < starCount; i++) {
+                stars.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    size: Math.random() * 2 + 0.5,
+                    speed: Math.random() * 0.5 + 0.1,
+                    brightness: Math.random() * 0.5 + 0.5
+                });
+            }
+        }
+        
+        function drawStars() {
+            ctx.fillStyle = 'black';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            stars.forEach(star => {
+                ctx.beginPath();
+                ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 255, 255, ${star.brightness})`;
+                ctx.fill();
+                
+                // Move stars for parallax effect
+                star.x -= star.speed;
+                if (star.x < -10) {
+                    star.x = canvas.width + 10;
+                    star.y = Math.random() * canvas.height;
+                }
+            });
+            
+            requestAnimationFrame(drawStars);
+        }
+        
+        // Initialize space background
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+        drawStars();
+
+        // Mobile Navigation Toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+
+        if (hamburger && navMenu) {
+            hamburger.addEventListener('click', () => {
+                hamburger.classList.toggle('active');
+                navMenu.classList.toggle('active');
+            });
+
+            // Close mobile menu when clicking on a link
+            document.querySelectorAll('.nav-link').forEach(n => n.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            }));
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Interactive T Tauri Star
+        const ttauri = document.getElementById('interactive-ttauri');
+        let isRotating = true;
+
+        if (ttauri) {
+            ttauri.addEventListener('click', () => {
+                if (isRotating) {
+                    ttauri.style.animationPlayState = 'paused';
+                    document.querySelector('.accretion-disk').style.animationPlayState = 'paused';
+                } else {
+                    ttauri.style.animationPlayState = 'running';
+                    document.querySelector('.accretion-disk').style.animationPlayState = 'running';
+                }
+                isRotating = !isRotating;
+            });
+        }
+
+        // Interactive Spectrum
+        const spectrumLines = document.querySelectorAll('.spectrum-line');
+        const spectrumInfos = document.querySelectorAll('.spectrum-info');
+
+        spectrumLines.forEach(line => {
+            line.addEventListener('click', () => {
+                const infoType = line.getAttribute('data-info');
+                
+                // Hide all info panels
+                spectrumInfos.forEach(info => {
+                    info.classList.remove('active');
+                });
+                
+                // Show the selected info panel
+                document.getElementById(`${infoType}-info`).classList.add('active');
+            });
+        });
+
+        // Parallax effect for floating panels
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const panels = document.querySelectorAll('.info-panel');
+            
+            panels.forEach((panel, index) => {
+                const speed = 0.1 + (index * 0.05);
+                panel.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections for fade-in animation
+        document.querySelectorAll('section').forEach(section => {
+            section.classList.add('fade-in');
+            observer.observe(section);
+        });
+
+        console.log('Interactive T Tauri Star Explorer Loaded!');
+    </script>
+</body>
+</html>

@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neptune - The Windy Giant</title>
+    <link rel="stylesheet" href="../css/neptune.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Exo+2:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Add Three.js library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.min.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h1>NEPTUNE</h1>
+                <span>The Windy Giant</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#overview" class="nav-link">Overview</a></li>
+                <li><a href="#characteristics" class="nav-link">Characteristics</a></li>
+                <li><a href="#structure" class="nav-link">Structure</a></li>
+                <li><a href="#moons" class="nav-link">Moons</a></li>
+                <li><a href="#visualization" class="nav-link">3D Visualization</a></li>
+                <li><a href="#exploration" class="nav-link">Exploration</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">NEPTUNE</h1>
+                <p class="hero-subtitle">The Blue Giant of the Outer Solar System</p>
+                <p class="hero-description">
+                    Neptune is the eighth and most distant known planet from the Sun in the Solar System. 
+                    It's the fourth-largest planet by diameter and the third-most-massive planet. 
+                    Neptune is similar in composition to Uranus, and both have bulk chemical compositions 
+                    which differ from the larger gas giants Jupiter and Saturn.
+                </p>
+                <button class="cta-button">Explore Neptune</button>
+            </div>
+            <div class="planet-visualization">
+                <div class="planet-container">
+                    <div class="planet" id="neptune-planet"></div>
+                    <div class="rings"></div>
+                    <div class="orbit-ring"></div>
+                    <div class="planet-info">
+                        <h3>Neptune</h3>
+                        <p>Diameter: 49,244 km</p>
+                        <p>Distance from Sun: 4.5B km</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Facts -->
+    <section class="quick-facts" id="overview">
+        <div class="container">
+            <h2 class="section-title">Quick Facts</h2>
+            <div class="facts-grid">
+                <div class="fact-card">
+                    <div class="fact-icon">🪐</div>
+                    <h3>Mass</h3>
+                    <p class="fact-value">1.024 × 10²⁶ kg</p>
+                    <p class="fact-desc">17 Earth masses</p>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-icon">🌡️</div>
+                    <h3>Average Temperature</h3>
+                    <p class="fact-value">-214°C</p>
+                    <p class="fact-desc">Cloud tops</p>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-icon">🛰️</div>
+                    <h3>Known Moons</h3>
+                    <p class="fact-value">16</p>
+                    <p class="fact-desc">Largest: Triton</p>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-icon">🌀</div>
+                    <h3>Wind Speed</h3>
+                    <p class="fact-value">2,100 km/h</p>
+                    <p class="fact-desc">Fastest in Solar System</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Physical Characteristics -->
+    <section class="characteristics" id="characteristics">
+        <div class="container">
+            <h2 class="section-title">Physical Characteristics</h2>
+            <div class="char-content">
+                <div class="char-text">
+                    <h3>Deep Blue Color</h3>
+                    <p>Neptune's atmosphere is made up of hydrogen, helium, and methane. The methane in Neptune's upper atmosphere absorbs red light, giving the planet its beautiful blue color. This is similar to Uranus, but Neptune has a much deeper, more vibrant blue hue.</p>
+                    
+                    <h3>Extreme Weather</h3>
+                    <p>Neptune has the strongest winds in the Solar System, reaching speeds of up to 2,100 km/h (1,300 mph). These winds drive large storm systems, including the Great Dark Spot, a massive anticyclonic storm similar to Jupiter's Great Red Spot.</p>
+                    
+                    <h3>Orbital Characteristics</h3>
+                    <p>Neptune orbits the Sun once every 164.8 years at an average distance of 30.1 AU (4.5 billion km). It was the first planet located through mathematical predictions rather than through regular observations of the sky.</p>
+                </div>
+                <div class="char-visual">
+                    <div class="data-card">
+                        <h4>Orbital Data</h4>
+                        <div class="data-item">
+                            <span>Orbital Period:</span>
+                            <span>164.8 years</span>
+                        </div>
+                        <div class="data-item">
+                            <span>Rotation Period:</span>
+                            <span>16h 6m</span>
+                        </div>
+                        <div class="data-item">
+                            <span>Orbital Speed:</span>
+                            <span>5.43 km/s</span>
+                        </div>
+                        <div class="data-item">
+                            <span>Axial Tilt:</span>
+                            <span>28.32°</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Internal Structure -->
+    <section class="structure" id="structure">
+        <div class="container">
+            <h2 class="section-title">Internal Structure</h2>
+            <div class="structure-content">
+                <div class="structure-image">
+                    <img src="../images/neptune/NeptuneInternalStructure.png" alt="Neptune Internal Structure">
+                </div>
+                <div class="structure-info">
+                    <h3>Ice Giant Composition</h3>
+                    <p>Neptune's internal structure resembles that of Uranus. Its atmosphere forms about 5-10% of its mass and extends perhaps 10-20% of the way toward the core, where it reaches pressures of about 10 GPa.</p>
+                    
+                    <h3>Mantle and Core</h3>
+                    <p>Beneath the atmosphere lies a mantle of water, ammonia, and methane ices. The core of Neptune is composed of iron, nickel, and silicates, with a mass about 1.2 times that of Earth. The pressure at the center is about 7 Mbar.</p>
+                    
+                    <h3>Heat Source</h3>
+                    <p>Unlike Uranus, Neptune has an internal heat source, radiating 2.61 times as much energy as it receives from the Sun. This internal energy drives the planet's extreme weather patterns.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Moons Section -->
+    <section class="moons-section" id="moons">
+        <div class="container">
+            <h2 class="section-title">Moon System</h2>
+            <div class="moons-content">
+                <div class="moons-info">
+                    <h3>Triton: The Captured Moon</h3>
+                    <p>Neptune has 16 known moons, with Triton being by far the largest. Triton is unique among large moons in that it has a retrograde orbit, meaning it orbits in the opposite direction to Neptune's rotation. This suggests Triton was likely a dwarf planet captured by Neptune's gravity.</p>
+                    
+                    <div class="feature-grid">
+                        <div class="feature">
+                            <h4>Triton Features</h4>
+                            <p>Geologically active with nitrogen geysers, a thin nitrogen atmosphere, and a surface temperature of -235°C</p>
+                        </div>
+                        <div class="feature">
+                            <h4>Other Moons</h4>
+                            <p>15 smaller moons including Nereid, Proteus, and Larissa, mostly irregularly shaped and dark in color</p>
+                        </div>
+                        <div class="feature">
+                            <h4>Ring System</h4>
+                            <p>Neptune has five faint rings named after astronomers associated with the planet's discovery</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="moons-gallery">
+                    <div class="gallery-item">
+                        <img src="../images/neptune/TritonMoon.jpg" alt="Triton Moon">
+                        <p>Triton - Neptune's largest moon with nitrogen geysers</p>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="../images/neptune/NeptuneRings.jpeg" alt="Neptune Rings">
+                        <p>Neptune's faint ring system with distinct arcs</p>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://science.nasa.gov/neptune/exploration/" alt="Neptune Storms">
+                        <p>The Great Dark Spot - massive storm system on Neptune</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3D Visualization Section -->
+    <section class="visualization-3d" id="visualization">
+        <div class="container">
+            <h2 class="section-title">3D Neptune Visualization</h2>
+            <div class="visualization-content">
+                <div class="visualization-info">
+                    <h3>Interactive Neptune Experience</h3>
+                    <p>Explore the windy giant in stunning 3D! Rotate, zoom, and examine Neptune's deep blue atmosphere, 
+                    storm systems, and atmospheric features using real imagery from the Voyager 2 mission.</p>
+                    
+                    <div class="controls-info">
+                        <h4>Controls:</h4>
+                        <div class="control-item">
+                            <span class="control-icon">🖱️</span>
+                            <span>Click & Drag: Rotate view</span>
+                        </div>
+                        <div class="control-item">
+                            <span class="control-icon">🔍</span>
+                            <span>Mouse Wheel: Zoom in/out</span>
+                        </div>
+                        <div class="control-item">
+                            <span class="control-icon">↔️</span>
+                            <span>Right Click & Drag: Pan view</span>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-highlights">
+                        <h4>Features Visible:</h4>
+                        <ul>
+                            <li>Deep blue atmosphere with methane absorption</li>
+                            <li>Cloud bands and atmospheric circulation patterns</li>
+                            <li>The Great Dark Spot storm system</li>
+                            <li>Scooter and other smaller storm features</li>
+                            <li>Subtle ring system (when zoomed in)</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="visualization-canvas">
+                    <canvas id="neptune-3d-canvas"></canvas>
+                    <div class="loading-indicator" id="loading-indicator">
+                        <div class="spinner"></div>
+                        <p>Loading High-Resolution 3D Neptune...</p>
+                    </div>
+                    <div class="canvas-controls">
+                        <button id="reset-view">Reset View</button>
+                        <button id="auto-rotate">Auto Rotate: ON</button>
+                        <button id="toggle-storms">Show Storms</button>
+                        <button id="toggle-rings">Rings: ON</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Exploration -->
+    <section class="exploration" id="exploration">
+        <div class="container">
+            <h2 class="section-title">Neptune Exploration</h2>
+            <div class="missions-timeline">
+                <div class="mission">
+                    <div class="mission-year">1846</div>
+                    <h3>Mathematical Discovery</h3>
+                    <p>Neptune discovered through mathematical predictions by Urbain Le Verrier and independently by John Couch Adams. First observed by Johann Galle.</p>
+                    <div class="mission-image">
+                        <img src="../images/neptune/NeptuneDiscovery.jpg" alt="Neptune Discovery">
+                    </div>
+                </div>
+                <div class="mission">
+                    <div class="mission-year">1989</div>
+                    <h3>Voyager 2 Flyby</h3>
+                    <p>Only spacecraft to visit Neptune, discovered the Great Dark Spot, rings, and six new moons. Provided detailed images of Triton.</p>
+                    <div class="mission-image">
+                        <img src="../images/neptune/Voyager2Neptune.jpg" alt="Voyager 2 at Neptune">
+                    </div>
+                </div>
+                <div class="mission">
+                    <div class="mission-year">1994</div>
+                    <h3>Hubble Observations</h3>
+                    <p>Hubble Space Telescope observations showed the Great Dark Spot had disappeared, revealing Neptune's dynamic and changing atmosphere.</p>
+                    <div class="mission-image">
+                        <img src="../images/neptune/HubbleNeptune.jpg" alt="Hubble View of Neptune">
+                    </div>
+                </div>
+                <div class="mission">
+                    <div class="mission-year">Future</div>
+                    <h3>Neptune Orbiter Proposals</h3>
+                    <p>Several mission concepts proposed for Neptune orbiters to study the ice giant's atmosphere, interior, and moon system in detail.</p>
+                    <div class="mission-image">
+                        <img src="../images/neptune/NeptuneOrbiter.jpg" alt="Future Neptune Orbiter">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Neptune</h3>
+                    <p>The eighth and most distant planet from the Sun. A dynamic ice giant with the strongest winds 
+                    in the Solar System, a deep blue atmosphere, and a fascinating system of moons including the 
+                    geologically active Triton.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#overview">Overview</a></li>
+                        <li><a href="#characteristics">Characteristics</a></li>
+                        <li><a href="#moons">Moons</a></li>
+                        <li><a href="#visualization">3D Visualization</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="https://solarsystem.nasa.gov/planets/neptune/overview/" target="_blank">NASA Neptune</a></li>
+                        <li><a href="https://en.wikipedia.org/wiki/Neptune" target="_blank">Wikipedia</a></li>
+                        <li><a href="https://voyager.jpl.nasa.gov/" target="_blank">Voyager Mission</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Neptune Exploration. All information sourced from NASA and Wikipedia.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Files -->
+    <script src="../js/star.js"></script>
+    <script src="../js/neptune.js"></script>
+</body>
+</html>

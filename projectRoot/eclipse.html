@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>3D Eclipse Simulator - SolarSphere</title>
+  <link rel="stylesheet" href="../css/eclipse.css"/>
+
+  <style>
+    /* make the stars visible behind everything */
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(ellipse at bottom, #0d1b2a, #000);
+    }
+
+    #starCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1; /* keeps canvas behind everything */
+      background: black;
+    }
+
+    .site-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(6px);
+      border-radius: 12px;
+      margin: 15px;
+    }
+
+    .brand {
+      font-size: 1.5em;
+      color: #ffbf00;
+      font-weight: bold;
+    }
+
+    .main-nav a {
+      margin-left: 20px;
+      color: #cfefff;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .content {
+      text-align: center;
+      margin-top: 100px;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    .intro {
+      font-size: 1.2rem;
+      margin-bottom: 40px;
+      color: #b7d9ff;
+    }
+
+    .button-group {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+    }
+
+    .galaxy-btn {
+      background: rgba(255, 191, 0, 0.1);
+      border: 1px solid #ffbf00;
+      color: white;
+      padding: 14px 28px;
+      font-size: 1.1rem;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 10px rgba(255, 191, 0, 0.3);
+    }
+
+    .galaxy-btn:hover {
+      background: rgba(255, 191, 0, 0.4);
+      box-shadow: 0 0 20px rgba(255, 191, 0, 0.7);
+      transform: scale(1.05);
+    }
+
+    .glass {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(6px);
+      border-radius: 10px;
+    }
+
+    .site-footer {
+      text-align: center;
+      padding: 15px;
+      margin-top: 80px;
+      color: #bfeaff;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(6px);
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ⭐ Starry Background -->
+  <canvas id="starCanvas"></canvas>
+
+  <header class="site-header glass">
+    <div class="brand">🌘 SolarSphere</div>
+    <nav class="main-nav">
+      <a href="index.html">3D</a>
+      <a href="home.html">Home</a>
+      <a href="space.html">Back</a>
+    </nav>
+  </header>
+
+  <main class="content">
+    <h1>✨ Interactive 3D Eclipse Explorer</h1>
+    <p class="intro">Select any eclipse type to view amazing 3D visuals.</p>
+
+    <div class="button-group">
+      <button id="solarBtn" class="galaxy-btn">🌞 Solar Eclipse</button>
+      <button id="lunarBtn" class="galaxy-btn">🌕 Lunar Eclipse</button>
+    </div>
+
+    <section id="infoBox" class="glass hidden">
+      <p>Select your eclipse type above to explore detailed 3D views!</p>
+    </section>
+  </main>
+
+  <footer class="site-footer glass">
+    <p>© 2025 SolarSphere | 3D Eclipse Explorer</p>
+  </footer>
+
+  <!-- JS Files -->
+  <script src="../js/star.js"></script>
+  <script src="../js/eclipse.js"></script>
+</body>
+</html>

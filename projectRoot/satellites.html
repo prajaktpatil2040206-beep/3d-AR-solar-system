@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Satellites — SolarSphere</title>
+    <link rel="stylesheet" href="../css/satellites.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Animated Background Elements -->
+    <div class="stars" id="stars"></div>
+    <div class="shooting-stars" id="shooting-stars"></div>
+    <div class="floating-satellites">
+        <div class="floating-satellite" style="--delay: 0s;">🛰️</div>
+        <div class="floating-satellite" style="--delay: 2s;">🛰️</div>
+        <div class="floating-satellite" style="--delay: 4s;">🛰️</div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-icon">🌌</span>
+                SolarSphere
+            </div>
+            <ul class="nav-menu">
+                <li><a href="../projectRoot/home.html">Home</a></li>
+                <li><a href="../projectRoot/satellites.html" class="active">Satellites</a></li>
+            </ul>
+            <a href="../projectRoot/index.html" class="cta-button">Open SolarSphere</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1 class="main-title">
+                    <span class="title-glow">Satellites</span>
+                    <span class="title-sub">Guardians of Orbit</span>
+                </h1>
+                <p class="hero-description">
+                    Witness the marvels of human ingenuity orbiting our planet. 
+                    Explore detailed information about NASA, ISRO, and other space agency satellites.
+                </p>
+                <div class="hero-buttons">
+                    <button class="btn-primary" onclick="window.location.href='3Ds.html'">Explore 3D Models</button>
+                    <button class="btn-secondary" onclick="window.location.href='live-data.html'">View Live Tracking</button>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="orbiting-satellite">
+                    <div class="orbit-path"></div>
+                    <div class="satellite-model">🛰️</div>
+                    <div class="earth-globe">🌍</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Agency Selection -->
+        <section class="agency-section">
+            <h2 class="section-title">Select Space Agency</h2>
+            <div class="agency-grid">
+                <!-- NASA Agency Card -->
+                <div class="agency-card nasa-card" onclick="openAgencyPage('nasa')">
+                    <div class="agency-icon">🚀</div>
+                    <h3 class="agency-name">NASA</h3>
+                    <p class="agency-description">National Aeronautics and Space Administration - USA's premier space agency</p>
+                    <div class="agency-stats">
+                        <div class="agency-stat">
+                            <span class="stat-number">200+</span>
+                            <span class="stat-label">Active Missions</span>
+                        </div>
+                        <div class="agency-stat">
+                            <span class="stat-number">1958</span>
+                            <span class="stat-label">Founded</span>
+                        </div>
+                    </div>
+                    <div class="explore-agency-btn">Explore NASA Satellites</div>
+                </div>
+
+                <!-- ISRO Agency Card -->
+                <div class="agency-card isro-card" onclick="openAgencyPage('isro')">
+                    <div class="agency-icon">🛸</div>
+                    <h3 class="agency-name">ISRO</h3>
+                    <p class="agency-description">Indian Space Research Organisation - India's space agency</p>
+                    <div class="agency-stats">
+                        <div class="agency-stat">
+                            <span class="stat-number">50+</span>
+                            <span class="stat-label">Active Missions</span>
+                        </div>
+                        <div class="agency-stat">
+                            <span class="stat-number">1969</span>
+                            <span class="stat-label">Founded</span>
+                        </div>
+                    </div>
+                    <div class="explore-agency-btn">Explore ISRO Satellites</div>
+                </div>
+
+                <!-- ESA Agency Card -->
+                <div class="agency-card esa-card" onclick="openAgencyPage('esa')">
+                    <div class="agency-icon">🛰️</div>
+                    <h3 class="agency-name">ESA</h3>
+                    <p class="agency-description">European Space Agency - Europe's gateway to space</p>
+                    <div class="agency-stats">
+                        <div class="agency-stat">
+                            <span class="stat-number">80+</span>
+                            <span class="stat-label">Active Missions</span>
+                        </div>
+                        <div class="agency-stat">
+                            <span class="stat-number">1975</span>
+                            <span class="stat-label">Founded</span>
+                        </div>
+                    </div>
+                    <div class="explore-agency-btn">Explore ESA Satellites</div>
+                </div>
+
+                <!-- Roscosmos Agency Card -->
+                <div class="agency-card roscosmos-card" onclick="openAgencyPage('rsa')">
+                    <div class="agency-icon">⭐</div>
+                    <h3 class="agency-name">Roscosmos</h3>
+                    <p class="agency-description">Russian State Space Corporation - Russia's space agency</p>
+                    <div class="agency-stats">
+                        <div class="agency-stat">
+                            <span class="stat-number">100+</span>
+                            <span class="stat-label">Active Missions</span>
+                        </div>
+                        <div class="agency-stat">
+                            <span class="stat-number">1992</span>
+                            <span class="stat-label">Founded</span>
+                        </div>
+                    </div>
+                    <div class="explore-agency-btn">Explore Roscosmos Satellites</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Access Section -->
+        <section class="quick-access-section">
+            <h2 class="section-title">Quick Access</h2>
+            <div class="quick-access-grid">
+                <div class="quick-access-card" onclick="openAgencyPage('nasa')">
+                    <div class="quick-access-icon">🔭</div>
+                    <h3>NASA Telescopes</h3>
+                    <p>Hubble, James Webb, and more</p>
+                </div>
+                <div class="quick-access-card" onclick="openAgencyPage('isro')">
+                    <div class="quick-access-icon">🌙</div>
+                    <h3>ISRO Moon Missions</h3>
+                    <p>Chandrayaan series</p>
+                </div>
+                <div class="quick-access-card" onclick="showSatelliteDetails('live-data')">
+                     <div class="quick-access-icon">📈</div>
+                    <div class="quick-access-icon">📡</div>
+                    <h3>Live Tracking</h3>
+                    <p>Real-time satellite positions</p>
+                </div>
+                <div class="quick-access-card" onclick="showSatelliteDetails('3D Models')">
+                    <div class="quick-access-icon">🔄</div>
+                    <h3>3D Models</h3>
+                    <p>Interactive satellite models</p>
+                </div>
+            </div> 
+        </section>
+
+        <!-- Features Section -->
+        <section class="features-section">
+            <h2 class="section-title">Interactive Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🌐</div>
+                    <h3>Real-time Tracking</h3>
+                    <p>Watch satellites move in real-time with our accurate orbital tracking system.</p>
+                    <button class="feature-btn" onclick="showSatelliteDetails('Real-time Tracking')">Launch Tracker</button>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔭</div>
+                    <h3>3D Visualization</h3>
+                    <p>Explore detailed 3D models of each satellite with interactive controls.</p>
+                    <button class="feature-btn" onclick="showSatelliteDetails('3D Models')">View Models</button>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📡</div>
+                    <h3>Live Data</h3>
+                    <p>Access current telemetry data and mission status for each satellite.</p>
+                    <button class="feature-btn" onclick="showSatelliteDetails('Live Data')">See Data</button>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3>AI Insights</h3>
+                    <p>Get intelligent explanations and contextual information about each mission.</p>
+                    <button class="feature-btn" onclick="showSatelliteDetails('AI Insights')">Get Insights</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="logo-icon">🌌</span>
+                    <h3>SolarSphere</h3>
+                    <p>Exploring the cosmos through interactive visualization</p>
+                </div>
+                <div class="footer-links">
+                    <div class="link-group">
+                        <h4>Explore</h4>
+                        <a href="../projectRoot/index.html">Solar System</a>
+                        <a href="satellites.html">Satellites</a>
+                        <a href="missions.html">Missions</a>
+                        <a href="astronauts.html">Astronauts</a>
+                    </div>
+                    <div class="link-group">
+                        <h4>Resources</h4>
+                        <a href="documentation.html">Documentation</a>
+                        <a href="api.html">API</a>
+                        <a href="tutorials.html">Tutorials</a>
+                        <a href="blog.html">Blog</a>
+                    </div>
+                    <div class="link-group">
+                        <h4>Company</h4>
+                        <a href="about.html">About</a>
+                        <a href="contact.html">Contact</a>
+                        <a href="privacy.html">Privacy</a>
+                        <a href="terms.html">Terms</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 SolarSphere • Built for explorers</p>
+                <div class="social-links">
+                    <a href="https://twitter.com/yourprofile" target="_blank">Twitter</a>
+                    <a href="https://github.com/yourprofile" target="_blank">GitHub</a>
+                    <a href="https://linkedin.com/company/yourprofile" target="_blank">LinkedIn</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="../js/satellites.js"></script>
+</body>
+</html>

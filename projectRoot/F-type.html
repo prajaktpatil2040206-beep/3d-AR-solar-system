@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F-Type Stars - Interactive Space Explorer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Exo+2:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #f0e68c;
+            --primary-dark: #d4c85e;
+            --secondary: #e6d450;
+            --accent: #ffb347;
+            --dark: #0a0a1a;
+            --darker: #050510;
+            --light: #e0e0e0;
+            --gray: #8a8a9a;
+        }
+
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background: #000;
+            color: var(--light);
+            overflow-x: hidden;
+            height: 100vh;
+        }
+
+        #space-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 26, 0.7);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(240, 230, 140, 0.3);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo h1 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .nav-logo span {
+            color: var(--gray);
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--light);
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* Hero Section - 3D Star */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .star-container {
+            position: relative;
+            width: 500px;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .star-3d {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #ffffff, #f0e68c, #d4c85e);
+            box-shadow: 
+                0 0 100px rgba(240, 230, 140, 0.8),
+                0 0 200px rgba(240, 230, 140, 0.6),
+                inset 0 0 50px rgba(255, 255, 255, 0.5);
+            position: relative;
+            transform-style: preserve-3d;
+            animation: rotate3d 20s infinite linear;
+        }
+
+        .star-3d::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            right: -20px;
+            bottom: -20px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(240, 230, 140, 0.3) 0%, transparent 70%);
+            filter: blur(20px);
+        }
+
+        .star-info {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(10, 10, 26, 0.8);
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(240, 230, 140, 0.3);
+        }
+
+        .star-info h2 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        @keyframes rotate3d {
+            0% { transform: rotateY(0deg) rotateX(10deg); }
+            100% { transform: rotateY(360deg) rotateX(10deg); }
+        }
+
+        /* Floating Info Panels */
+        .info-panels {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .info-panel {
+            position: absolute;
+            background: rgba(10, 10, 26, 0.8);
+            padding: 1.5rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(240, 230, 140, 0.3);
+            width: 280px;
+            pointer-events: auto;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .info-panel:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(240, 230, 140, 0.3);
+        }
+
+        .panel-1 {
+            top: 20%;
+            left: 10%;
+        }
+
+        .panel-2 {
+            top: 60%;
+            right: 10%;
+        }
+
+        .panel-3 {
+            bottom: 20%;
+            left: 20%;
+        }
+
+        .info-panel h3 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .info-panel p {
+            color: var(--gray);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .info-panel .value {
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Quick Facts Section */
+        .quick-facts {
+            padding: 5rem 0;
+            background: rgba(10, 10, 26, 0.5);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .fact-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(240, 230, 140, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .fact-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(240, 230, 140, 0.2);
+        }
+
+        .fact-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .fact-card h3 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .fact-value {
+            font-size: 1.5rem;
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .fact-desc {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Characteristics Section */
+        .characteristics {
+            padding: 5rem 0;
+        }
+
+        .char-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .char-text h3 {
+            color: var(--secondary);
+            margin: 2rem 0 1rem 0;
+            font-size: 1.5rem;
+        }
+
+        .char-text h3:first-child {
+            margin-top: 0;
+        }
+
+        .char-text p {
+            margin-bottom: 1.5rem;
+            color: var(--gray);
+            line-height: 1.8;
+        }
+
+        .data-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(230, 212, 80, 0.2);
+        }
+
+        .data-card h4 {
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-size: 1.3rem;
+        }
+
+        .data-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .data-item:last-child {
+            border-bottom: none;
+        }
+
+        .data-item span:first-child {
+            color: var(--gray);
+        }
+
+        .data-item span:last-child {
+            color: var(--light);
+            font-weight: 500;
+        }
+
+        /* Structure Section */
+        .structure {
+            padding: 5rem 0;
+            background: rgba(10, 10, 26, 0.5);
+        }
+
+        .structure-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .stellar-layers {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .layer {
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .layer.core {
+            top: 0;
+            left: 25%;
+            right: 25%;
+            bottom: 75%;
+            background: linear-gradient(to bottom, #ff8e53, #e55a2b);
+            border-radius: 50% 50% 0 0;
+        }
+
+        .layer.radiative {
+            top: 25%;
+            left: 15%;
+            right: 15%;
+            bottom: 50%;
+            background: linear-gradient(to bottom, #ffa76c, #ff8e53);
+        }
+
+        .layer.convective {
+            top: 50%;
+            left: 10%;
+            right: 10%;
+            bottom: 25%;
+            background: linear-gradient(to bottom, #ffc094, #ffa76c);
+        }
+
+        .layer.photosphere {
+            top: 75%;
+            left: 5%;
+            right: 5%;
+            bottom: 0;
+            background: linear-gradient(to bottom, #f0e68c, #d4c85e);
+            border-radius: 0 0 10px 10px;
+        }
+
+        .layer-label {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .layer p {
+            font-size: 0.8rem;
+            margin: 0;
+            opacity: 0.9;
+        }
+
+        .structure-info h3 {
+            color: var(--secondary);
+            margin: 1.5rem 0 1rem 0;
+        }
+
+        .structure-info h3:first-child {
+            margin-top: 0;
+        }
+
+        .structure-info p {
+            color: var(--gray);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Interactive Spectrum */
+        .spectrum-section {
+            padding: 5rem 0;
+        }
+
+        .spectrum-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: rgba(10, 10, 26, 0.7);
+            border-radius: 20px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(240, 230, 140, 0.3);
+        }
+
+        .spectrum-visual {
+            height: 200px;
+            background: linear-gradient(to right, #1a0b2e, #0a0a1a, #0a1a2e);
+            border-radius: 10px;
+            margin: 2rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .spectrum-line {
+            position: absolute;
+            width: 4px;
+            height: 100%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 10px currentColor;
+            cursor: pointer;
+            transition: height 0.3s ease;
+        }
+
+        .spectrum-line:hover {
+            height: 120%;
+        }
+
+        .spectrum-info {
+            display: none;
+            margin-top: 1rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+
+        .spectrum-info.active {
+            display: block;
+        }
+
+        /* Stellar Features Section */
+        .stellar-features {
+            padding: 5rem 0;
+            background: rgba(10, 10, 26, 0.5);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2.5rem 2rem;
+            border-radius: 15px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(240, 230, 140, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(240, 230, 140, 0.2);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .feature-card h3 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        .feature-card p {
+            color: var(--gray);
+            line-height: 1.7;
+        }
+
+        /* Examples Section */
+        .examples {
+            padding: 5rem 0;
+            background: rgba(10, 10, 26, 0.5);
+        }
+
+        .examples-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .example-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(240, 230, 140, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .example-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .example-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .example-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .example-card:hover .example-image img {
+            transform: scale(1.1);
+        }
+
+        .example-content {
+            padding: 1.5rem;
+        }
+
+        .example-card h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.4rem;
+        }
+
+        .example-type {
+            color: var(--secondary);
+            font-family: 'Orbitron', sans-serif;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .example-desc {
+            color: var(--gray);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .example-specs {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .example-specs span {
+            background: rgba(240, 230, 140, 0.1);
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            color: var(--light);
+        }
+
+        /* Timeline Section */
+        .timeline-section {
+            padding: 5rem 0;
+            background: rgba(10, 10, 26, 0.5);
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+            border-radius: 10px;
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+
+        .timeline-content {
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(240, 230, 140, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-5px);
+        }
+
+        .timeline-content h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-content p {
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--secondary);
+            border: 4px solid var(--primary);
+            top: 20px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .timeline-item:nth-child(odd)::after {
+            right: -10px;
+        }
+
+        .timeline-item:nth-child(even)::after {
+            left: -10px;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--darker);
+            padding: 3rem 0 1rem;
+            border-top: 1px solid rgba(240, 230, 140, 0.3);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .footer-section h4 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        .footer-section p {
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section ul li a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section ul li a:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Scroll Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background-color: var(--dark);
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
+                padding: 2rem 0;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .star-container {
+                width: 300px;
+                height: 300px;
+            }
+
+            .star-3d {
+                width: 200px;
+                height: 200px;
+            }
+
+            .info-panel {
+                width: 250px;
+            }
+
+            .panel-1, .panel-2, .panel-3 {
+                position: static;
+                margin: 1rem auto;
+            }
+
+            .info-panels {
+                position: static;
+                height: auto;
+            }
+
+            .char-content,
+            .structure-content {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline::after {
+                left: 31px;
+            }
+
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+
+            .timeline-item::after {
+                left: 21px;
+            }
+
+            .timeline-item:nth-child(odd)::after {
+                right: auto;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .stellar-layers {
+                height: 300px;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .star-container {
+                width: 250px;
+                height: 250px;
+            }
+
+            .star-3d {
+                width: 150px;
+                height: 150px;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .stellar-layers {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Space Background Canvas -->
+    <canvas id="space-canvas"></canvas>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h1>F-TYPE STARS</h1>
+                <span>Interactive Space Explorer</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#overview" class="nav-link">Overview</a></li>
+                <li><a href="#characteristics" class="nav-link">Characteristics</a></li>
+                <li><a href="#structure" class="nav-link">Structure</a></li>
+                <li><a href="#spectrum" class="nav-link">Spectrum</a></li>
+                <li><a href="#examples" class="nav-link">Examples</a></li>
+                <li><a href="#timeline" class="nav-link">Evolution</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with 3D Star -->
+    <section class="hero">
+        <div class="star-container">
+            <div class="star-3d" id="interactive-star"></div>
+            <div class="star-info">
+                <h2>F-Type Star</h2>
+                <p>Temperature: 6,000-7,500K | Mass: 1.0-1.4 Solar Masses</p>
+            </div>
+        </div>
+
+        <!-- Floating Info Panels -->
+        <div class="info-panels">
+            <div class="info-panel panel-1">
+                <h3>Surface Temperature</h3>
+                <p>F-type stars have surface temperatures between</p>
+                <p class="value">6,000 - 7,500 K</p>
+                <p>This makes them appear yellow-white to the human eye.</p>
+            </div>
+            <div class="info-panel panel-2">
+                <h3>Stellar Luminosity</h3>
+                <p>These stars have moderate luminosity with</p>
+                <p class="value">1.5 - 5 Solar Luminosities</p>
+                <p>Making them brighter than Sun-like stars.</p>
+            </div>
+            <div class="info-panel panel-3">
+                <h3>Spectral Features</h3>
+                <p>Characterized by strong ionized calcium and moderate hydrogen lines.</p>
+                <p class="value">Ca II, H-Balmer, Fe I</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Facts Section -->
+    <section class="quick-facts" id="overview">
+        <div class="container">
+            <h2 class="section-title">Stellar Quick Facts</h2>
+            <div class="facts-grid">
+                <div class="fact-card">
+                    <div class="fact-icon"><i class="fas fa-temperature-high"></i></div>
+                    <h3>Surface Temperature</h3>
+                    <p class="fact-value">6,000-7,500 K</p>
+                    <p class="fact-desc">Yellow-white stars</p>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-icon"><i class="fas fa-sun"></i></div>
+                    <h3>Luminosity</h3>
+                    <p class="fact-value">1.5-5 L☉</p>
+                    <p class="fact-desc">Moderately luminous</p>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-icon"><i class="fas fa-weight-hanging"></i></div>
+                    <h3>Mass</h3>
+                    <p class="fact-value">1.0-1.4 M☉</p>
+                    <p class="fact-desc">Moderate mass</p>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-icon"><i class="fas fa-hourglass-end"></i></div>
+                    <h3>Lifespan</h3>
+                    <p class="fact-value">2-5 Billion Years</p>
+                    <p class="fact-desc">Moderate stellar lifetime</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Characteristics Section -->
+    <section class="characteristics" id="characteristics">
+        <div class="container">
+            <h2 class="section-title">Stellar Characteristics</h2>
+            <div class="char-content">
+                <div class="char-text">
+                    <h3>Spectral Features</h3>
+                    <p>F-type stars show strong ionized calcium lines (Ca II H and K) and moderately strong hydrogen Balmer lines. Metallic lines, particularly iron (Fe I), are present but not as strong as in cooler G-type stars. These stars represent a transition between A-type and G-type spectral characteristics.</p>
+                    
+                    <h3>Temperature and Color</h3>
+                    <p>With surface temperatures between 6,000 and 7,500K, F-type stars appear yellow-white to the human eye. Their peak emission spans from the near-ultraviolet to visible range, making them prominent in both visual and UV observations.</p>
+                    
+                    <h3>Stellar Rotation and Activity</h3>
+                    <p>F-type stars typically have moderate rotation rates, faster than G-type stars but slower than A-type stars. They exhibit some stellar activity, though less than cooler stars, and many have well-developed magnetic fields and activity cycles.</p>
+                </div>
+                <div class="char-visual">
+                    <div class="data-card">
+                        <h4>Stellar Data</h4>
+                        <div class="data-item">
+                            <span>Radius:</span>
+                            <span>1.1-1.6 R☉</span>
+                        </div>
+                        <div class="data-item">
+                            <span>Absolute Magnitude:</span>
+                            <span>+2 to +4</span>
+                        </div>
+                        <div class="data-item">
+                            <span>Spectral Lines:</span>
+                            <span>Ca II, H-Balmer, Fe I</span>
+                        </div>
+                        <div class="data-item">
+                            <span>Color Index (B-V):</span>
+                            <span>+0.30 to +0.58</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Structure Section -->
+    <section class="structure" id="structure">
+        <div class="container">
+            <h2 class="section-title">Internal Structure & Evolution</h2>
+            <div class="structure-content">
+                <div class="structure-image">
+                    <div class="stellar-layers">
+                        <div class="layer core">
+                            <div class="layer-label">Core</div>
+                            <p>Hydrogen fusion via CNO cycle</p>
+                        </div>
+                        <div class="layer radiative">
+                            <div class="layer-label">Radiative Zone</div>
+                            <p>Energy transport via radiation</p>
+                        </div>
+                        <div class="layer convective">
+                            <div class="layer-label">Convective Zone</div>
+                            <p>Outer layer with convection</p>
+                        </div>
+                        <div class="layer photosphere">
+                            <div class="layer-label">Photosphere</div>
+                            <p>Visible surface ~6,000-7,500K</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="structure-info">
+                    <h3>Core Fusion Processes</h3>
+                    <p>F-type stars primarily fuse hydrogen via the CNO cycle in their cores, though some lower-mass F-type stars may use the proton-proton chain. Their moderate masses result in stable energy production over billions of years.</p>
+                    
+                    <h3>Evolutionary Path</h3>
+                    <p>F-type stars spend 2-5 billion years on the main sequence before evolving into subgiants and then red giants. They eventually lose their outer layers to become white dwarfs, with the more massive F-type stars having shorter lifetimes.</p>
+                    
+                    <h3>Chemical Composition</h3>
+                    <p>These stars typically show solar-like composition, though some F-type stars exhibit chemical peculiarities. The transition from radiative to convective cores occurs around 1.2 solar masses, placing many F-type stars with convective cores.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Spectrum Section -->
+    <section class="spectrum-section" id="spectrum">
+        <div class="container">
+            <h2 class="section-title">Spectral Classification & Features</h2>
+            <div class="spectrum-container">
+                <h3>F-Type Spectrum Characteristics</h3>
+                <p>The spectra of F-type stars show a transition between A-type and G-type characteristics, with hydrogen lines weakening and metallic lines strengthening through the F sequence. These stars show well-developed spectra with numerous absorption lines.</p>
+                
+                <p>Click on the spectral lines to learn more about F-type star characteristics:</p>
+                
+                <div class="spectrum-visual">
+                    <div class="spectrum-line" style="left: 20%; color: #f0e68c;" data-info="calcium"></div>
+                    <div class="spectrum-line" style="left: 35%; color: #e6d450;" data-info="hydrogen"></div>
+                    <div class="spectrum-line" style="left: 50%; color: #ffb347;" data-info="iron"></div>
+                    <div class="spectrum-line" style="left: 65%; color: #8fbfff;" data-info="strontium"></div>
+                </div>
+                
+                <div class="spectrum-info" id="calcium-info">
+                    <h3>Calcium Lines</h3>
+                    <p>Ionized calcium lines (Ca II H and K) are very strong in F-type stars. These lines are important indicators of stellar activity and are used in stellar classification.</p>
+                </div>
+                
+                <div class="spectrum-info" id="hydrogen-info">
+                    <h3>Hydrogen Balmer Lines</h3>
+                    <p>Hydrogen Balmer lines are moderately strong in early F-type stars but weaken through the F sequence. The strength decreases as metallic lines become more prominent.</p>
+                </div>
+                
+                <div class="spectrum-info" id="iron-info">
+                    <h3>Iron Lines</h3>
+                    <p>Neutral iron (Fe I) lines become increasingly prominent through the F sequence. The abundance of iron lines makes these stars ideal for detailed chemical composition studies.</p>
+                </div>
+                
+                <div class="spectrum-info" id="strontium-info">
+                    <h3>Strontium Lines</h3>
+                    <p>Strontium lines (Sr II) appear in F-type spectra and are used in stellar classification. These lines become stronger in later F subtypes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stellar Features Section -->
+    <section class="stellar-features">
+        <div class="container">
+            <h2 class="section-title">Key Stellar Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h3>Extended Habitable Zone</h3>
+                    <p>F-type stars have wider habitable zones than Sun-like stars, though the shorter lifetimes may limit complex life development.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-magnet"></i>
+                    </div>
+                    <h3>Magnetic Activity</h3>
+                    <p>F-type stars exhibit moderate magnetic activity with cycles similar to but shorter than the Sun's 11-year cycle.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <h3>Moderate Rotation</h3>
+                    <p>F-type stars typically rotate at moderate speeds, faster than G-type stars but slower than A-type stars.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-satellite"></i>
+                    </div>
+                    <h3>Planet Hosts</h3>
+                    <p>F-type stars frequently host planetary systems, with many discovered exoplanets orbiting these yellow-white stars.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Examples Section -->
+    <section class="examples" id="examples">
+        <div class="container">
+            <h2 class="section-title">Famous F-Type Stars</h2>
+            <div class="examples-grid">
+                <div class="example-card">
+                    <div class="example-image">
+                        <img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Procyon">
+                    </div>
+                    <div class="example-content">
+                        <h3>Procyon (Alpha Canis Minoris)</h3>
+                        <p class="example-type">F5 IV-V</p>
+                        <p class="example-desc">The brightest star in Canis Minor and the eighth brightest star in the night sky, located about 11.5 light-years away.</p>
+                        <div class="example-specs">
+                            <span>Mass: 1.5 M☉</span>
+                            <span>Temp: 6,530 K</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="example-card">
+                    <div class="example-image">
+                        <img src="https://images.unsplash.com/photo-1465101162946-4377e57745c3?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Canopus">
+                    </div>
+                    <div class="example-content">
+                        <h3>Canopus (Alpha Carinae)</h3>
+                        <p class="example-type">F0 Ib</p>
+                        <p class="example-desc">The second brightest star in the night sky and a bright supergiant, located about 310 light-years away.</p>
+                        <div class="example-specs">
+                            <span>Mass: 8.0 M☉</span>
+                            <span>Temp: 7,350 K</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="example-card">
+                    <div class="example-image">
+                        <img src="https://images.unsplash.com/photo-1446776877081-d282a0f896e2?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Polaris">
+                    </div>
+                    <div class="example-content">
+                        <h3>Polaris (Alpha Ursae Minoris)</h3>
+                        <p class="example-type">F7 Ib</p>
+                        <p class="example-desc">The current North Star and a Cepheid variable, located about 433 light-years away from Earth.</p>
+                        <div class="example-specs">
+                            <span>Mass: 5.4 M☉</span>
+                            <span>Temp: 6,015 K</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="timeline-section" id="timeline">
+        <div class="container">
+            <h2 class="section-title">Stellar Evolution Timeline</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Stellar Nebula</h3>
+                        <p>F-type stars form from molecular clouds through gravitational collapse over millions of years.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Protostar Phase</h3>
+                        <p>The collapsing cloud forms a protostar that gradually heats up through gravitational contraction.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Main Sequence</h3>
+                        <p>F-type stars spend 2-5 billion years on the main sequence, fusing hydrogen primarily via CNO cycle.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Subgiant Phase</h3>
+                        <p>After hydrogen exhaustion in the core, the star expands and begins hydrogen shell burning.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Red Giant</h3>
+                        <p>The star expands dramatically, becoming a red giant as it begins helium fusion in the core.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Planetary Nebula & White Dwarf</h3>
+                        <p>The star sheds its outer layers, forming a planetary nebula, leaving behind a white dwarf remnant.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>F-Type Stars</h3>
+                    <p>Yellow-white main-sequence stars that bridge the gap between A-type and G-type stellar characteristics.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#overview">Overview</a></li>
+                        <li><a href="#characteristics">Characteristics</a></li>
+                        <li><a href="#structure">Structure</a></li>
+                        <li><a href="#spectrum">Spectral Features</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="https://solarsystem.nasa.gov/" target="_blank">NASA</a></li>
+                        <li><a href="https://en.wikipedia.org/wiki/F-type_main-sequence_star" target="_blank">Wikipedia</a></li>
+                        <li><a href="https://www.eso.org/public/" target="_blank">ESO</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Stellar Explorer. All information sourced from astronomical research and observations.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Space Background with Stars
+        const canvas = document.getElementById('space-canvas');
+        const ctx = canvas.getContext('2d');
+        let stars = [];
+        
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            initStars();
+        }
+        
+        function initStars() {
+            stars = [];
+            const starCount = Math.min(200, Math.floor((canvas.width * canvas.height) / 5000));
+            
+            for (let i = 0; i < starCount; i++) {
+                stars.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    size: Math.random() * 2 + 0.5,
+                    speed: Math.random() * 0.5 + 0.1,
+                    brightness: Math.random() * 0.5 + 0.5
+                });
+            }
+        }
+        
+        function drawStars() {
+            ctx.fillStyle = 'black';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            stars.forEach(star => {
+                ctx.beginPath();
+                ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 255, 255, ${star.brightness})`;
+                ctx.fill();
+                
+                // Move stars for parallax effect
+                star.x -= star.speed;
+                if (star.x < -10) {
+                    star.x = canvas.width + 10;
+                    star.y = Math.random() * canvas.height;
+                }
+            });
+            
+            requestAnimationFrame(drawStars);
+        }
+        
+        // Initialize space background
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+        drawStars();
+
+        // Mobile Navigation Toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+
+        if (hamburger && navMenu) {
+            hamburger.addEventListener('click', () => {
+                hamburger.classList.toggle('active');
+                navMenu.classList.toggle('active');
+            });
+
+            // Close mobile menu when clicking on a link
+            document.querySelectorAll('.nav-link').forEach(n => n.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            }));
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Interactive Star
+        const star = document.getElementById('interactive-star');
+        let isRotating = true;
+
+        if (star) {
+            star.addEventListener('click', () => {
+                if (isRotating) {
+                    star.style.animationPlayState = 'paused';
+                } else {
+                    star.style.animationPlayState = 'running';
+                }
+                isRotating = !isRotating;
+            });
+        }
+
+        // Interactive Spectrum
+        const spectrumLines = document.querySelectorAll('.spectrum-line');
+        const spectrumInfos = document.querySelectorAll('.spectrum-info');
+
+        spectrumLines.forEach(line => {
+            line.addEventListener('click', () => {
+                const infoType = line.getAttribute('data-info');
+                
+                // Hide all info panels
+                spectrumInfos.forEach(info => {
+                    info.classList.remove('active');
+                });
+                
+                // Show the selected info panel
+                document.getElementById(`${infoType}-info`).classList.add('active');
+            });
+        });
+
+        // Parallax effect for floating panels
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const panels = document.querySelectorAll('.info-panel');
+            
+            panels.forEach((panel, index) => {
+                const speed = 0.1 + (index * 0.05);
+                panel.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections for fade-in animation
+        document.querySelectorAll('section').forEach(section => {
+            section.classList.add('fade-in');
+            observer.observe(section);
+        });
+
+        console.log('Interactive F-Type Star Explorer Loaded!');
+    </script>
+</body>
+</html>

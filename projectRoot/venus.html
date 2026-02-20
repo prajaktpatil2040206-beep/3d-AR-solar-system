@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Venus - The Morning Star</title>
+    <link rel="stylesheet" href="../css/venus.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Exo+2:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Add Three.js library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.min.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h1>VENUS</h1>
+                <span>The Morning Star</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#overview" class="nav-link">Overview</a></li>
+                <li><a href="#characteristics" class="nav-link">Characteristics</a></li>
+                <li><a href="#structure" class="nav-link">Structure</a></li>
+                <li><a href="#atmosphere" class="nav-link">Atmosphere</a></li>
+                <li><a href="#visualization" class="nav-link">3D Visualization</a></li>
+                <li><a href="#exploration" class="nav-link">Exploration</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">VENUS</h1>
+                <p class="hero-subtitle">Earth's Twin Sister</p>
+                <p class="hero-description">
+                    Venus is the second planet from the Sun and Earth's closest planetary neighbor. 
+                    Named after the Roman goddess of love and beauty, it's the hottest planet in our 
+                    Solar System with a thick, toxic atmosphere.
+                </p>
+                <button class="cta-button">Explore Venus</button>
+            </div>
+            <div class="planet-visualization">
+                <div class="planet-container">
+                    <div class="planet" id="venus-planet"></div>
+                    <div class="orbit-ring"></div>
+                    <div class="planet-info">
+                        <h3>Venus</h3>
+                        <p>Diameter: 12,104 km</p>
+                        <p>Distance from Sun: 108.2M km</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Facts -->
+    <section class="quick-facts" id="overview">
+        <div class="container">
+            <h2 class="section-title">Quick Facts</h2>
+            <div class="facts-grid">
+                <div class="fact-card">
+                    <div class="fact-icon">🌡️</div>
+                    <h3>Surface Temperature</h3>
+                    <p class="fact-value">462°C</p>
+                    <p class="fact-desc">Hottest planet in solar system</p>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-icon">🔄</div>
+                    <h3>Rotation Period</h3>
+                    <p class="fact-value">243 Earth Days</p>
+                    <p class="fact-desc">Longest day of any planet</p>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-icon">☁️</div>
+                    <h3>Atmosphere</h3>
+                    <p class="fact-value">96.5% CO₂</p>
+                    <p class="fact-desc">Dense toxic atmosphere</p>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-icon">💫</div>
+                    <h3>Retrograde Rotation</h3>
+                    <p class="fact-value">Backwards Spin</p>
+                    <p class="fact-desc">Rotates opposite to most planets</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Physical Characteristics -->
+    <section class="characteristics" id="characteristics">
+        <div class="container">
+            <h2 class="section-title">Physical Characteristics</h2>
+            <div class="char-content">
+                <div class="char-text">
+                    <h3>Orbit and Rotation</h3>
+                    <p>Venus has the most circular orbit of any planet with an eccentricity of only 0.0067. 
+                    It exhibits retrograde rotation, spinning clockwise while most planets spin counterclockwise. 
+                    A day on Venus is longer than its year.</p>
+                    
+                    <h3>Magnetic Field</h3>
+                    <p>Unlike Earth, Venus has no intrinsic magnetic field. The solar wind interacts directly 
+                    with its atmosphere, creating an induced magnetosphere that helps protect it from cosmic radiation.</p>
+                    
+                    <h3>Surface Features</h3>
+                    <p>Venus has a young surface with relatively few impact craters, suggesting global resurfacing 
+                    events about 300-500 million years ago. It features volcanoes, large highland continents, 
+                    and numerous lava channels.</p>
+                </div>
+                <div class="char-visual">
+                    <div class="data-card">
+                        <h4>Orbital Data</h4>
+                        <div class="data-item">
+                            <span>Orbital Period:</span>
+                            <span>224.7 Earth days</span>
+                        </div>
+                        <div class="data-item">
+                            <span>Rotation Period:</span>
+                            <span>243 Earth days</span>
+                        </div>
+                        <div class="data-item">
+                            <span>Orbital Speed:</span>
+                            <span>35.02 km/s</span>
+                        </div>
+                        <div class="data-item">
+                            <span>Axial Tilt:</span>
+                            <span>177.3°</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Internal Structure -->
+    <section class="structure" id="structure">
+        <div class="container">
+            <h2 class="section-title">Internal Structure</h2>
+            <div class="structure-content">
+                <div class="structure-image">
+                    <img src="../images/venus/internal_Struc_Venus.jpeg" alt="Venus Internal Structure">
+                </div>
+                <div class="structure-info">
+                    <h3>Similar to Earth</h3>
+                    <p>Venus has a core, mantle, and crust similar to Earth. Its iron-nickel core is about 
+                    3,000 km in radius, surrounded by a rocky mantle that makes up most of the planet's volume.</p>
+                    
+                    <h3>No Plate Tectonics</h3>
+                    <p>Unlike Earth, Venus lacks plate tectonics. Instead, it may have a stagnant lid regime 
+                    where the entire crust moves as a single plate, leading to periodic catastrophic resurfacing.</p>
+                    
+                    <h3>Volcanic Activity</h3>
+                    <p>Venus is the most volcanic planet in the Solar System with over 1,600 major volcanoes 
+                    and extensive lava plains. Recent evidence suggests it may still be volcanically active.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Atmosphere Section -->
+    <section class="atmosphere" id="atmosphere">
+        <div class="container">
+            <h2 class="section-title">Atmosphere & Climate</h2>
+            <div class="atmosphere-content">
+                <div class="atmosphere-info">
+                    <h3>Runaway Greenhouse Effect</h3>
+                    <p>Venus experiences an extreme greenhouse effect where thick clouds of sulfuric acid 
+                    trap heat, creating surface temperatures hot enough to melt lead. The atmospheric pressure 
+                    is 92 times that of Earth.</p>
+                    
+                    <div class="feature-grid">
+                        <div class="feature">
+                            <h4>Super Rotation</h4>
+                            <p>Upper atmosphere rotates every 4 Earth days, much faster than the planet's surface</p>
+                        </div>
+                        <div class="feature">
+                            <h4>Sulfuric Acid Clouds</h4>
+                            <p>Clouds at 45-65 km altitude create permanent overcast conditions</p>
+                        </div>
+                        <div class="feature">
+                            <h4>Lightning Storms</h4>
+                            <p>Frequent lightning activity detected in the thick cloud layers</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="atmosphere-gallery">
+                    <div class="gallery-item">
+                        <img src="../images/venus/venus_cloud_Patterns.jpg" alt="Venus Cloud Patterns">
+                        <p>Ultraviolet view showing cloud patterns</p>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="../images/venus/venus_surface.jpeg" alt="Venus Surface">
+                        <p>Radar mapping reveals surface features</p>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="../images/venus/VenusGlob.jpg "alt="Venus Global View">
+                        <p>Global view of Venus from spacecraft</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3D Visualization Section -->
+    <section class="visualization-3d" id="visualization">
+        <div class="container">
+            <h2 class="section-title">3D Venus Visualization</h2>
+            <div class="visualization-content">
+                <div class="visualization-info">
+                    <h3>Interactive Venus Experience</h3>
+                    <p>Explore Venus in 3D! Rotate, zoom, and examine the planet's thick cloud layers, 
+                    surface features, and atmospheric patterns up close using high-resolution data from 
+                    space missions.</p>
+                    
+                    <div class="controls-info">
+                        <h4>Controls:</h4>
+                        <div class="control-item">
+                            <span class="control-icon">🖱️</span>
+                            <span>Click & Drag: Rotate view</span>
+                        </div>
+                        <div class="control-item">
+                            <span class="control-icon">🔍</span>
+                            <span>Mouse Wheel: Zoom in/out</span>
+                        </div>
+                        <div class="control-item">
+                            <span class="control-icon">↔️</span>
+                            <span>Right Click & Drag: Pan view</span>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-highlights">
+                        <h4>Features Visible:</h4>
+                        <ul>
+                            <li>Thick cloud layers of sulfuric acid</li>
+                            <li>Maxwell Montes - highest mountain range</li>
+                            <li>Lava plains and volcanic features</li>
+                            <li>Impact craters and coronae</li>
+                            <li>Atmospheric super-rotation patterns</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="visualization-canvas">
+                    <canvas id="venus-3d-canvas"></canvas>
+                    <div class="loading-indicator" id="loading-indicator">
+                        <div class="spinner"></div>
+                        <p>Loading High-Resolution 3D Venus...</p>
+                    </div>
+                    <div class="canvas-controls">
+                        <button id="reset-view">Reset View</button>
+                        <button id="auto-rotate">Auto Rotate: ON</button>
+                        <button id="toggle-clouds">Cloud Layers</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Exploration -->
+    <section class="exploration" id="exploration">
+        <div class="container">
+            <h2 class="section-title">Spacecraft Exploration</h2>
+            <div class="missions-timeline">
+                <div class="mission">
+                    <div class="mission-year">1962-1978</div>
+                    <h3>Venera Program</h3>
+                    <p>First spacecraft to enter atmosphere, land on surface, and return images from another planet</p>
+                    <div class="mission-image">
+                        <img src="../images/venus/Venera_Program.jpeg" alt="Venera Spacecraft">
+                    </div>
+                </div>
+                <div class="mission">
+                    <div class="mission-year">1989-1994</div>
+                    <h3>Magellan</h3>
+                    <p>Mapped 98% of Venus surface using radar, revealed volcanoes and tectonic features</p>
+                    <div class="mission-image">
+                        <img src="../images/venus/Magellan_deploy.jpg" alt="Magellan Spacecraft">
+                    </div>
+                </div>
+                <div class="mission">
+                    <div class="mission-year">2005-2015</div>
+                    <h3>Venus Express</h3>
+                    <p>ESA mission studied atmosphere, discovered possible recent volcanic activity</p>
+                    <div class="mission-image">
+                        <img src="../images/venus/venusexpress.jpg" alt="Venus Express Spacecraft">
+                    </div>
+                </div>
+                <div class="mission">
+                    <div class="mission-year">2015-Present</div>
+                    <h3>Akatsuki</h3>
+                    <p>JAXA orbiter studying atmospheric dynamics and cloud patterns</p>
+                    <div class="mission-image">
+                        <img src="../images/venus/akatsuki_main.jpg" alt="Akatsuki Spacecraft">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Venus</h3>
+                    <p>The second planet from the Sun, known as Earth's twin due to similar size and composition, 
+                    but with extreme surface conditions.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#overview">Overview</a></li>
+                        <li><a href="#characteristics">Characteristics</a></li>
+                        <li><a href="#atmosphere">Atmosphere</a></li>
+                        <li><a href="#visualization">3D Visualization</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="https://solarsystem.nasa.gov/planets/venus/overview/" target="_blank">NASA</a></li>
+                        <li><a href="https://en.wikipedia.org/wiki/Venus" target="_blank">Wikipedia</a></li>
+                        <li><a href="https://www.esa.int/Science_Exploration/Space_Science/Venus_Express" target="_blank">ESA</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Venus Exploration. All information sourced from NASA and Wikipedia.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Files -->
+    <script src="../js/star.js"></script>
+    <script src="../js/venus.js"></script>
+</body>
+</html>

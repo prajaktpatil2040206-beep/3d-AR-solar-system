@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-time Satellite Tracking - SolarSphere</title>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/real-time-tracking.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="stars" id="stars"></div>
+    <div class="shooting-stars" id="shooting-stars"></div>
+    <div class="satellite-trails" id="satellite-trails"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-icon">🌌</span>
+                SolarSphere
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="satellites.html">Satellites</a></li>
+                <li><a href="real-time-tracking.html" class="active">Live Tracking</a></li>
+                <li><a href="ai-insights.html">AI Features</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <a href="../index.html" class="cta-button">Open SolarSphere</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <!-- Header Section -->
+        <section class="tracking-header">
+            <div class="header-content">
+                <h1 class="main-title">
+                    <span class="title-glow">Real-time Satellite</span>
+                    <span class="title-sub">Live Orbital Tracking</span>
+                </h1>
+                <p class="header-description">
+                    Track thousands of satellites in real-time with our advanced orbital prediction system. 
+                    Monitor positions, trajectories, and get collision alerts instantly.
+                </p>
+                <div class="live-indicator">
+                    <div class="pulse-dot"></div>
+                    <span>LIVE DATA STREAMING</span>
+                </div>
+            </div>
+            <div class="header-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">🛰️</div>
+                    <div class="stat-number" id="activeSatellites">2,874</div>
+                    <div class="stat-label">Active Satellites</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🌍</div>
+                    <div class="stat-number" id="countries">80+</div>
+                    <div class="stat-label">Countries</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⚡</div>
+                    <div class="stat-number" id="updateRate">5s</div>
+                    <div class="stat-label">Update Rate</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Tracking Interface -->
+        <section class="tracking-interface">
+            <div class="interface-grid">
+                <!-- Left Panel - Controls -->
+                <div class="control-panel">
+                    <div class="panel-section">
+                        <h3>Satellite Categories</h3>
+                        <div class="category-filters">
+                            <label class="category-checkbox">
+                                <input type="checkbox" checked data-category="communication">
+                                <span class="checkmark"></span>
+                                Communication
+                            </label>
+                            <label class="category-checkbox">
+                                <input type="checkbox" checked data-category="navigation">
+                                <span class="checkmark"></span>
+                                Navigation
+                            </label>
+                            <label class="category-checkbox">
+                                <input type="checkbox" checked data-category="weather">
+                                <span class="checkmark"></span>
+                                Weather
+                            </label>
+                            <label class="category-checkbox">
+                                <input type="checkbox" checked data-category="science">
+                                <span class="checkmark"></span>
+                                Science
+                            </label>
+                            <label class="category-checkbox">
+                                <input type="checkbox" checked data-category="military">
+                                <span class="checkmark"></span>
+                                Military
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="panel-section">
+                        <h3>Orbit Types</h3>
+                        <div class="orbit-filters">
+                            <button class="orbit-btn active" data-orbit="leo">LEO</button>
+                            <button class="orbit-btn" data-orbit="meo">MEO</button>
+                            <button class="orbit-btn" data-orbit="geo">GEO</button>
+                            <button class="orbit-btn" data-orbit="heo">HEO</button>
+                        </div>
+                    </div>
+
+                    <div class="panel-section">
+                        <h3>Search Satellite</h3>
+                        <div class="search-box">
+                            <input type="text" id="satelliteSearch" placeholder="Enter satellite name...">
+                            <button class="search-btn">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                        <div class="search-results" id="searchResults"></div>
+                    </div>
+
+                    <div class="panel-section">
+                        <h3>Tracking Options</h3>
+                        <div class="tracking-options">
+                            <label class="option-switch">
+                                <input type="checkbox" id="showTrajectory" checked>
+                                <span class="slider"></span>
+                                Show Trajectory
+                            </label>
+                            <label class="option-switch">
+                                <input type="checkbox" id="showOrbits" checked>
+                                <span class="slider"></span>
+                                Show Orbits
+                            </label>
+                            <label class="option-switch">
+                                <input type="checkbox" id="collisionAlerts" checked>
+                                <span class="slider"></span>
+                                Collision Alerts
+                            </label>
+                            <label class="option-switch">
+                                <input type="checkbox" id="autoFollow">
+                                <span class="slider"></span>
+                                Auto-follow
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Center Panel - Map -->
+                <div class="map-panel">
+                    <div class="map-header">
+                        <h3>Live Satellite Map</h3>
+                        <div class="map-controls">
+                            <button class="map-btn" id="zoomIn">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                            <button class="map-btn" id="zoomOut">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                            <button class="map-btn" id="resetView">
+                                <i class="fas fa-globe-americas"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="satelliteMap"></div>
+                    <div class="map-overlay">
+                        <div class="time-display">
+                            <div class="utc-time" id="utcTime">UTC: Loading...</div>
+                            <div class="simulation-speed">
+                                <label>Simulation Speed:</label>
+                                <input type="range" id="timeSpeed" min="1" max="100" value="50">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Panel - Satellite Info -->
+                <div class="info-panel">
+                    <div class="panel-section">
+                        <h3>Selected Satellite</h3>
+                        <div class="satellite-info" id="selectedSatellite">
+                            <div class="no-selection">
+                                <i class="fas fa-satellite"></i>
+                                <p>Click on a satellite to view details</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel-section">
+                        <h3>Live Telemetry</h3>
+                        <div class="telemetry-data" id="telemetryData">
+                            <div class="telemetry-item">
+                                <span class="label">Altitude:</span>
+                                <span class="value">-- km</span>
+                            </div>
+                            <div class="telemetry-item">
+                                <span class="label">Velocity:</span>
+                                <span class="value">-- km/s</span>
+                            </div>
+                            <div class="telemetry-item">
+                                <span class="label">Inclination:</span>
+                                <span class="value">-- °</span>
+                            </div>
+                            <div class="telemetry-item">
+                                <span class="label">Period:</span>
+                                <span class="value">-- min</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel-section">
+                        <h3>Collision Alerts</h3>
+                        <div class="alerts-container" id="alertsContainer">
+                            <div class="no-alerts">
+                                <i class="fas fa-shield-check"></i>
+                                <p>No collision threats detected</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel-section">
+                        <h3>Quick Actions</h3>
+                        <div class="action-buttons">
+                            <button class="action-btn" id="predictOrbit">
+                                <i class="fas fa-chart-line"></i>
+                                Predict Orbit
+                            </button>
+                            <button class="action-btn" id="shareTracking">
+                                <i class="fas fa-share"></i>
+                                Share
+                            </button>
+                            <button class="action-btn" id="exportData">
+                                <i class="fas fa-download"></i>
+                                Export
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Satellite List Section -->
+        <section class="satellite-list-section">
+            <h2 class="section-title">Popular Satellites</h2>
+            <div class="satellite-list" id="satelliteList">
+                <!-- Satellite cards will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Statistics Section -->
+        <section class="stats-section">
+            <h2 class="section-title">Orbital Statistics</h2>
+            <div class="stats-grid">
+                <div class="stat-item large">
+                    <div class="stat-chart">
+                        <canvas id="orbitDistributionChart"></canvas>
+                    </div>
+                    <h4>Orbit Distribution</h4>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="leoCount">1,842</div>
+                    <div class="stat-label">LEO Satellites</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="meoCount">134</div>
+                    <div class="stat-label">MEO Satellites</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="geoCount">562</div>
+                    <div class="stat-label">GEO Satellites</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="heoCount">56</div>
+                    <div class="stat-label">HEO Satellites</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="logo-icon">🌌</span>
+                    <h3>SolarSphere</h3>
+                    <p>Real-time Space Monitoring</p>
+                </div>
+                <div class="footer-links">
+                    <div class="link-group">
+                        <h4>Tracking</h4>
+                        <a href="#">Live Map</a>
+                        <a href="#">Satellite Database</a>
+                        <a href="#">Orbit Predictions</a>
+                        <a href="#">Collision Avoidance</a>
+                    </div>
+                    <div class="link-group">
+                        <h4>Data</h4>
+                        <a href="#">API Access</a>
+                        <a href="#">Historical Data</a>
+                        <a href="#">Export Tools</a>
+                        <a href="#">Data Sources</a>
+                    </div>
+                    <div class="link-group">
+                        <h4>Support</h4>
+                        <a href="#">Documentation</a>
+                        <a href="#">Contact Support</a>
+                        <a href="#">Community</a>
+                        <a href="#">Report Issues</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 SolarSphere • Real-time satellite data updates every 5 seconds</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <h3>Initializing Satellite Tracking</h3>
+            <p>Loading real-time data streams...</p>
+        </div>
+    </div>
+
+    <!-- External JavaScript Libraries -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script src="../js/real-time-tracking.js"></script>
+</body>
+</html>

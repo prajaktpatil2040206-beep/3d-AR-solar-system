@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Partial Lunar Eclipse - LunarSphere</title>
+    <link rel="stylesheet" href="../css/lunarE.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Star Background -->
+    <div class="stars" id="stars"></div>
+    
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-moon"></i>
+                <a href="lunarE.html" style="color: var(--purple); text-decoration: none;">LunarSphere</a>
+            </div>
+            <div class="nav-menu">
+                <a href="lunarE.html#home" class="nav-link"><i class="fas fa-home"></i> Home</a>
+                <a href="lunarE.html#eclipse-types" class="nav-link"><i class="fas fa-moon"></i> Eclipse Types</a>
+                <a href="lunarE.html#3d-viewer" class="nav-link"><i class="fas fa-cube"></i> 3D Viewer</a>
+                <a href="lunarE.html#resources" class="nav-link"><i class="fas fa-book"></i> Resources</a>
+                <a href="../html/solarE.html" class="nav-link"><i class="fas fa-sun"></i> Solar Eclipses</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Partial Lunar Eclipse Section -->
+    <section class="eclipse-detail-page">
+        <div class="container">
+            <div class="back-nav">
+                <a href="lunarE.html#eclipse-types" class="back-btn">
+                    <i class="fas fa-arrow-left"></i> Back to Eclipse Types
+                </a>
+            </div>
+
+            <div class="eclipse-header">
+                <div class="eclipse-icon">
+                    <i class="fas fa-moon"></i>
+                    <i class="fas fa-globe-americas overlay-icon partial"></i>
+                </div>
+                <h1 class="eclipse-title">Partial Lunar Eclipse</h1>
+                <p class="eclipse-tagline">Earth's Shadow Takes a Bite</p>
+            </div>
+
+            <div class="eclipse-content">
+                <div class="content-grid">
+                    <div class="main-content">
+                        <div class="info-card">
+                            <h2><i class="fas fa-info-circle"></i> Overview</h2>
+                            <p>A partial lunar eclipse occurs when only a portion of the Moon enters Earth's umbral shadow. This creates a dramatic darkening effect on part of the Moon's surface while the rest remains illuminated.</p>
+                            
+                            <div class="key-facts">
+                                <h3>Key Characteristics</h3>
+                                <ul>
+                                    <li><strong>Duration:</strong> 2-4 hours overall</li>
+                                    <li><strong>Visibility:</strong> Entire night side of Earth</li>
+                                    <li><strong>Frequency:</strong> More common than total eclipses</li>
+                                    <li><strong>Next Major:</strong> September 18, 2024</li>
+                                    <li><strong>Appearance:</strong> Partial darkening</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="info-card">
+                            <h2><i class="fas fa-eye"></i> What to Expect</h2>
+                            <div class="expectation-grid">
+                                <div class="expectation-item">
+                                    <div class="expect-icon">🌓</div>
+                                    <h4>Partial Coverage</h4>
+                                    <p>Only part of the Moon is shadowed</p>
+                                </div>
+                                <div class="expectation-item">
+                                    <div class="expect-icon">🌎</div>
+                                    <h4>Global Visibility</h4>
+                                    <p>Visible from entire night side</p>
+                                </div>
+                                <div class="expectation-item">
+                                    <div class="expect-icon">👁️</div>
+                                    <h4>Safe Viewing</h4>
+                                    <p>Completely safe for naked eye</p>
+                                </div>
+                                <div class="expectation-item">
+                                    <div class="expect-icon">📸</div>
+                                    <h4>Great for Photos</h4>
+                                    <p>Dramatic contrast effects</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="info-card">
+                            <h2><i class="fas fa-science"></i> The Science</h2>
+                            <p>Partial lunar eclipses occur when the Moon passes through only the edge of Earth's umbral shadow. The alignment isn't perfect, so only part of the Moon experiences the full shadow while the rest remains in partial shadow or full sunlight.</p>
+                            
+                            <div class="science-facts">
+                                <div class="science-item">
+                                    <h4>Orbital Geometry</h4>
+                                    <p>Moon passes through edge of umbra</p>
+                                </div>
+                                <div class="science-item">
+                                    <h4>Shadow Boundaries</h4>
+                                    <p>Sharp transition line visible</p>
+                                </div>
+                                <div class="science-item">
+                                    <h4>Color Variation</h4>
+                                    <p>Different shades of darkness</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="info-card">
+                            <h2><i class="fas fa-binoculars"></i> Observation Tips</h2>
+                            <p>Partial lunar eclipses offer unique viewing opportunities:</p>
+                            <ul class="safety-list">
+                                <li>Watch for the sharp shadow boundary movement</li>
+                                <li>Notice color variations across the shadow</li>
+                                <li>Use binoculars for enhanced detail viewing</li>
+                                <li>Photograph the progression every 15 minutes</li>
+                                <li>Compare with previous partial eclipses</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="sidebar">
+                        <div class="sidebar-card">
+                            <h3><i class="fas fa-images"></i> Gallery</h3>
+                            <div class="gallery-grid">
+                                <div class="gallery-item">
+                                    <img src="images/eclipse/lunar-partial1.jpg" alt="Partial Eclipse" onclick="openFullScreen(this.src)">
+                                    <p>Partial Coverage</p>
+                                </div>
+                                <div class="gallery-item">
+                                    <img src="images/eclipse/lunar-partial2.jpg" alt="Shadow Progression" onclick="openFullScreen(this.src)">
+                                    <p>Shadow Movement</p>
+                                </div>
+                                <div class="gallery-item">
+                                    <img src="images/eclipse/lunar-partial3.jpg" alt="Color Variations" onclick="openFullScreen(this.src)">
+                                    <p>Color Effects</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="sidebar-card">
+                            <h3><i class="fas fa-video"></i> Videos</h3>
+                            <div class="video-list">
+                                <div class="video-item" onclick="playVideo('partial-lunar')">
+                                    <i class="fas fa-play-circle"></i>
+                                    <div>
+                                        <h4>Partial Eclipse Time-lapse</h4>
+                                        <p>Shadow progression</p>
+                                    </div>
+                                </div>
+                                <div class="video-item" onclick="playVideo('lunar-comparison')">
+                                    <i class="fas fa-play-circle"></i>
+                                    <div>
+                                        <h4>Eclipse Types Compared</h4>
+                                        <p>Different lunar eclipses</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="sidebar-card">
+                            <h3><i class="fas fa-calendar-alt"></i> Upcoming Events</h3>
+                            <div class="events-list">
+                                <div class="event-item">
+                                    <div class="event-date">
+                                        <strong>Sep 18, 2024</strong>
+                                    </div>
+                                    <div class="event-location">
+                                        Americas, Europe, Africa
+                                    </div>
+                                </div>
+                                <div class="event-item">
+                                    <div class="event-date">
+                                        <strong>Aug 28, 2026</strong>
+                                    </div>
+                                    <div class="event-location">
+                                        Asia, Australia, Americas
+                                    </div>
+                                </div>
+                                <div class="event-item">
+                                    <div class="event-date">
+                                        <strong>Jan 12, 2028</strong>
+                                    </div>
+                                    <div class="event-location">
+                                        Europe, Africa, Asia
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="sidebar-card">
+                            <h3><i class="fas fa-chart-line"></i> Eclipse Statistics</h3>
+                            <div class="stats-grid">
+                                <div class="stat-item">
+                                    <strong>68%</strong>
+                                    <span>of lunar eclipses are partial</span>
+                                </div>
+                                <div class="stat-item">
+                                    <strong>2-3</strong>
+                                    <span>partial eclipses per year</span>
+                                </div>
+                                <div class="stat-item">
+                                    <strong>100%</strong>
+                                    <span>safe to view</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-section">
+                    <h2>Experience in 3D</h2>
+                    <p>View this dramatic phenomenon in our interactive 3D viewer</p>
+                    <a href="lunarE.html#3d-viewer" class="btn-primary">
+                        <i class="fas fa-cube"></i> Open 3D Viewer
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Full Screen Image Viewer -->
+    <div class="full-screen-viewer">
+        <div class="full-screen-content">
+            <span class="close-btn">&times;</span>
+            <img src="" alt="Full Screen Image" class="full-screen-img">
+            <div class="zoom-controls">
+                <button class="zoom-in">➕</button>
+                <button class="zoom-out">➖</button>
+                <button class="reset-zoom">↺</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-moon"></i>
+                    LunarSphere
+                </div>
+                <p class="footer-text">
+                    © 2024 LunarSphere | Lunar Eclipse Explorer<br>
+                    Exploring the wonders of our night sky
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/eclipse-details.js"></script>
+</body>
+</html>

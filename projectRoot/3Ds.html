@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOLARSPHERE • PROFESSIONAL 3D DASHBOARD</title>
+    <link rel="stylesheet" href="../css/3Ds.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Rajdhani:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="loading-logo">🛰️ SOLARSPHERE</div>
+            <div class="loading-bar-container">
+                <div class="loading-bar" id="loadingBar"></div>
+            </div>
+            <div class="loading-status">
+                <span id="loadingText">INITIALIZING 3D ENGINE...</span>
+                <span id="loadingPercent">0%</span>
+            </div>
+            <div class="loading-version">v4.0 • REAL-TIME TRACKING</div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div class="dashboard">
+        <!-- TOP BAR - Professional Status -->
+        <div class="top-bar">
+            <div class="logo-area">
+                <span class="logo-icon">🛰️</span>
+                <span class="logo-text">SOLARSPHERE</span>
+                <span class="version-badge">v4.0</span>
+            </div>
+            
+            <div class="stats-container">
+                <div class="stat-block">
+                    <span class="stat-label">SATELLITES</span>
+                    <span class="stat-value" id="totalSats">8,381</span>
+                </div>
+                <div class="stat-block">
+                    <span class="stat-label">TRACKING</span>
+                    <span class="stat-value" id="trackingSats">1,247</span>
+                </div>
+                <div class="stat-block">
+                    <span class="stat-label">SPEED</span>
+                    <span class="stat-value" id="speedValue">1.0x</span>
+                </div>
+                <div class="stat-block">
+                    <span class="stat-label">VISIBLE</span>
+                    <span class="stat-value" id="visibleCount">24</span>
+                </div>
+            </div>
+
+            <div class="live-indicator">
+                <span class="live-dot"></span>
+                <span class="live-text">LIVE</span>
+                <span class="live-time" id="currentTime">14:30:22 UTC</span>
+            </div>
+        </div>
+
+        <!-- LEFT PANEL - Ground Stations -->
+        <div class="left-panel">
+            <div class="panel-header">
+                <span class="panel-icon">📡</span>
+                <h3>GROUND STATIONS</h3>
+                <span class="panel-badge">12 ACTIVE</span>
+            </div>
+            
+            <div class="stations-container">
+                <div class="station-card active" data-station="nasa">
+                    <div class="station-marker nasa"></div>
+                    <div class="station-details">
+                        <span class="station-name">NASA - Goldstone</span>
+                        <span class="station-location">35.3°N, 116.9°W</span>
+                    </div>
+                    <span class="station-signal">-62 dBm</span>
+                </div>
+                
+                <div class="station-card" data-station="isro">
+                    <div class="station-marker isro"></div>
+                    <div class="station-details">
+                        <span class="station-name">ISRO - Bangalore</span>
+                        <span class="station-location">13.0°N, 77.6°E</span>
+                    </div>
+                    <span class="station-signal">-71 dBm</span>
+                </div>
+                
+                <div class="station-card" data-station="esa">
+                    <div class="station-marker esa"></div>
+                    <div class="station-details">
+                        <span class="station-name">ESA - Madrid</span>
+                        <span class="station-location">40.4°N, 3.7°W</span>
+                    </div>
+                    <span class="station-signal">-68 dBm</span>
+                </div>
+                
+                <div class="station-card" data-station="jaxa">
+                    <div class="station-marker jaxa"></div>
+                    <div class="station-details">
+                        <span class="station-name">JAXA - Usuda</span>
+                        <span class="station-location">36.1°N, 138.3°E</span>
+                    </div>
+                    <span class="station-signal">-74 dBm</span>
+                </div>
+            </div>
+
+            <div class="panel-divider"></div>
+
+            <div class="panel-header">
+                <span class="panel-icon">🎥</span>
+                <h3>CAMERA CONTROLS</h3>
+            </div>
+            
+            <div class="camera-container">
+                <button class="camera-btn active" id="earthViewBtn">
+                    <span class="btn-icon">🌍</span>
+                    <span class="btn-text">EARTH VIEW</span>
+                </button>
+                <button class="camera-btn" id="freeViewBtn">
+                    <span class="btn-icon">🚀</span>
+                    <span class="btn-text">FREE FLIGHT</span>
+                </button>
+                <button class="camera-btn" id="followViewBtn">
+                    <span class="btn-icon">🎯</span>
+                    <span class="btn-text">FOLLOW SAT</span>
+                </button>
+            </div>
+
+            <div class="system-time">
+                <span>🕒 MISSION ELAPSED</span>
+                <span id="missionTime">00:00:00</span>
+            </div>
+        </div>
+
+        <!-- RIGHT PANEL - Satellite Information -->
+        <div class="right-panel" id="satelliteInfo">
+            <div class="panel-header">
+                <span class="satellite-icon" id="satIcon">🛰️</span>
+                <h3 id="satName">INTERNATIONAL SPACE STATION</h3>
+                <button class="close-btn" id="closeInfoBtn">✕</button>
+            </div>
+            
+            <div class="satellite-badge" id="satNorad">NORAD: 25544</div>
+            
+            <div class="data-grid">
+                <div class="data-row">
+                    <span class="data-label">SPEED</span>
+                    <span class="data-value" id="satSpeed">28,900 km/h</span>
+                </div>
+                <div class="data-row">
+                    <span class="data-label">ALTITUDE</span>
+                    <span class="data-value" id="satAltitude">408 km</span>
+                </div>
+                <div class="data-row">
+                    <span class="data-label">MISSION</span>
+                    <span class="data-value" id="satMission">Research</span>
+                </div>
+                <div class="data-row">
+                    <span class="data-label">BATTERY</span>
+                    <span class="data-value" id="satBattery">94%</span>
+                    <div class="battery-container">
+                        <div class="battery-fill" id="batteryFill" style="width: 94%"></div>
+                    </div>
+                </div>
+                <div class="data-row">
+                    <span class="data-label">NEXT CONTACT</span>
+                    <span class="data-value" id="satContact">1 min</span>
+                </div>
+                <div class="data-row">
+                    <span class="data-label">SIGNAL</span>
+                    <span class="data-value" id="satSignal">98%</span>
+                </div>
+            </div>
+
+            <div class="signal-visual">
+                <div class="signal-bars">
+                    <div class="signal-bar active"></div>
+                    <div class="signal-bar active"></div>
+                    <div class="signal-bar active"></div>
+                    <div class="signal-bar active"></div>
+                    <div class="signal-bar"></div>
+                </div>
+                <span class="signal-text">STRONG SIGNAL</span>
+            </div>
+
+            <div class="live-badge-container">
+                <span class="live-badge-dot"></span>
+                <span class="live-badge-text">LIVE TELEMETRY</span>
+                <span class="live-badge-update">UPDATING 10Hz</span>
+            </div>
+        </div>
+
+        <!-- BOTTOM FILTER BAR -->
+        <div class="bottom-filter">
+            <button class="filter-chip active" data-filter="all">ALL</button>
+            <button class="filter-chip" data-filter="leo">LEO</button>
+            <button class="filter-chip" data-filter="meo">MEO</button>
+            <button class="filter-chip" data-filter="geo">GEO</button>
+            <button class="filter-chip" data-filter="gps">GPS</button>
+            <button class="filter-chip" data-filter="comms">COMMS</button>
+        </div>
+
+        <!-- QUICK ACTIONS -->
+        <div class="quick-actions">
+            <button class="action-btn" id="screenshotBtn" title="Take Screenshot">📸</button>
+            <button class="action-btn" id="fullscreenBtn" title="Fullscreen">⛶</button>
+            <button class="action-btn" id="resetViewBtn" title="Reset View">⟲</button>
+            <button class="action-btn" id="settingsBtn" title="Settings">⚙️</button>
+        </div>
+
+        <!-- MINI STATUS BAR -->
+        <div class="mini-status">
+            <span>🛰️ ACTIVE: <span id="activeCount">8,381</span></span>
+            <span>📡 TRACKING: <span id="trackCount">1,247</span></span>
+            <span>⚡ SPEED: <span id="speedMult">1.0x</span></span>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toast"></div>
+
+    <!-- Three.js Import -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.128.0/build/three.module.js"
+            }
+        }
+    </script>
+    <script type="module" src="../js/3Ds.js"></script>
+</body>
+</html>

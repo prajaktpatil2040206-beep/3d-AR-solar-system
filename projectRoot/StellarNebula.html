@@ -1,0 +1,1440 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stellar Nebulae - Interactive Space Explorer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Exo+2:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #8fbfff;
+            --primary-dark: #6a8fcf;
+            --secondary: #9d7bff;
+            --accent: #ff6bcb;
+            --dark: #0a0a1a;
+            --darker: #050510;
+            --light: #e0e0e0;
+            --gray: #8a8a9a;
+        }
+
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background: #000;
+            color: var(--light);
+            overflow-x: hidden;
+            height: 100vh;
+        }
+
+        #space-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 26, 0.7);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(143, 191, 255, 0.3);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo h1 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .nav-logo span {
+            color: var(--gray);
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--light);
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* Hero Section - 3D Nebula */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nebula-container {
+            position: relative;
+            width: 500px;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nebula-3d {
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: 
+                radial-gradient(circle at 30% 30%, #ff6bcb, #9d7bff, #8fbfff),
+                radial-gradient(circle at 70% 70%, #8fbfff, #6a8fcf, #4a6faf);
+            box-shadow: 
+                0 0 100px rgba(143, 191, 255, 0.8),
+                0 0 200px rgba(157, 123, 255, 0.6),
+                inset 0 0 50px rgba(255, 255, 255, 0.3);
+            position: relative;
+            transform-style: preserve-3d;
+            animation: rotate3d 30s infinite linear;
+            filter: blur(1px);
+        }
+
+        .nebula-3d::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            left: -50px;
+            right: -50px;
+            bottom: -50px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(143, 191, 255, 0.3) 0%, transparent 70%);
+            filter: blur(30px);
+            z-index: -1;
+        }
+
+        .nebula-3d::after {
+            content: '';
+            position: absolute;
+            top: -30px;
+            left: -30px;
+            right: -30px;
+            bottom: -30px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 107, 203, 0.2) 0%, transparent 60%);
+            filter: blur(20px);
+            z-index: -2;
+        }
+
+        .nebula-info {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(10, 10, 26, 0.8);
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(143, 191, 255, 0.3);
+        }
+
+        .nebula-info h2 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        @keyframes rotate3d {
+            0% { transform: rotateY(0deg) rotateX(5deg) scale(1); }
+            50% { transform: rotateY(180deg) rotateX(5deg) scale(1.05); }
+            100% { transform: rotateY(360deg) rotateX(5deg) scale(1); }
+        }
+
+        /* Floating Info Panels */
+        .info-panels {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .info-panel {
+            position: absolute;
+            background: rgba(10, 10, 26, 0.8);
+            padding: 1.5rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(143, 191, 255, 0.3);
+            width: 280px;
+            pointer-events: auto;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .info-panel:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(143, 191, 255, 0.3);
+        }
+
+        .panel-1 {
+            top: 20%;
+            left: 10%;
+        }
+
+        .panel-2 {
+            top: 60%;
+            right: 10%;
+        }
+
+        .panel-3 {
+            bottom: 20%;
+            left: 20%;
+        }
+
+        .info-panel h3 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .info-panel p {
+            color: var(--gray);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .info-panel .value {
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Quick Facts Section */
+        .quick-facts {
+            padding: 5rem 0;
+            background: rgba(10, 10, 26, 0.5);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .fact-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(143, 191, 255, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .fact-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(143, 191, 255, 0.2);
+        }
+
+        .fact-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .fact-card h3 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .fact-value {
+            font-size: 1.5rem;
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .fact-desc {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Characteristics Section */
+        .characteristics {
+            padding: 5rem 0;
+        }
+
+        .char-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .char-text h3 {
+            color: var(--secondary);
+            margin: 2rem 0 1rem 0;
+            font-size: 1.5rem;
+        }
+
+        .char-text h3:first-child {
+            margin-top: 0;
+        }
+
+        .char-text p {
+            margin-bottom: 1.5rem;
+            color: var(--gray);
+            line-height: 1.8;
+        }
+
+        .data-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(157, 123, 255, 0.2);
+        }
+
+        .data-card h4 {
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-size: 1.3rem;
+        }
+
+        .data-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .data-item:last-child {
+            border-bottom: none;
+        }
+
+        .data-item span:first-child {
+            color: var(--gray);
+        }
+
+        .data-item span:last-child {
+            color: var(--light);
+            font-weight: 500;
+        }
+
+        /* Types Section */
+        .types {
+            padding: 5rem 0;
+            background: rgba(10, 10, 26, 0.5);
+        }
+
+        .types-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .nebula-types {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .type {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            transition: all 0.3s ease;
+            padding: 1rem;
+        }
+
+        .type.emission {
+            background: linear-gradient(to right, #1a0b2e, #4a1e8c, #6d28d9);
+        }
+
+        .type.reflection {
+            background: linear-gradient(to right, #0f172a, #1e3a8a, #3b82f6);
+        }
+
+        .type.dark {
+            background: linear-gradient(to right, #111827, #374151, #6b7280);
+        }
+
+        .type.planetary {
+            background: linear-gradient(to right, #0c4a6e, #0369a1, #0ea5e9);
+        }
+
+        .type-label {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .type p {
+            font-size: 0.8rem;
+            margin: 0;
+            opacity: 0.9;
+        }
+
+        .types-info h3 {
+            color: var(--secondary);
+            margin: 1.5rem 0 1rem 0;
+        }
+
+        .types-info h3:first-child {
+            margin-top: 0;
+        }
+
+        .types-info p {
+            color: var(--gray);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Interactive Spectrum */
+        .spectrum-section {
+            padding: 5rem 0;
+        }
+
+        .spectrum-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: rgba(10, 10, 26, 0.7);
+            border-radius: 20px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(143, 191, 255, 0.3);
+        }
+
+        .spectrum-visual {
+            height: 200px;
+            background: linear-gradient(to right, #1a0b2e, #0a0a1a, #0a1a2e);
+            border-radius: 10px;
+            margin: 2rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .spectrum-line {
+            position: absolute;
+            width: 4px;
+            height: 100%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 10px currentColor;
+            cursor: pointer;
+            transition: height 0.3s ease;
+        }
+
+        .spectrum-line:hover {
+            height: 120%;
+        }
+
+        .spectrum-info {
+            display: none;
+            margin-top: 1rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+
+        .spectrum-info.active {
+            display: block;
+        }
+
+        /* Stellar Features Section */
+        .stellar-features {
+            padding: 5rem 0;
+            background: rgba(10, 10, 26, 0.5);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2.5rem 2rem;
+            border-radius: 15px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(143, 191, 255, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(143, 191, 255, 0.2);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .feature-card h3 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        .feature-card p {
+            color: var(--gray);
+            line-height: 1.7;
+        }
+
+        /* Examples Section */
+        .examples {
+            padding: 5rem 0;
+            background: rgba(10, 10, 26, 0.5);
+        }
+
+        .examples-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .example-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(143, 191, 255, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .example-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .example-image {
+            height: 200px;
+            overflow: hidden;
+            background: linear-gradient(45deg, #1a0b2e, #0a0a1a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 3rem;
+        }
+
+        .example-content {
+            padding: 1.5rem;
+        }
+
+        .example-card h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.4rem;
+        }
+
+        .example-type {
+            color: var(--secondary);
+            font-family: 'Orbitron', sans-serif;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .example-desc {
+            color: var(--gray);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .example-specs {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .example-specs span {
+            background: rgba(143, 191, 255, 0.1);
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            color: var(--light);
+        }
+
+        /* Timeline Section */
+        .timeline-section {
+            padding: 5rem 0;
+            background: rgba(10, 10, 26, 0.5);
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+            border-radius: 10px;
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+
+        .timeline-content {
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(143, 191, 255, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-5px);
+        }
+
+        .timeline-content h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-content p {
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--secondary);
+            border: 4px solid var(--primary);
+            top: 20px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .timeline-item:nth-child(odd)::after {
+            right: -10px;
+        }
+
+        .timeline-item:nth-child(even)::after {
+            left: -10px;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--darker);
+            padding: 3rem 0 1rem;
+            border-top: 1px solid rgba(143, 191, 255, 0.3);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .footer-section h4 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        .footer-section p {
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section ul li a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section ul li a:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Scroll Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background-color: var(--dark);
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
+                padding: 2rem 0;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .nebula-container {
+                width: 300px;
+                height: 300px;
+            }
+
+            .nebula-3d {
+                width: 250px;
+                height: 250px;
+            }
+
+            .info-panel {
+                width: 250px;
+            }
+
+            .panel-1, .panel-2, .panel-3 {
+                position: static;
+                margin: 1rem auto;
+            }
+
+            .info-panels {
+                position: static;
+                height: auto;
+            }
+
+            .char-content,
+            .types-content {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline::after {
+                left: 31px;
+            }
+
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+
+            .timeline-item::after {
+                left: 21px;
+            }
+
+            .timeline-item:nth-child(odd)::after {
+                right: auto;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .nebula-types {
+                height: 300px;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nebula-container {
+                width: 250px;
+                height: 250px;
+            }
+
+            .nebula-3d {
+                width: 200px;
+                height: 200px;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .nebula-types {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Space Background Canvas -->
+    <canvas id="space-canvas"></canvas>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h1>STELLAR NEBULAE</h1>
+                <span>Interactive Space Explorer</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#overview" class="nav-link">Overview</a></li>
+                <li><a href="#characteristics" class="nav-link">Characteristics</a></li>
+                <li><a href="#types" class="nav-link">Types</a></li>
+                <li><a href="#spectrum" class="nav-link">Spectrum</a></li>
+                <li><a href="#examples" class="nav-link">Examples</a></li>
+                <li><a href="#timeline" class="nav-link">Formation</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with 3D Nebula -->
+    <section class="hero">
+        <div class="nebula-container">
+            <div class="nebula-3d" id="interactive-nebula"></div>
+            <div class="nebula-info">
+                <h2>Stellar Nebula</h2>
+                <p>Cosmic Clouds of Gas and Dust | Stellar Nurseries</p>
+            </div>
+        </div>
+
+        <!-- Floating Info Panels -->
+        <div class="info-panels">
+            <div class="info-panel panel-1">
+                <h3>Composition</h3>
+                <p>Nebulae are composed primarily of</p>
+                <p class="value">Hydrogen, Helium & Dust</p>
+                <p>With trace amounts of heavier elements.</p>
+            </div>
+            <div class="info-panel panel-2">
+                <h3>Size & Scale</h3>
+                <p>Nebulae can span enormous distances of</p>
+                <p class="value">1 - 100 Light Years</p>
+                <p>Making them some of the largest structures in space.</p>
+            </div>
+            <div class="info-panel panel-3">
+                <h3>Temperature</h3>
+                <p>Nebulae temperatures vary widely from</p>
+                <p class="value">10 - 20,000 K</p>
+                <p>Depending on nearby stars and internal processes.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Facts Section -->
+    <section class="quick-facts" id="overview">
+        <div class="container">
+            <h2 class="section-title">Nebula Quick Facts</h2>
+            <div class="facts-grid">
+                <div class="fact-card">
+                    <div class="fact-icon"><i class="fas fa-cloud"></i></div>
+                    <h3>Composition</h3>
+                    <p class="fact-value">90% H, 10% He</p>
+                    <p class="fact-desc">Plus trace elements & dust</p>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-icon"><i class="fas fa-ruler-combined"></i></div>
+                    <h3>Size Range</h3>
+                    <p class="fact-value">1-100 LY</p>
+                    <p class="fact-desc">Enormous cosmic structures</p>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-icon"><i class="fas fa-weight-hanging"></i></div>
+                    <h3>Mass</h3>
+                    <p class="fact-value">0.1-100 M☉</p>
+                    <p class="fact-desc">Varies greatly by type</p>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-icon"><i class="fas fa-temperature-high"></i></div>
+                    <h3>Temperature</h3>
+                    <p class="fact-value">10-20,000 K</p>
+                    <p class="fact-desc">Wide temperature range</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Characteristics Section -->
+    <section class="characteristics" id="characteristics">
+        <div class="container">
+            <h2 class="section-title">Nebula Characteristics</h2>
+            <div class="char-content">
+                <div class="char-text">
+                    <h3>Composition and Structure</h3>
+                    <p>Nebulae are vast interstellar clouds composed primarily of hydrogen (about 90%), helium (about 10%), and trace amounts of heavier elements. They also contain cosmic dust grains that play a crucial role in star formation. These clouds can be illuminated from within by newly formed stars or from nearby bright stars.</p>
+                    
+                    <h3>Emission Mechanisms</h3>
+                    <p>Nebulae glow through various mechanisms. Emission nebulae are energized by ultraviolet radiation from hot stars, causing gas to fluoresce. Reflection nebulae scatter light from nearby stars. Dark nebulae are visible only in silhouette against brighter backgrounds. Planetary nebulae represent the final stages of stellar evolution for low-mass stars.</p>
+                    
+                    <h3>Role in Star Formation</h3>
+                    <p>Nebulae serve as stellar nurseries where new stars are born. Gravity causes denser regions within nebulae to collapse, forming protostars. The remaining material often forms protoplanetary disks around these new stars, which may eventually develop into planetary systems.</p>
+                </div>
+                <div class="char-visual">
+                    <div class="data-card">
+                        <h4>Nebula Data</h4>
+                        <div class="data-item">
+                            <span>Density:</span>
+                            <span>10-10,000 atoms/cm³</span>
+                        </div>
+                        <div class="data-item">
+                            <span>Lifespan:</span>
+                            <span>1-10 million years</span>
+                        </div>
+                        <div class="data-item">
+                            <span>Primary Elements:</span>
+                            <span>H, He, O, N, C</span>
+                        </div>
+                        <div class="data-item">
+                            <span>Visibility:</span>
+                            <span>Various wavelengths</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Types Section -->
+    <section class="types" id="types">
+        <div class="container">
+            <h2 class="section-title">Nebula Types & Classification</h2>
+            <div class="types-content">
+                <div class="types-image">
+                    <div class="nebula-types">
+                        <div class="type emission">
+                            <div class="type-label">Emission Nebula</div>
+                            <p>Glows from ionized gas excited by UV radiation</p>
+                        </div>
+                        <div class="type reflection">
+                            <div class="type-label">Reflection Nebula</div>
+                            <p>Dust reflects light from nearby stars</p>
+                        </div>
+                        <div class="type dark">
+                            <div class="type-label">Dark Nebula</div>
+                            <p>Dense clouds blocking background light</p>
+                        </div>
+                        <div class="type planetary">
+                            <div class="type-label">Planetary Nebula</div>
+                            <p>Expelled outer layers of dying stars</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="types-info">
+                    <h3>Emission Nebulae</h3>
+                    <p>These nebulae contain ionized gases (primarily hydrogen) that emit light of various colors as electrons recombine with atoms. The characteristic red color comes from hydrogen-alpha emission. They often form H II regions around young, hot stars.</p>
+                    
+                    <h3>Reflection Nebulae</h3>
+                    <p>Reflection nebulae do not emit significant light of their own but instead reflect the light of nearby stars. They typically appear blue because dust grains scatter blue light more efficiently than red light, similar to Earth's atmosphere.</p>
+                    
+                    <h3>Dark Nebulae</h3>
+                    <p>Dark nebulae are dense clouds of gas and dust that obscure the light from objects behind them. They are the sites of future star formation and can be detected by the absorption of background starlight or by their own emission at infrared and radio wavelengths.</p>
+
+                    <h3>Planetary Nebulae</h3>
+                    <p>Despite their name, planetary nebulae have nothing to do with planets. They form when medium-mass stars (like our Sun) reach the end of their lives and expel their outer layers, leaving behind a hot white dwarf that illuminates the expanding gas shell.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Spectrum Section -->
+    <section class="spectrum-section" id="spectrum">
+        <div class="container">
+            <h2 class="section-title">Spectral Characteristics</h2>
+            <div class="spectrum-container">
+                <h3>Nebula Spectrum Features</h3>
+                <p>Nebulae exhibit characteristic emission lines that reveal their composition and physical conditions. The strongest lines come from hydrogen, but lines from other elements provide important information about temperature, density, and chemical enrichment.</p>
+                
+                <p>Click on the spectral lines to learn more about nebula characteristics:</p>
+                
+                <div class="spectrum-visual">
+                    <div class="spectrum-line" style="left: 20%; color: #ff6bcb;" data-info="hydrogen-alpha"></div>
+                    <div class="spectrum-line" style="left: 35%; color: #9d7bff;" data-info="oxygen-III"></div>
+                    <div class="spectrum-line" style="left: 50%; color: #8fbfff;" data-info="hydrogen-beta"></div>
+                    <div class="spectrum-line" style="left: 65%; color: #6a8fcf;" data-info="nitrogen-II"></div>
+                </div>
+                
+                <div class="spectrum-info" id="hydrogen-alpha-info">
+                    <h3>Hydrogen Alpha (Hα)</h3>
+                    <p>The Hα line at 656.3 nm is the strongest emission line in many nebulae, producing their characteristic red color. It results from electrons transitioning from the n=3 to n=2 energy level in hydrogen atoms.</p>
+                </div>
+                
+                <div class="spectrum-info" id="oxygen-III-info">
+                    <h3>Oxygen III (O III)</h3>
+                    <p>Doubly ionized oxygen produces strong lines at 495.9 nm and 500.7 nm, often seen as a blue-green color in planetary nebulae and some H II regions. These "forbidden lines" indicate low-density environments.</p>
+                </div>
+                
+                <div class="spectrum-info" id="hydrogen-beta-info">
+                    <h3>Hydrogen Beta (Hβ)</h3>
+                    <p>The Hβ line at 486.1 nm appears blue and is the second-strongest hydrogen line. Its intensity relative to Hα provides information about the nebula's temperature and density.</p>
+                </div>
+                
+                <div class="spectrum-info" id="nitrogen-II-info">
+                    <h3>Nitrogen II (N II)</h3>
+                    <p>Singly ionized nitrogen produces lines at 654.8 nm and 658.4 nm, close to Hα. These lines are particularly strong in nitrogen-rich nebulae and provide clues about stellar nucleosynthesis.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stellar Features Section -->
+    <section class="stellar-features">
+        <div class="container">
+            <h2 class="section-title">Key Nebula Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3>Star Formation</h3>
+                    <p>Nebulae are stellar nurseries where gravity collapses gas and dust to form new stars and planetary systems.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-recycle"></i>
+                    </div>
+                    <h3>Element Recycling</h3>
+                    <p>Nebulae distribute heavy elements created in stars throughout the galaxy, enriching the interstellar medium.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3>Visual Diversity</h3>
+                    <p>Nebulae display incredible variety in shape, color, and structure, from delicate filaments to massive bubbles.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-vial"></i>
+                    </div>
+                    <h3>Cosmic Laboratories</h3>
+                    <p>Nebulae allow astronomers to study physical processes rarely observable in terrestrial laboratories.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Examples Section -->
+    <section class="examples" id="examples">
+        <div class="container">
+            <h2 class="section-title">Famous Nebulae</h2>
+            <div class="examples-grid">
+                <div class="example-card">
+                    <div class="example-image">
+                        <i class="fas fa-cloud"></i>
+                    </div>
+                    <div class="example-content">
+                        <h3>Orion Nebula (M42)</h3>
+                        <p class="example-type">Emission Nebula</p>
+                        <p class="example-desc">One of the brightest nebulae, visible to the naked eye, located in Orion's sword. A massive star-forming region about 1,344 light-years away.</p>
+                        <div class="example-specs">
+                            <span>Size: 24 LY</span>
+                            <span>Distance: 1,344 LY</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="example-card">
+                    <div class="example-image">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <div class="example-content">
+                        <h3>Helix Nebula (NGC 7293)</h3>
+                        <p class="example-type">Planetary Nebula</p>
+                        <p class="example-desc">One of the closest planetary nebulae to Earth, often called the "Eye of God." The remnant of a Sun-like star's final stages.</p>
+                        <div class="example-specs">
+                            <span>Size: 2.5 LY</span>
+                            <span>Distance: 655 LY</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="example-card">
+                    <div class="example-image">
+                        <i class="fas fa-horse-head"></i>
+                    </div>
+                    <div class="example-content">
+                        <h3>Horsehead Nebula (Barnard 33)</h3>
+                        <p class="example-type">Dark Nebula</p>
+                        <p class="example-desc">A famous dark nebula in Orion, silhouetted against the bright emission nebula IC 434. A site of active star formation.</p>
+                        <div class="example-specs">
+                            <span>Size: 3.5 LY</span>
+                            <span>Distance: 1,375 LY</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="timeline-section" id="timeline">
+        <div class="container">
+            <h2 class="section-title">Nebula Formation & Evolution</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Interstellar Medium</h3>
+                        <p>Nebulae begin as diffuse clouds of gas and dust in the interstellar medium, enriched by previous generations of stars.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Gravitational Collapse</h3>
+                        <p>Triggered by shock waves from supernovae or spiral density waves, regions within the cloud begin to collapse under gravity.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Protostar Formation</h3>
+                        <p>Dense cores within the collapsing cloud form protostars, while the surrounding material forms accretion disks.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Star Formation & Illumination</h3>
+                        <p>Newly formed stars ionize surrounding gas, creating emission nebulae, or illuminate dust to form reflection nebulae.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Stellar Feedback</h3>
+                        <p>Radiation and stellar winds from massive stars dissipate the nebula, ending star formation and enriching the interstellar medium.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Planetary Nebula Phase</h3>
+                        <p>For medium-mass stars, the final stages of evolution produce planetary nebulae as they shed their outer layers.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Stellar Nebulae</h3>
+                    <p>Cosmic clouds of gas and dust that serve as stellar nurseries and the final resting places of stars.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#overview">Overview</a></li>
+                        <li><a href="#characteristics">Characteristics</a></li>
+                        <li><a href="#types">Types</a></li>
+                        <li><a href="#spectrum">Spectral Features</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="https://solarsystem.nasa.gov/" target="_blank">NASA</a></li>
+                        <li><a href="https://en.wikipedia.org/wiki/Nebula" target="_blank">Wikipedia</a></li>
+                        <li><a href="https://www.eso.org/public/" target="_blank">ESO</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Stellar Explorer. All information sourced from astronomical research and observations.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Space Background with Stars
+        const canvas = document.getElementById('space-canvas');
+        const ctx = canvas.getContext('2d');
+        let stars = [];
+        
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            initStars();
+        }
+        
+        function initStars() {
+            stars = [];
+            const starCount = Math.min(200, Math.floor((canvas.width * canvas.height) / 5000));
+            
+            for (let i = 0; i < starCount; i++) {
+                stars.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    size: Math.random() * 2 + 0.5,
+                    speed: Math.random() * 0.5 + 0.1,
+                    brightness: Math.random() * 0.5 + 0.5
+                });
+            }
+        }
+        
+        function drawStars() {
+            ctx.fillStyle = 'black';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            stars.forEach(star => {
+                ctx.beginPath();
+                ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 255, 255, ${star.brightness})`;
+                ctx.fill();
+                
+                // Move stars for parallax effect
+                star.x -= star.speed;
+                if (star.x < -10) {
+                    star.x = canvas.width + 10;
+                    star.y = Math.random() * canvas.height;
+                }
+            });
+            
+            requestAnimationFrame(drawStars);
+        }
+        
+        // Initialize space background
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+        drawStars();
+
+        // Mobile Navigation Toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+
+        if (hamburger && navMenu) {
+            hamburger.addEventListener('click', () => {
+                hamburger.classList.toggle('active');
+                navMenu.classList.toggle('active');
+            });
+
+            // Close mobile menu when clicking on a link
+            document.querySelectorAll('.nav-link').forEach(n => n.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            }));
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Interactive Nebula
+        const nebula = document.getElementById('interactive-nebula');
+        let isRotating = true;
+
+        if (nebula) {
+            nebula.addEventListener('click', () => {
+                if (isRotating) {
+                    nebula.style.animationPlayState = 'paused';
+                } else {
+                    nebula.style.animationPlayState = 'running';
+                }
+                isRotating = !isRotating;
+            });
+        }
+
+        // Interactive Spectrum
+        const spectrumLines = document.querySelectorAll('.spectrum-line');
+        const spectrumInfos = document.querySelectorAll('.spectrum-info');
+
+        spectrumLines.forEach(line => {
+            line.addEventListener('click', () => {
+                const infoType = line.getAttribute('data-info');
+                
+                // Hide all info panels
+                spectrumInfos.forEach(info => {
+                    info.classList.remove('active');
+                });
+                
+                // Show the selected info panel
+                document.getElementById(`${infoType}-info`).classList.add('active');
+            });
+        });
+
+        // Parallax effect for floating panels
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const panels = document.querySelectorAll('.info-panel');
+            
+            panels.forEach((panel, index) => {
+                const speed = 0.1 + (index * 0.05);
+                panel.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections for fade-in animation
+        document.querySelectorAll('section').forEach(section => {
+            section.classList.add('fade-in');
+            observer.observe(section);
+        });
+
+        console.log('Interactive Stellar Nebula Explorer Loaded!');
+    </script>
+</body>
+</html>

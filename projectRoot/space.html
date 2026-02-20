@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Space - SolarSphere</title>
+  <link rel="stylesheet" href="../css/space.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <!-- Star background -->
+  <canvas id="starCanvas"></canvas>
+
+  <!-- Animated Nebula Background -->
+  <div class="nebula-background"></div>
+
+  <header class="site-header">
+    <div class="brand">
+      <i class="fas fa-star"></i>
+      SolarSphere
+    </div>
+    <nav class="main-nav">
+      <a href="../projectRoot/index.html" class="nav-link">
+        <i class="fas fa-globe"></i>
+        <span>3D</span>
+      </a>
+      <a href="../projectRoot/home.html" class="nav-link">
+        <i class="fas fa-home"></i>
+        <span>Home</span>
+      </a>
+    </nav>
+  </header>
+
+  <main class="content">
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="hero-content">
+        <h1 class="hero-title">Explore the Cosmos</h1>
+        <p class="hero-subtitle">Journey through the wonders of our universe</p>
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-number">8</span>
+            <span class="stat-label">Planets</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number">200B+</span>
+            <span class="stat-label">Stars</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number">13.8B</span>
+            <span class="stat-label">Years</span>
+          </div>
+        </div>
+      </div>
+      <div class="floating-astronaut">
+        <i class="fas fa-user-astronaut"></i>
+      </div>
+    </section>
+
+    <!-- Feature cards -->
+    <section class="features-section">
+      <h2 class="section-title">Discover Space</h2>
+      <p class="section-subtitle">Explore the mysteries of our universe through interactive experiences</p>
+      
+      <div class="features-grid">
+        <a href="../projectRoot/planets.html" class="feature-card">
+          <div class="card-icon">
+            <i class="fas fa-globe-americas"></i>
+          </div>
+          <h3>Planetary Science</h3>
+          <p>Explore planets, moons, and celestial bodies in our solar system</p>
+          <div class="card-cta">
+            <span>Explore Planets</span>
+            <i class="fas fa-arrow-right"></i>
+          </div>
+        </a>
+
+        <a href="../projectRoot/stars.html" class="feature-card">
+          <div class="card-icon">
+            <i class="fas fa-star"></i>
+          </div>
+          <h3>Star Types</h3>
+          <p>Discover different star classifications and their life cycles</p>
+          <div class="card-cta">
+            <span>Study Stars</span>
+            <i class="fas fa-arrow-right"></i>
+          </div>
+        </a>
+
+        <a href="../projectRoot/eclipse.html" class="feature-card">
+          <div class="card-icon">
+            <i class="fas fa-moon"></i>
+          </div>
+          <h3>Celestial Events</h3>
+          <p>Learn about eclipses, transits, and other cosmic phenomena</p>
+          <div class="card-cta">
+            <span>View Events</span>
+            <i class="fas fa-arrow-right"></i>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Solar System Explorer -->
+    <section class="solar-system-section">
+      <div class="section-header">
+        <h2 class="section-title">Solar System Explorer</h2>
+        <p class="section-subtitle">Click on any planet to learn more about our cosmic neighborhood</p>
+      </div>
+
+      <div class="solar-system-container">
+        <div class="planet-scroller" id="planetScroller">
+          <div class="planet-item" data-planet="stars">
+            <div class="planet-image">
+              <i class="fas fa-stars"></i>
+            </div>
+            <h4>Stars</h4>
+            <span class="planet-desc">Celestial giants</span>
+          </div>
+          
+          <div class="planet-item" data-planet="mercury">
+            <div class="planet-image">
+              <i class="fas fa-circle" style="color: #8c8c8c"></i>
+            </div>
+            <h4>Mercury</h4>
+            <span class="planet-desc">Swift messenger</span>
+          </div>
+
+          <div class="planet-item" data-planet="venus">
+            <div class="planet-image">
+              <i class="fas fa-circle" style="color: #e39e54"></i>
+            </div>
+            <h4>Venus</h4>
+            <span class="planet-desc">Morning star</span>
+          </div>
+
+          <div class="planet-item" data-planet="earth">
+            <div class="planet-image">
+              <i class="fas fa-circle" style="color: #6b93d6"></i>
+            </div>
+            <h4>Earth</h4>
+            <span class="planet-desc">Blue marble</span>
+          </div>
+
+          <div class="planet-item" data-planet="mars">
+            <div class="planet-image">
+              <i class="fas fa-circle" style="color: #cd5c5c"></i>
+            </div>
+            <h4>Mars</h4>
+            <span class="planet-desc">Red planet</span>
+          </div>
+
+          <div class="planet-item" data-planet="jupiter">
+            <div class="planet-image">
+              <i class="fas fa-circle" style="color: #d8ca9d"></i>
+            </div>
+            <h4>Jupiter</h4>
+            <span class="planet-desc">Gas giant</span>
+          </div>
+
+          <div class="planet-item" data-planet="saturn">
+            <div class="planet-image">
+              <i class="fas fa-circle" style="color: #e3cda5"></i>
+              <div class="saturn-ring"></div>
+            </div>
+            <h4>Saturn</h4>
+            <span class="planet-desc">Ringed wonder</span>
+          </div>
+
+          <div class="planet-item" data-planet="uranus">
+            <div class="planet-image">
+              <i class="fas fa-circle" style="color: #b5e3e3"></i>
+            </div>
+            <h4>Uranus</h4>
+            <span class="planet-desc">Ice giant</span>
+          </div>
+
+          <div class="planet-item" data-planet="neptune">
+            <div class="planet-image">
+              <i class="fas fa-circle" style="color: #5b6ee1"></i>
+            </div>
+            <h4>Neptune</h4>
+            <span class="planet-desc">Blue giant</span>
+          </div>
+
+          <div class="planet-item" data-planet="moon">
+            <div class="planet-image">
+              <i class="fas fa-moon"></i>
+            </div>
+            <h4>Moon</h4>
+            <span class="planet-desc">Earth's companion</span>
+          </div>
+        </div>
+        
+        <div class="scroller-controls">
+          <button class="scroll-btn prev-btn" id="prevBtn">
+            <i class="fas fa-chevron-left"></i>
+          </button>
+          <button class="scroll-btn next-btn" id="nextBtn">
+            <i class="fas fa-chevron-right"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Facts Section -->
+    <section class="facts-section">
+      <h2 class="section-title">Cosmic Quick Facts</h2>
+      <div class="facts-grid">
+        <div class="fact-card">
+          <i class="fas fa-rocket"></i>
+          <h3>Speed of Light</h3>
+          <p>299,792 km/s - fast enough to circle Earth 7.5 times in one second</p>
+        </div>
+        <div class="fact-card">
+          <i class="fas fa-temperature-high"></i>
+          <h3>Sun's Core</h3>
+          <p>15 million °C - where nuclear fusion powers our solar system</p>
+        </div>
+        <div class="fact-card">
+          <i class="fas fa-infinity"></i>
+          <h3>Universe Age</h3>
+          <p>13.8 billion years - and it's still expanding at an accelerating rate</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <i class="fas fa-star"></i>
+        SolarSphere
+        <span class="copyright">© 2025 Cosmic Explorations</span>
+      </div>
+      <div class="footer-links">
+        <a href="../projectRoot/home.html" class="footer-link">
+          <i class="fas fa-home"></i>
+          Back to Home
+        </a>
+        <div class="social-links">
+          <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-discord"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script src="../js/space.js"></script>
+</body>
+</html>

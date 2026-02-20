@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RusSphere - Roscosmos Space Explorer</title>
+    <link rel="stylesheet" href="../css/rsa.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Three.js Library for enhanced 3D -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+</head>
+<body>
+    <!-- Stars Background -->
+    <div class="stars" id="stars"></div>
+    
+    <!-- Animated Nebula Background - Russian Colors (Red, Blue, White) -->
+    <div class="nebula-background">
+        <div class="nebula-layer layer-1"></div>
+        <div class="nebula-layer layer-2"></div>
+        <div class="nebula-layer layer-3"></div>
+    </div>
+
+    <!-- Floating Particles --> 
+    <div class="particles-container" id="particles"></div>
+
+    <!-- 3D Canvas for Three.js -->
+    <div id="three-canvas" class="three-canvas"></div>
+
+    <!-- Progress Bar -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- Weather Widget -->
+    <div class="weather-widget">
+        <div class="weather-card">
+            <div class="weather-icon">
+                <i class="fas fa-sun"></i>
+            </div>
+            <div class="weather-info">
+                <div class="weather-temp">26°C</div>
+                <div class="weather-desc">Mostly clear</div>
+                <div class="weather-location">
+                    <i class="fas fa-map-marker-alt"></i> Baikonur Cosmodrome
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <header>
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-satellite"></i>
+                        <div class="pulse-ring"></div>
+                    </div>
+                    <h1>RusSphere</h1>
+                </div>
+                <div class="nav-links">
+                    <a href="#home" class="nav-link active">
+                        <i class="fas fa-home"></i>
+                        <span>Home</span>
+                    </a>
+                    <a href="#satellites" class="nav-link">
+                        <i class="fas fa-satellite-dish"></i>
+                        <span>Satellites</span>
+                    </a>
+                    <a href="#missions" class="nav-link">
+                        <i class="fas fa-rocket"></i>
+                        <span>Missions</span>
+                    </a>
+                    <a href="#science" class="nav-link">
+                        <i class="fas fa-flask"></i>
+                        <span>Science</span>
+                    </a>
+                    <a href="#roscosmos" class="nav-link">
+                        <i class="fas fa-globe"></i>
+                        <span>Roscosmos</span>
+                    </a>
+                </div>
+                <div class="nav-actions">
+                    <button class="nav-btn search-btn" id="searchBtn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <button class="nav-btn theme-btn" id="themeBtn">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Search Modal -->
+    <div class="search-modal" id="searchModal">
+        <div class="search-modal-content">
+            <div class="search-header">
+                <h2><i class="fas fa-search"></i> Search Satellites & Missions</h2>
+                <button class="close-search" id="closeSearch"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="search-body">
+                <input type="text" id="searchInput" placeholder="Search by name, mission, or experiment..." autocomplete="off">
+                <div class="search-results" id="searchResults"></div>
+            </div>
+        </div>
+    </div>
+
+    <main class="container">
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <div class="roscosmos-logo">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Roscosmos_logo.svg/1920px-Roscosmos_logo.svg.png" alt="Roscosmos Logo">
+                    <div class="logo-glow"></div>
+                </div>
+                <h1 class="hero-title">
+                    <span class="title-line">Explore the Cosmos</span>
+                    <span class="title-line">with Roscosmos Space Fleet</span>
+                </h1>
+                <p class="hero-subtitle">Discover legendary missions, pioneering technology, and Russia's enduring legacy in space exploration</p>
+                
+                <div class="hero-actions">
+                    <button class="btn btn-primary" id="exploreMissions">
+                        <i class="fas fa-rocket"></i>
+                        Explore Missions
+                    </button>
+                    <button class="btn btn-secondary" id="watchDemo">
+                        <i class="fas fa-play"></i>
+                        Watch Demo
+                    </button>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-satellite"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>167+</h3>
+                            <p>Active Satellites</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>15+</h3>
+                            <p>International Partners</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-user-astronaut"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>5,000+</h3>
+                            <p>Roscosmos Employees</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hero-visual">
+                <div class="floating-satellite">
+                    <div class="satellite-model rsa-sat">
+                        <div class="satellite-body" style="background: linear-gradient(145deg, #cc0000, #8b0000);"></div>
+                        <div class="solar-panel left" style="background: linear-gradient(145deg, #4169e1, #1e3a8a);"></div>
+                        <div class="solar-panel right" style="background: linear-gradient(145deg, #4169e1, #1e3a8a);"></div>
+                        <div class="antenna"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Roscosmos Overview -->
+        <section class="roscosmos-overview" id="roscosmos">
+            <div class="section-header">
+                <h2 class="section-title">Roscosmos – Russia's Space Power</h2>
+                <p class="section-subtitle">Carrying the legacy of Sputnik, Gagarin, and Mir into the future</p>
+            </div>
+            
+            <div class="overview-content">
+                <div class="overview-text">
+                    <div class="info-card">
+                        <h3><i class="fas fa-history"></i> Our History</h3>
+                        <p>Roscosmos traces its heritage to the Soviet space program that launched Sputnik (1957) and Yuri Gagarin (1961). Formally established as the Russian Space Agency in 1992, it continues the tradition of Soyuz, Progress, and human spaceflight.</p>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3><i class="fas fa-bullseye"></i> Our Mission</h3>
+                        <p>To advance Russian space capabilities in launch vehicles, crewed missions, satellite constellations, and deep space science. Roscosmos operates the Russian segment of the ISS and develops new spacecraft like Oryol and the Luna-Glob program.</p>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3><i class="fas fa-chart-line"></i> Our Impact</h3>
+                        <p>From the first satellite, first human, first spacewalk, and long-duration spaceflight – Roscosmos has pioneered every frontier. Today it provides reliable Soyuz transportation, GLONASS navigation, and vital Earth observation.</p>
+                    </div>
+                </div>
+                
+                <div class="overview-visual">
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-year">1957</div>
+                            <div class="timeline-content">
+                                <h4>Sputnik 1</h4>
+                                <p>First artificial satellite</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-year">1961</div>
+                            <div class="timeline-content">
+                                <h4>Vostok 1</h4>
+                                <p>Yuri Gagarin – first human in space</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-year">1971</div>
+                            <div class="timeline-content">
+                                <h4>Salyut 1</h4>
+                                <p>First space station</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-year">1986</div>
+                            <div class="timeline-content">
+                                <h4>Mir</h4>
+                                <p>Modular space station</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-year">2013</div>
+                            <div class="timeline-content">
+                                <h4>Luna-Glob</h4>
+                                <p>Return to the Moon</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3D Visualization Section -->
+        <section class="visualization-section" id="visualization">
+            <div class="section-header">
+                <h2 class="section-title">Interactive 3D Visualization</h2>
+                <p class="section-subtitle">Explore Roscosmos satellite network in real-time 3D</p>
+            </div>
+            
+            <div class="viz-container">
+                <div class="viz-controls">
+                    <div class="control-group">
+                        <h4>Satellite Types</h4>
+                        <div class="control-buttons">
+                            <button class="control-btn active" id="filterAll" data-type="all">
+                                <i class="fas fa-globe"></i>
+                                All
+                            </button>
+                            <button class="control-btn" id="filterEarth" data-type="earth">
+                                <i class="fas fa-earth-asia"></i>
+                                Earth Observation
+                            </button>
+                            <button class="control-btn" id="filterSpace" data-type="space">
+                                <i class="fas fa-telescope"></i>
+                                Space Science
+                            </button>
+                            <button class="control-btn" id="filterPlanetary" data-type="planetary">
+                                <i class="fas fa-planet-ringed"></i>
+                                Planetary
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="control-group">
+                        <h4>Orbit View</h4>
+                        <div class="control-buttons">
+                            <button class="control-btn" id="viewGlobal" data-view="global">
+                                <i class="fas fa-globe"></i>
+                                Global
+                            </button>
+                            <button class="control-btn active" id="viewPolar" data-view="polar">
+                                <i class="fas fa-circle-nodes"></i>
+                                Polar
+                            </button>
+                            <button class="control-btn" id="viewGeo" data-view="geo">
+                                <i class="fas fa-satellite"></i>
+                                Geostationary
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="viz-canvas">
+                    <div id="earth-container" style="width: 100%; height: 500px;"></div>
+                    
+                    <div class="viz-info">
+                        <div class="info-panel">
+                            <h4>Live Satellite Data</h4>
+                            <div class="data-grid">
+                                <div class="data-item">
+                                    <span class="data-label">Russian Satellites</span>
+                                    <span class="data-value">167</span>
+                                </div>
+                                <div class="data-item">
+                                    <span class="data-label">Operational</span>
+                                    <span class="data-value">98</span>
+                                </div>
+                                <div class="data-item">
+                                    <span class="data-label">GLONASS</span>
+                                    <span class="data-value">24</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Satellites Grid -->
+        <section class="satellites-section" id="satellites">
+            <div class="section-header">
+                <h2 class="section-title">Roscosmos Satellite Fleet</h2>
+                <p class="section-subtitle">Click on any satellite to see its details – then click any experiment for in-depth info</p>
+            </div>
+            
+            <div class="filter-tabs">
+                <div class="tab-nav">
+                    <button class="tab-btn active" data-category="all">
+                        <i class="fas fa-layer-group"></i>
+                        All Satellites
+                    </button>
+                    <button class="tab-btn" data-category="earth">
+                        <i class="fas fa-earth-asia"></i>
+                        Earth Observation
+                    </button>
+                    <button class="tab-btn" data-category="space">
+                        <i class="fas fa-telescope"></i>
+                        Space Science
+                    </button>
+                    <button class="tab-btn" data-category="planetary">
+                        <i class="fas fa-planet-ringed"></i>
+                        Planetary
+                    </button>
+                    <button class="tab-btn" data-category="solar">
+                        <i class="fas fa-sun"></i>
+                        Solar Physics
+                    </button>
+                </div>
+            </div>
+
+            <div class="satellites-grid" id="satellitesGrid"></div>
+        </section>
+
+        <!-- Mission Highlights -->
+        <section class="missions-section" id="missions">
+            <div class="section-header">
+                <h2 class="section-title">Flagship Missions</h2>
+                <p class="section-subtitle">Russia's most extraordinary achievements in space</p>
+            </div>
+            
+            <div class="missions-carousel" id="missionsCarousel"></div>
+        </section>
+
+        <!-- Science Discoveries -->
+        <section class="science-section" id="science">
+            <div class="section-header">
+                <h2 class="section-title">Scientific Discoveries</h2>
+                <p class="section-subtitle">Click on any discovery for detailed information and resources</p>
+            </div>
+            
+            <div class="science-grid" id="scienceGrid"></div>
+        </section>
+    </main>
+
+    <!-- Satellite Detail Modal -->
+    <div class="modal" id="satelliteModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Satellite Details</h2>
+                <button class="close-modal" id="closeModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Experiment Detail Modal -->
+    <div class="exp-detail-modal" id="expDetailModal">
+        <div class="exp-detail-content" id="expDetailContent"></div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="footer-logo">
+                    <i class="fas fa-satellite"></i>
+                    <span>RusSphere</span>
+                </div>
+                <p>Exploring the cosmos through Roscosmos' legendary missions and Russia's space heritage – from Sputnik to the future.</p>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#satellites">Satellites</a></li>
+                    <li><a href="#missions">Missions</a></li>
+                    <li><a href="#science">Science</a></li>
+                    <li><a href="#roscosmos">About Roscosmos</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Resources</h4>
+                <ul class="footer-links">
+                    <li><a href="https://www.roscosmos.ru/" target="_blank">Roscosmos Official</a></li>
+                    <li><a href="#">Satellite Data</a></li>
+                    <li><a href="#">Mission Archives</a></li>
+                    <li><a href="#">Education</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <div class="contact-info">
+                    <p><i class="fas fa-envelope"></i> info@russphere.org</p>
+                    <p><i class="fas fa-phone"></i> +7 495 631 9555</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Roscosmos HQ, Moscow, Russia</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 RusSphere – Roscosmos Space Explorer. Educational project – not affiliated with Roscosmos.</p>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="../js/rsa.js"></script>
+</body>
+</html>

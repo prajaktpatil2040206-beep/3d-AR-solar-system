@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Red Giant Stars - Interactive Space Explorer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Exo+2:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #ff6b35;
+            --primary-dark: #e65a2b;
+            --secondary: #ff8e53;
+            --accent: #ffa76c;
+            --dark: #0a0a1a;
+            --darker: #050510;
+            --light: #e0e0e0;
+            --gray: #8a8a9a;
+        }
+
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background: #000;
+            color: var(--light);
+            overflow-x: hidden;
+            height: 100vh;
+        }
+
+        #space-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 26, 0.7);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255, 107, 53, 0.3);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo h1 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .nav-logo span {
+            color: var(--gray);
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--light);
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* Hero Section - 3D Red Giant */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .giant-container {
+            position: relative;
+            width: 600px;
+            height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .giant-3d {
+            width: 450px;
+            height: 450px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #ffa76c, #ff8e53, #ff6b35);
+            box-shadow: 
+                0 0 150px rgba(255, 107, 53, 0.9),
+                0 0 300px rgba(255, 107, 53, 0.7),
+                inset 0 0 80px rgba(255, 255, 255, 0.2);
+            position: relative;
+            transform-style: preserve-3d;
+            animation: rotate3d 40s infinite linear, pulsate 8s infinite ease-in-out;
+        }
+
+        .giant-info {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(10, 10, 26, 0.8);
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 107, 53, 0.3);
+        }
+
+        .giant-info h2 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        @keyframes rotate3d {
+            0% { transform: rotateY(0deg) rotateX(5deg); }
+            100% { transform: rotateY(360deg) rotateX(5deg); }
+        }
+
+        @keyframes pulsate {
+            0% { 
+                transform: rotateY(0deg) rotateX(5deg) scale(1);
+                box-shadow: 0 0 150px rgba(255, 107, 53, 0.9), 0 0 300px rgba(255, 107, 53, 0.7);
+            }
+            50% { 
+                transform: rotateY(180deg) rotateX(5deg) scale(1.05);
+                box-shadow: 0 0 180px rgba(255, 107, 53, 1), 0 0 350px rgba(255, 107, 53, 0.8);
+            }
+            100% { 
+                transform: rotateY(360deg) rotateX(5deg) scale(1);
+                box-shadow: 0 0 150px rgba(255, 107, 53, 0.9), 0 0 300px rgba(255, 107, 53, 0.7);
+            }
+        }
+
+        /* Floating Info Panels */
+        .info-panels {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .info-panel {
+            position: absolute;
+            background: rgba(10, 10, 26, 0.8);
+            padding: 1.5rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 107, 53, 0.3);
+            width: 280px;
+            pointer-events: auto;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .info-panel:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255, 107, 53, 0.3);
+        }
+
+        .panel-1 {
+            top: 20%;
+            left: 10%;
+        }
+
+        .panel-2 {
+            top: 60%;
+            right: 10%;
+        }
+
+        .panel-3 {
+            bottom: 20%;
+            left: 20%;
+        }
+
+        .info-panel h3 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .info-panel p {
+            color: var(--gray);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .info-panel .value {
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Quick Facts Section */
+        .quick-facts {
+            padding: 5rem 0;
+            background: rgba(10, 10, 26, 0.5);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .fact-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 107, 53, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .fact-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(255, 107, 53, 0.2);
+        }
+
+        .fact-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .fact-card h3 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .fact-value {
+            font-size: 1.5rem;
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .fact-desc {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Characteristics Section */
+        .characteristics {
+            padding: 5rem 0;
+        }
+
+        .char-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .char-text h3 {
+            color: var(--secondary);
+            margin: 2rem 0 1rem 0;
+            font-size: 1.5rem;
+        }
+
+        .char-text h3:first-child {
+            margin-top: 0;
+        }
+
+        .char-text p {
+            margin-bottom: 1.5rem;
+            color: var(--gray);
+            line-height: 1.8;
+        }
+
+        .data-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 142, 83, 0.2);
+        }
+
+        .data-card h4 {
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-size: 1.3rem;
+        }
+
+        .data-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .data-item:last-child {
+            border-bottom: none;
+        }
+
+        .data-item span:first-child {
+            color: var(--gray);
+        }
+
+        .data-item span:last-child {
+            color: var(--light);
+            font-weight: 500;
+        }
+
+        /* Structure Section */
+        .structure {
+            padding: 5rem 0;
+            background: rgba(10, 10, 26, 0.5);
+        }
+
+        .structure-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .stellar-layers {
+            position: relative;
+            width: 100%;
+            height: 450px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .layer {
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .layer.core {
+            top: 0;
+            left: 35%;
+            right: 35%;
+            bottom: 85%;
+            background: linear-gradient(to bottom, #ff8e53, #e55a2b);
+            border-radius: 50% 50% 0 0;
+        }
+
+        .layer.helium-shell {
+            top: 15%;
+            left: 25%;
+            right: 25%;
+            bottom: 70%;
+            background: linear-gradient(to bottom, #ffa76c, #ff8e53);
+        }
+
+        .layer.hydrogen-shell {
+            top: 30%;
+            left: 15%;
+            right: 15%;
+            bottom: 50%;
+            background: linear-gradient(to bottom, #ffc094, #ffa76c);
+        }
+
+        .layer.convective-envelope {
+            top: 50%;
+            left: 5%;
+            right: 5%;
+            bottom: 10%;
+            background: linear-gradient(to bottom, #ffd4b2, #ffc094);
+        }
+
+        .layer.photosphere {
+            top: 90%;
+            left: 0%;
+            right: 0%;
+            bottom: 0;
+            background: linear-gradient(to bottom, #ff6b35, #e65a2b);
+            border-radius: 0 0 10px 10px;
+        }
+
+        .layer-label {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .layer p {
+            font-size: 0.8rem;
+            margin: 0;
+            opacity: 0.9;
+        }
+
+        .structure-info h3 {
+            color: var(--secondary);
+            margin: 1.5rem 0 1rem 0;
+        }
+
+        .structure-info h3:first-child {
+            margin-top: 0;
+        }
+
+        .structure-info p {
+            color: var(--gray);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Evolution Section */
+        .evolution {
+            padding: 5rem 0;
+        }
+
+        .evolution-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .evolution-stages {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .stage {
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .stage.main-sequence {
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 75%;
+            background: linear-gradient(to bottom, #ffd166, #e6b850);
+            border-radius: 10px 10px 0 0;
+        }
+
+        .stage.subgiant {
+            top: 25%;
+            left: 0;
+            right: 0;
+            bottom: 50%;
+            background: linear-gradient(to bottom, #ffb347, #ffa62e);
+        }
+
+        .stage.red-giant {
+            top: 50%;
+            left: 0;
+            right: 0;
+            bottom: 25%;
+            background: linear-gradient(to bottom, #ff8e53, #ff6b35);
+        }
+
+        .stage.agb {
+            top: 75%;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, #ff6b6b, #ff4757);
+            border-radius: 0 0 10px 10px;
+        }
+
+        .stage-label {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .stage p {
+            font-size: 0.8rem;
+            margin: 0;
+            opacity: 0.9;
+        }
+
+        .evolution-info h3 {
+            color: var(--secondary);
+            margin: 1.5rem 0 1rem 0;
+        }
+
+        .evolution-info h3:first-child {
+            margin-top: 0;
+        }
+
+        .evolution-info p {
+            color: var(--gray);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Stellar Features Section */
+        .stellar-features {
+            padding: 5rem 0;
+            background: rgba(10, 10, 26, 0.5);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2.5rem 2rem;
+            border-radius: 15px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 107, 53, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(255, 107, 53, 0.2);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .feature-card h3 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        .feature-card p {
+            color: var(--gray);
+            line-height: 1.7;
+        }
+
+        /* Examples Section */
+        .examples {
+            padding: 5rem 0;
+            background: rgba(10, 10, 26, 0.5);
+        }
+
+        .examples-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .example-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 107, 53, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .example-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .example-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .example-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .example-card:hover .example-image img {
+            transform: scale(1.1);
+        }
+
+        .example-content {
+            padding: 1.5rem;
+        }
+
+        .example-card h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.4rem;
+        }
+
+        .example-type {
+            color: var(--secondary);
+            font-family: 'Orbitron', sans-serif;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .example-desc {
+            color: var(--gray);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .example-specs {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .example-specs span {
+            background: rgba(255, 107, 53, 0.1);
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            color: var(--light);
+        }
+
+        /* Timeline Section */
+        .timeline-section {
+            padding: 5rem 0;
+            background: rgba(10, 10, 26, 0.5);
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+            border-radius: 10px;
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+
+        .timeline-content {
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 107, 53, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-5px);
+        }
+
+        .timeline-content h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-content p {
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--secondary);
+            border: 4px solid var(--primary);
+            top: 20px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .timeline-item:nth-child(odd)::after {
+            right: -10px;
+        }
+
+        .timeline-item:nth-child(even)::after {
+            left: -10px;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--darker);
+            padding: 3rem 0 1rem;
+            border-top: 1px solid rgba(255, 107, 53, 0.3);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .footer-section h4 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        .footer-section p {
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section ul li a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section ul li a:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Scroll Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background-color: var(--dark);
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
+                padding: 2rem 0;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .giant-container {
+                width: 400px;
+                height: 400px;
+            }
+
+            .giant-3d {
+                width: 300px;
+                height: 300px;
+            }
+
+            .info-panel {
+                width: 250px;
+            }
+
+            .panel-1, .panel-2, .panel-3 {
+                position: static;
+                margin: 1rem auto;
+            }
+
+            .info-panels {
+                position: static;
+                height: auto;
+            }
+
+            .char-content,
+            .structure-content,
+            .evolution-content {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline::after {
+                left: 31px;
+            }
+
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+
+            .timeline-item::after {
+                left: 21px;
+            }
+
+            .timeline-item:nth-child(odd)::after {
+                right: auto;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .stellar-layers,
+            .evolution-stages {
+                height: 350px;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .giant-container {
+                width: 300px;
+                height: 300px;
+            }
+
+            .giant-3d {
+                width: 220px;
+                height: 220px;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .stellar-layers,
+            .evolution-stages {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Space Background Canvas -->
+    <canvas id="space-canvas"></canvas>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h1>RED GIANT STARS</h1>
+                <span>Interactive Space Explorer</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#overview" class="nav-link">Overview</a></li>
+                <li><a href="#characteristics" class="nav-link">Characteristics</a></li>
+                <li><a href="#structure" class="nav-link">Structure</a></li>
+                <li><a href="#evolution" class="nav-link">Evolution</a></li>
+                <li><a href="#examples" class="nav-link">Examples</a></li>
+                <li><a href="#timeline" class="nav-link">Future</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with 3D Red Giant -->
+    <section class="hero">
+        <div class="giant-container">
+            <div class="giant-3d" id="interactive-giant"></div>
+            <div class="giant-info">
+                <h2>Red Giant Star</h2>
+                <p>Late Stellar Evolution | Expanded & Luminous</p>
+            </div>
+        </div>
+
+        <!-- Floating Info Panels -->
+        <div class="info-panels">
+            <div class="info-panel panel-1">
+                <h3>Expanded Size</h3>
+                <p>Red giants have expanded to enormous sizes, with radii up to</p>
+                <p class="value">100-1,000 Solar Radii</p>
+                <p>If placed in our solar system, they would extend beyond Earth's orbit.</p>
+            </div>
+            <div class="info-panel panel-2">
+                <h3>Cool but Luminous</h3>
+                <p>Despite their lower surface temperatures, red giants are extremely luminous due to their</p>
+                <p class="value">Vast Surface Area</p>
+                <p>They can be thousands of times brighter than the Sun.</p>
+            </div>
+            <div class="info-panel panel-3">
+                <h3>Mass Loss</h3>
+                <p>Red giants experience significant mass loss through strong stellar winds.</p>
+                <p class="value">10⁻⁷ - 10⁻⁵ M☉/year</p>
+                <p>This material enriches the interstellar medium with heavy elements.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Facts Section -->
+    <section class="quick-facts" id="overview">
+        <div class="container">
+            <h2 class="section-title">Red Giant Quick Facts</h2>
+            <div class="facts-grid">
+                <div class="fact-card">
+                    <div class="fact-icon"><i class="fas fa-expand-arrows-alt"></i></div>
+                    <h3>Size</h3>
+                    <p class="fact-value">10-1,000 R☉</p>
+                    <p class="fact-desc">Enormously expanded stars</p>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-icon"><i class="fas fa-temperature-low"></i></div>
+                    <h3>Surface Temperature</h3>
+                    <p class="fact-value">3,000-5,000 K</p>
+                    <p class="fact-desc">Cooler than main sequence stars</p>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-icon"><i class="fas fa-sun"></i></div>
+                    <h3>Luminosity</h3>
+                    <p class="fact-value">100-10,000 L☉</p>
+                    <p class="fact-desc">Extremely bright despite cool temperatures</p>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-icon"><i class="fas fa-hourglass-end"></i></div>
+                    <h3>Giant Phase</h3>
+                    <p class="fact-value">0.1-2 Billion Years</p>
+                    <p class="fact-desc">Relatively short compared to main sequence</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Characteristics Section -->
+    <section class="characteristics" id="characteristics">
+        <div class="container">
+            <h2 class="section-title">Red Giant Characteristics</h2>
+            <div class="char-content">
+                <div class="char-text">
+                    <h3>Late Stage Evolution</h3>
+                    <p>Red giants represent a late stage in stellar evolution that occurs when low to intermediate-mass stars (0.8-8 solar masses) exhaust the hydrogen fuel in their cores. With hydrogen fusion ceasing in the core, the star begins to collapse under gravity until the surrounding shell of hydrogen becomes hot enough to ignite, causing the outer layers to expand dramatically.</p>
+                    
+                    <h3>Energy Generation</h3>
+                    <p>Unlike main sequence stars that fuse hydrogen in their cores, red giants generate energy through hydrogen shell burning around an inert helium core. In more advanced stages, they may also undergo helium fusion (the triple-alpha process) in their cores, creating carbon and oxygen.</p>
+                    
+                    <h3>Observational Properties</h3>
+                    <p>Red giants appear orange-red due to their relatively cool surface temperatures (3,000-5,000K). Despite these low temperatures, their enormous surface areas make them highly luminous. They often show variability in brightness and are prominent in the upper right portion of the Hertzsprung-Russell diagram.</p>
+                </div>
+                <div class="char-visual">
+                    <div class="data-card">
+                        <h4>Red Giant Data</h4>
+                        <div class="data-item">
+                            <span>Mass Range:</span>
+                            <span>0.8-8 M☉</span>
+                        </div>
+                        <div class="data-item">
+                            <span>Core Temperature:</span>
+                            <span>100-200 Million K</span>
+                        </div>
+                        <div class="data-item">
+                            <span>Density:</span>
+                            <span>10⁻⁵-10⁻³ g/cm³</span>
+                        </div>
+                        <div class="data-item">
+                            <span>Mass Loss Rate:</span>
+                            <span>10⁻⁷-10⁻⁵ M☉/yr</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Structure Section -->
+    <section class="structure" id="structure">
+        <div class="container">
+            <h2 class="section-title">Internal Structure & Fusion</h2>
+            <div class="structure-content">
+                <div class="structure-image">
+                    <div class="stellar-layers">
+                        <div class="layer core">
+                            <div class="layer-label">Inert Core</div>
+                            <p>Helium or carbon/oxygen core</p>
+                        </div>
+                        <div class="layer helium-shell">
+                            <div class="layer-label">Helium Shell</div>
+                            <p>Helium fusion (triple-alpha process)</p>
+                        </div>
+                        <div class="layer hydrogen-shell">
+                            <div class="layer-label">Hydrogen Shell</div>
+                            <p>Hydrogen fusion via CNO cycle</p>
+                        </div>
+                        <div class="layer convective-envelope">
+                            <div class="layer-label">Convective Envelope</div>
+                            <p>Deep convection zone</p>
+                        </div>
+                        <div class="layer photosphere">
+                            <div class="layer-label">Extended Atmosphere</div>
+                            <p>Cool, expanded outer layers</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="structure-info">
+                    <h3>Shell Burning</h3>
+                    <p>Red giants generate energy through shell burning - fusion occurring in concentric shells around an inert core. Hydrogen shell burning provides most of the energy, while in more advanced red giants, helium shell burning can also occur, creating thermal pulses and complex nucleosynthesis.</p>
+                    
+                    <h3>Deep Convection</h3>
+                    <p>Red giants develop deep convective envelopes that extend from near the surface down to the fusion shells. This convection brings fusion products to the surface in a process called "dredge-up," enriching the stellar atmosphere with elements like carbon, nitrogen, and s-process elements.</p>
+                    
+                    <h3>Degenerate Core</h3>
+                    <p>The core of a red giant becomes electron-degenerate - a state where quantum mechanical effects provide pressure support instead of thermal pressure. This degenerate material has unusual properties and plays a crucial role in the star's eventual evolution toward a white dwarf.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Evolution Section -->
+    <section class="evolution" id="evolution">
+        <div class="container">
+            <h2 class="section-title">Evolution to Red Giant</h2>
+            <div class="evolution-content">
+                <div class="evolution-image">
+                    <div class="evolution-stages">
+                        <div class="stage main-sequence">
+                            <div class="stage-label">Main Sequence</div>
+                            <p>Hydrogen fusion in core</p>
+                        </div>
+                        <div class="stage subgiant">
+                            <div class="stage-label">Subgiant</div>
+                            <p>Core hydrogen exhaustion</p>
+                        </div>
+                        <div class="stage red-giant">
+                            <div class="stage-label">Red Giant</div>
+                            <p>Hydrogen shell burning</p>
+                        </div>
+                        <div class="stage agb">
+                            <div class="stage-label">AGB Star</div>
+                            <p>Advanced burning stages</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="evolution-info">
+                    <h3>From Main Sequence to Giant</h3>
+                    <p>The transformation from main sequence star to red giant begins when hydrogen in the core is exhausted. The core contracts and heats up while the outer layers expand and cool. The star moves from the main sequence to the red giant branch on the Hertzsprung-Russell diagram.</p>
+                    
+                    <h3>Helium Flash</h3>
+                    <p>For stars of approximately 0.8-2.0 solar masses, the transition to helium burning occurs through a violent event called the helium flash. In degenerate cores, helium ignition happens explosively before the core expands and settles into stable helium burning.</p>
+                    
+                    <h3>Asymptotic Giant Branch</h3>
+                    <p>After helium is exhausted in the core, stars ascend the asymptotic giant branch (AGB), where they experience thermal pulses from alternating helium and hydrogen shell burning. AGB stars are even more luminous than red giants and experience extreme mass loss.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stellar Features Section -->
+    <section class="stellar-features">
+        <div class="container">
+            <h2 class="section-title">Key Red Giant Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-wind"></i>
+                    </div>
+                    <h3>Stellar Winds</h3>
+                    <p>Red giants experience strong stellar winds that carry away substantial mass. These winds create extended circumstellar envelopes rich in dust and molecules, eventually forming planetary nebulae.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-atom"></i>
+                    </div>
+                    <h3>Nucleosynthesis</h3>
+                    <p>Red giants are factories for heavy elements. Through processes like the s-process (slow neutron capture), they produce approximately half of all elements heavier than iron in the universe.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-exchange-alt"></i>
+                    </div>
+                    <h3>Dredge-Up Events</h3>
+                    <p>Convection in red giants brings fusion products from deep interior to the surface. These "dredge-up" events enrich the stellar atmosphere with carbon, nitrogen, and other elements.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-moon"></i>
+                    </div>
+                    <h3>Planetary Impact</h3>
+                    <p>When a star becomes a red giant, it engulf inner planets. In our solar system, the Sun will expand to roughly Earth's orbit, likely consuming Mercury and Venus and making Earth uninhabitable.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Examples Section -->
+    <section class="examples" id="examples">
+        <div class="container">
+            <h2 class="section-title">Famous Red Giant Stars</h2>
+            <div class="examples-grid">
+                <div class="example-card">
+                    <div class="example-image">
+                        <img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Aldebaran">
+                    </div>
+                    <div class="example-content">
+                        <h3>Aldebaran</h3>
+                        <p class="example-type">K5 III</p>
+                        <p class="example-desc">The brightest star in the constellation Taurus and one of the brightest stars in the night sky. This orange giant has expanded to about 44 times the Sun's diameter and is approximately 425 times more luminous.</p>
+                        <div class="example-specs">
+                            <span>Distance: 65 ly</span>
+                            <span>Size: 44 R☉</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="example-card">
+                    <div class="example-image">
+                        <img src="https://images.unsplash.com/photo-1465101162946-4377e57745c3?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Arcturus">
+                    </div>
+                    <div class="example-content">
+                        <h3>Arcturus</h3>
+                        <p class="example-type">K1.5 III</p>
+                        <p class="example-desc">The brightest star in the northern celestial hemisphere, located in the constellation Boötes. This red giant is about 25 times larger than the Sun and 170 times more luminous, with a distinct orange-red hue.</p>
+                        <div class="example-specs">
+                            <span>Distance: 37 ly</span>
+                            <span>Size: 25 R☉</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="example-card">
+                    <div class="example-image">
+                        <img src="https://images.unsplash.com/photo-1446776877081-d282a0f896e2?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Mira">
+                    </div>
+                    <div class="example-content">
+                        <h3>Mira</h3>
+                        <p class="example-type">M7 IIIe</p>
+                        <p class="example-desc">A famous pulsating variable star in the constellation Cetus and the prototype of Mira variables. This red giant varies dramatically in brightness over a period of approximately 332 days.</p>
+                        <div class="example-specs">
+                            <span>Distance: 300 ly</span>
+                            <span>Variable: Yes</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="timeline-section" id="timeline">
+        <div class="container">
+            <h2 class="section-title">Future Evolution Timeline</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Red Giant Branch</h3>
+                        <p>The star ascends the red giant branch as hydrogen shell burning begins. The outer layers expand dramatically while the inert helium core contracts and heats up.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Helium Ignition</h3>
+                        <p>For lower-mass stars, helium ignition occurs explosively in the "helium flash." For higher-mass stars, helium burning begins more gradually in the core.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Horizontal Branch</h3>
+                        <p>The star moves to the horizontal branch on the HR diagram, where it burns helium in the core and hydrogen in a shell, becoming smaller and hotter.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Asymptotic Giant Branch</h3>
+                        <p>After helium core exhaustion, the star ascends the AGB, experiencing thermal pulses from alternating helium and hydrogen shell burning.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Mass Loss & Envelope Ejection</h3>
+                        <p>Intense stellar winds and pulsations cause the star to lose most of its envelope, eventually exposing the hot core and forming a planetary nebula.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>White Dwarf</h3>
+                        <p>The exposed core cools to become a white dwarf, while the ejected envelope disperses into space, enriching the interstellar medium with newly formed elements.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Red Giant Stars</h3>
+                    <p>The spectacular late stage of stellar evolution for low to intermediate-mass stars, characterized by enormous expansion, high luminosity, and complex nucleosynthesis processes that enrich the universe with heavy elements.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#overview">Overview</a></li>
+                        <li><a href="#characteristics">Characteristics</a></li>
+                        <li><a href="#structure">Structure</a></li>
+                        <li><a href="#evolution">Evolution</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="https://science.nasa.gov/universe/stars/" target="_blank">NASA Stars</a></li>
+                        <li><a href="https://en.wikipedia.org/wiki/Red_giant" target="_blank">Wikipedia</a></li>
+                        <li><a href="https://www.eso.org/public/" target="_blank">ESO</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Stellar Explorer. All information sourced from astronomical research and observations.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Space Background with Stars
+        const canvas = document.getElementById('space-canvas');
+        const ctx = canvas.getContext('2d');
+        let stars = [];
+        
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            initStars();
+        }
+        
+        function initStars() {
+            stars = [];
+            const starCount = Math.min(200, Math.floor((canvas.width * canvas.height) / 5000));
+            
+            for (let i = 0; i < starCount; i++) {
+                stars.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    size: Math.random() * 2 + 0.5,
+                    speed: Math.random() * 0.5 + 0.1,
+                    brightness: Math.random() * 0.5 + 0.5
+                });
+            }
+        }
+        
+        function drawStars() {
+            ctx.fillStyle = 'black';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            stars.forEach(star => {
+                ctx.beginPath();
+                ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 255, 255, ${star.brightness})`;
+                ctx.fill();
+                
+                // Move stars for parallax effect
+                star.x -= star.speed;
+                if (star.x < -10) {
+                    star.x = canvas.width + 10;
+                    star.y = Math.random() * canvas.height;
+                }
+            });
+            
+            requestAnimationFrame(drawStars);
+        }
+        
+        // Initialize space background
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+        drawStars();
+
+        // Mobile Navigation Toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+
+        if (hamburger && navMenu) {
+            hamburger.addEventListener('click', () => {
+                hamburger.classList.toggle('active');
+                navMenu.classList.toggle('active');
+            });
+
+            // Close mobile menu when clicking on a link
+            document.querySelectorAll('.nav-link').forEach(n => n.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            }));
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Interactive Red Giant
+        const giant = document.getElementById('interactive-giant');
+        let isRotating = true;
+
+        if (giant) {
+            giant.addEventListener('click', () => {
+                if (isRotating) {
+                    giant.style.animationPlayState = 'paused';
+                } else {
+                    giant.style.animationPlayState = 'running';
+                }
+                isRotating = !isRotating;
+            });
+        }
+
+        // Parallax effect for floating panels
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const panels = document.querySelectorAll('.info-panel');
+            
+            panels.forEach((panel, index) => {
+                const speed = 0.1 + (index * 0.05);
+                panel.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections for fade-in animation
+        document.querySelectorAll('section').forEach(section => {
+            section.classList.add('fade-in');
+            observer.observe(section);
+        });
+
+        console.log('Interactive Red Giant Star Explorer Loaded!');
+    </script>
+</body>
+</html>

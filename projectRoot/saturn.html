@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saturn - The Ringed Planet</title>
+    <link rel="stylesheet" href="../css/saturn.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Exo+2:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Add Three.js library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.min.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h1>SATURN</h1>
+                <span>The Ringed Planet</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#overview" class="nav-link">Overview</a></li>
+                <li><a href="#characteristics" class="nav-link">Characteristics</a></li>
+                <li><a href="#structure" class="nav-link">Structure</a></li>
+                <li><a href="#rings" class="nav-link">Rings</a></li>
+                <li><a href="#visualization" class="nav-link">3D Visualization</a></li>
+                <li><a href="#exploration" class="nav-link">Exploration</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">SATURN</h1>
+                <p class="hero-subtitle">Jewel of the Solar System</p>
+                <p class="hero-description">
+                    Saturn is the sixth planet from the Sun and the second-largest in the Solar System, 
+                    after Jupiter. It's a gas giant with an average radius about nine times that of Earth.
+                    Saturn is best known for its spectacular ring system.
+                </p>
+                <button class="cta-button">Explore Saturn</button>
+            </div>
+            <div class="planet-visualization">
+                <div class="planet-container">
+                    <div class="planet" id="saturn-planet"></div>
+                    <div class="rings"></div>
+                    <div class="orbit-ring"></div>
+                    <div class="planet-info">
+                        <h3>Saturn</h3>
+                        <p>Diameter: 116,460 km</p>
+                        <p>Distance from Sun: 1.4B km</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Facts -->
+    <section class="quick-facts" id="overview">
+        <div class="container">
+            <h2 class="section-title">Quick Facts</h2>
+            <div class="facts-grid">
+                <div class="fact-card">
+                    <div class="fact-icon">🪐</div>
+                    <h3>Mass</h3>
+                    <p class="fact-value">5.683 × 10²⁶ kg</p>
+                    <p class="fact-desc">95 Earth masses</p>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-icon">🌡️</div>
+                    <h3>Average Temperature</h3>
+                    <p class="fact-value">-178°C</p>
+                    <p class="fact-desc">Cloud tops</p>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-icon">🛰️</div>
+                    <h3>Known Moons</h3>
+                    <p class="fact-value">146+</p>
+                    <p class="fact-desc">Largest: Titan</p>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-icon">🌀</div>
+                    <h3>Rotation Speed</h3>
+                    <p class="fact-value">35,500 km/h</p>
+                    <p class="fact-desc">At equator</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Physical Characteristics -->
+    <section class="characteristics" id="characteristics">
+        <div class="container">
+            <h2 class="section-title">Physical Characteristics</h2>
+            <div class="char-content">
+                <div class="char-text">
+                    <h3>Orbit and Rotation</h3>
+                    <p>Saturn orbits the Sun at an average distance of 1.4 billion kilometers, taking about 29.5 Earth years to complete one revolution. It has a fast rotation, completing one day in just 10.7 hours.</p>
+                    
+                    <h3>Low Density</h3>
+                    <p>Saturn has the lowest density of all planets in the Solar System - about 0.687 g/cm³, which is less than water. This means Saturn would float if placed in a large enough body of water.</p>
+                    
+                    <h3>Hexagonal Storm</h3>
+                    <p>Saturn's north pole features a remarkable hexagonal cloud pattern, a six-sided jet stream with sides about 13,800 km long - larger than Earth's diameter.</p>
+                </div>
+                <div class="char-visual">
+                    <div class="data-card">
+                        <h4>Orbital Data</h4>
+                        <div class="data-item">
+                            <span>Orbital Period:</span>
+                            <span>29.5 years</span>
+                        </div>
+                        <div class="data-item">
+                            <span>Rotation Period:</span>
+                            <span>10h 42m</span>
+                        </div>
+                        <div class="data-item">
+                            <span>Orbital Speed:</span>
+                            <span>9.7 km/s</span>
+                        </div>
+                        <div class="data-item">
+                            <span>Axial Tilt:</span>
+                            <span>26.73°</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Internal Structure -->
+    <section class="structure" id="structure">
+        <div class="container">
+            <h2 class="section-title">Internal Structure</h2>
+            <div class="structure-content">
+                <div class="structure-image">
+                    <img src="../images/saturn/SaturnInternalStructure.png" alt="Saturn Internal Structure">
+                </div>
+                <div class="structure-info">
+                    <h3>Gas Giant Composition</h3>
+                    <p>Saturn is primarily composed of hydrogen (96%) and helium (3%), with trace amounts of other elements. It likely has a rocky core of heavier elements, surrounded by layers of metallic hydrogen and molecular hydrogen.</p>
+                    
+                    <h3>Heat Source</h3>
+                    <p>Like Jupiter, Saturn radiates more than twice the energy it receives from the Sun. This is thought to be due to the Kelvin-Helmholtz mechanism of gravitational compression and possibly helium rain in the interior.</p>
+                    
+                    <h3>Magnetic Field</h3>
+                    <p>Saturn has a strong magnetic field, though weaker than Jupiter's. The field is unusually symmetric and aligned closely with the planet's rotation axis, unlike other planets.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rings Section -->
+    <section class="rings-section" id="rings">
+        <div class="container">
+            <h2 class="section-title">The Ring System</h2>
+            <div class="rings-content">
+                <div class="rings-info">
+                    <h3>Spectacular Rings</h3>
+                    <p>Saturn's rings are the most extensive planetary ring system in the Solar System. They consist of countless small particles, ranging from micrometers to meters in size, that orbit Saturn.</p>
+                    
+                    <div class="feature-grid">
+                        <div class="feature">
+                            <h4>Ring Composition</h4>
+                            <p>Primarily water ice with rocky material, giving them high reflectivity</p>
+                        </div>
+                        <div class="feature">
+                            <h4>Ring Structure</h4>
+                            <p>Main rings labeled A through G, with divisions like Cassini and Encke</p>
+                        </div>
+                        <div class="feature">
+                            <h4>Ring Dynamics</h4>
+                            <p>Shaped by shepherd moons and orbital resonances with Saturn's moons</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="rings-gallery">
+                    <div class="gallery-item">
+                        <img src="../images/saturn/SaturnRings.jpg" alt="Saturn Rings Detail">
+                        <p>Detailed view of ring structure and divisions</p>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="../images/saturn/SaturnHexagon.jpeg" alt="Saturn Hexagon">
+                        <p>North polar hexagonal cloud pattern</p>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="../images/saturn/SaturnMoons.jpg" alt="Saturn Moons">
+                        <p>Saturn with some of its many moons</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3D Visualization Section -->
+    <section class="visualization-3d" id="visualization">
+        <div class="container">
+            <h2 class="section-title">3D Saturn Visualization</h2>
+            <div class="visualization-content">
+                <div class="visualization-info">
+                    <h3>Interactive Saturn Experience</h3>
+                    <p>Explore the ringed planet in stunning 3D! Rotate, zoom, and examine Saturn's cloud bands, 
+                    spectacular ring system, and atmospheric features using real imagery from space missions.</p>
+                    
+                    <div class="controls-info">
+                        <h4>Controls:</h4>
+                        <div class="control-item">
+                            <span class="control-icon">🖱️</span>
+                            <span>Click & Drag: Rotate view</span>
+                        </div>
+                        <div class="control-item">
+                            <span class="control-icon">🔍</span>
+                            <span>Mouse Wheel: Zoom in/out</span>
+                        </div>
+                        <div class="control-item">
+                            <span class="control-icon">↔️</span>
+                            <span>Right Click & Drag: Pan view</span>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-highlights">
+                        <h4>Features Visible:</h4>
+                        <ul>
+                            <li>Detailed cloud bands and atmospheric features</li>
+                            <li>Complete ring system with divisions</li>
+                            <li>North polar hexagonal storm</li>
+                            <li>Ring shadows on Saturn's surface</li>
+                            <li>Atmospheric storms and eddies</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="visualization-canvas">
+                    <canvas id="saturn-3d-canvas"></canvas>
+                    <div class="loading-indicator" id="loading-indicator">
+                        <div class="spinner"></div>
+                        <p>Loading High-Resolution 3D Saturn...</p>
+                    </div>
+                    <div class="canvas-controls">
+                        <button id="reset-view">Reset View</button>
+                        <button id="auto-rotate">Auto Rotate: ON</button>
+                        <button id="toggle-rings">Rings: ON</button>
+                        <button id="toggle-clouds">Cloud Details</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Exploration -->
+    <section class="exploration" id="exploration">
+        <div class="container">
+            <h2 class="section-title">Saturn Exploration</h2>
+            <div class="missions-timeline">
+                <div class="mission">
+                    <div class="mission-year">1979</div>
+                    <h3>Pioneer 11</h3>
+                    <p>First spacecraft to visit Saturn, discovered new moons and studied magnetic field</p>
+                    <div class="mission-image">
+                        <img src="../images/saturn/pioneer11.jpg" alt="Pioneer 11">
+                    </div>
+                </div>
+                <div class="mission">
+                    <div class="mission-year">1980-1981</div>
+                    <h3>Voyager 1 & 2</h3>
+                    <p>Revealed complex ring structure and discovered new moons and atmospheric details</p>
+                    <div class="mission-image">
+                        <img src="../images/saturn/Voyager.jpeg" alt="Voyager at Saturn">
+                    </div>
+                </div>
+                <div class="mission">
+                    <div class="mission-year">2004-2017</div>
+                    <h3>Cassini-Huygens</h3>
+                    <p>Orbited Saturn for 13 years, studied rings, atmosphere, and landed on Titan</p>
+                    <div class="mission-image">
+                        <img src="../images/saturn/Cassini_Saturn_Orbit_Insertion.jpg" alt="Cassini">
+                    </div>
+                </div>
+                <div class="mission">
+                    <div class="mission-year">Future</div>
+                    <h3>Dragonfly Mission</h3>
+                    <p>Planned drone mission to explore Titan's surface and atmosphere (launch 2027)</p>
+                    <div class="mission-image">
+                        <img src="../images/saturn/DragonflyMission.webp" alt="Dragonfly Mission">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Saturn</h3>
+                    <p>The sixth planet from the Sun and famous for its spectacular ring system. 
+                    A gas giant with low density, numerous moons including Titan, and unique atmospheric features.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#overview">Overview</a></li>
+                        <li><a href="#characteristics">Characteristics</a></li>
+                        <li><a href="#rings">Rings</a></li>
+                        <li><a href="#visualization">3D Visualization</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="https://solarsystem.nasa.gov/planets/saturn/overview/" target="_blank">NASA Saturn</a></li>
+                        <li><a href="https://en.wikipedia.org/wiki/Saturn" target="_blank">Wikipedia</a></li>
+                        <li><a href="https://saturn.jpl.nasa.gov/" target="_blank">Cassini Mission</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Saturn Exploration. All information sourced from NASA and Wikipedia.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Files -->
+    <script src="../js/star.js"></script>
+    <script src="../js/saturn.js"></script>
+</body>
+</html>

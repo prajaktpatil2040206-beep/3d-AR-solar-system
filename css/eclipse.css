@@ -1,0 +1,16 @@
+.galaxy-btn {
+  background: rgba(255, 191, 0, 0.15);
+  border: 1px solid #ffbf00;
+  color: #fff;
+  padding: 14px 25px;
+  border-radius: 10px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  box-shadow: 0 0 10px rgba(255, 191, 0, 0.4);
+}
+.galaxy-btn:hover {
+  background: rgba(255, 191, 0, 0.4);
+  box-shadow: 0 0 20px rgba(255, 191, 0, 0.8);
+  transform: scale(1.05);
+}

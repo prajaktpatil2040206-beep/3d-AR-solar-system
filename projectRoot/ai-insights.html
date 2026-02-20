@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Insights - SolarSphere</title>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/ai-insights.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="stars" id="stars"></div>
+    <div class="shooting-stars" id="shooting-stars"></div>
+    <div class="neural-network" id="neural-network"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-icon">🌌</span>
+                SolarSphere
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="satellites.html">Satellites</a></li>
+                <li><a href="real-time-tracking.html">Live Tracking</a></li>
+                <li><a href="3d-visualization.html">3D Visualization</a></li>
+                <li><a href="live-data.html">Live Data</a></li>
+                <li><a href="ai-insights.html" class="active">AI Insights</a></li>
+            </ul>
+            <a href="index.html" class="cta-button">Open SolarSphere</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <!-- Hero Section -->
+        <section class="ai-hero">
+            <div class="hero-content">
+                <h1 class="main-title">
+                    <span class="title-glow">AI Insights</span>
+                    <span class="title-sub">Intelligent Space Analytics</span>
+                </h1>
+                <p class="hero-description">
+                    Leverage advanced artificial intelligence to gain deep insights into satellite operations, 
+                    predict anomalies, and optimize space missions with machine learning-powered analytics.
+                </p>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <div class="stat-number">96%</div>
+                        <div class="stat-label">Prediction Accuracy</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">15min</div>
+                        <div class="stat-label">Early Warning</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">50+</div>
+                        <div class="stat-label">AI Models</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="ai-brain">
+                    <div class="brain-core">
+                        <div class="core-pulse"></div>
+                        <div class="neural-connections">
+                            <div class="connection"></div>
+                            <div class="connection"></div>
+                            <div class="connection"></div>
+                            <div class="connection"></div>
+                        </div>
+                    </div>
+                    <div class="data-streams">
+                        <div class="stream incoming"></div>
+                        <div class="stream processing"></div>
+                        <div class="stream outgoing"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Features Grid -->
+        <section class="features-section">
+            <h2 class="section-title">AI-Powered Capabilities</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>Predictive Analytics</h3>
+                    <p>Forecast satellite health, orbital changes, and potential failures before they occur.</p>
+                    <div class="feature-stats">
+                        <div class="stat">94% Accuracy</div>
+                        <div class="stat">15min Lead Time</div>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>Anomaly Detection</h3>
+                    <p>Automatically identify unusual patterns and potential threats in real-time data streams.</p>
+                    <div class="feature-stats">
+                        <div class="stat">99.7% Detection</div>
+                        <div class="stat">2s Response</div>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Pattern Recognition</h3>
+                    <p>Discover hidden correlations and trends across multiple data sources and time periods.</p>
+                    <div class="feature-stats">
+                        <div class="stat">50+ Patterns</div>
+                        <div class="stat">Real-time</div>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-comment-alt"></i>
+                    </div>
+                    <h3>Natural Language</h3>
+                    <p>Get intelligent explanations and insights in plain English through advanced NLP.</p>
+                    <div class="feature-stats">
+                        <div class="stat">AI Explanations</div>
+                        <div class="stat">Multi-language</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Dashboard -->
+        <section class="dashboard-section">
+            <div class="dashboard-header">
+                <h2 class="section-title">AI Insights Dashboard</h2>
+                <div class="dashboard-controls">
+                    <div class="model-selector">
+                        <label>AI Model:</label>
+                        <select id="aiModelSelect">
+                            <option value="predictive">Predictive Maintenance</option>
+                            <option value="anomaly">Anomaly Detection</option>
+                            <option value="optimization">Orbit Optimization</option>
+                            <option value="collision">Collision Prediction</option>
+                        </select>
+                    </div>
+                    <button class="insight-btn" id="generateInsights">
+                        <i class="fas fa-bolt"></i>
+                        Generate Insights
+                    </button>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <!-- Predictive Analytics -->
+                <div class="insight-card large">
+                    <div class="card-header">
+                        <h3>Predictive Maintenance</h3>
+                        <div class="confidence-score">
+                            <span class="score">94%</span>
+                            <span class="label">Confidence</span>
+                        </div>
+                    </div>
+                    <div class="prediction-grid">
+                        <div class="prediction-item critical">
+                            <div class="prediction-icon">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="prediction-content">
+                                <h4>Reaction Wheel Degradation</h4>
+                                <p>AI predicts 87% probability of reaction wheel failure within 72 hours</p>
+                                <div class="prediction-metrics">
+                                    <div class="metric">
+                                        <span class="label">Risk Level:</span>
+                                        <span class="value high">High</span>
+                                    </div>
+                                    <div class="metric">
+                                        <span class="label">ETA:</span>
+                                        <span class="value">68 hours</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="prediction-item warning">
+                            <div class="prediction-icon">
+                                <i class="fas fa-battery-quarter"></i>
+                            </div>
+                            <div class="prediction-content">
+                                <h4>Battery Performance</h4>
+                                <p>Solar array efficiency decreasing, battery capacity may drop below 60%</p>
+                                <div class="prediction-metrics">
+                                    <div class="metric">
+                                        <span class="label">Risk Level:</span>
+                                        <span class="value medium">Medium</span>
+                                    </div>
+                                    <div class="metric">
+                                        <span class="label">ETA:</span>
+                                        <span class="value">12 days</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="prediction-item normal">
+                            <div class="prediction-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="prediction-content">
+                                <h4>Communication Systems</h4>
+                                <p>All communication systems operating within optimal parameters</p>
+                                <div class="prediction-metrics">
+                                    <div class="metric">
+                                        <span class="label">Risk Level:</span>
+                                        <span class="value low">Low</span>
+                                    </div>
+                                    <div class="metric">
+                                        <span class="label">Status:</span>
+                                        <span class="value">Stable</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Confidence -->
+                <div class="insight-card">
+                    <div class="card-header">
+                        <h3>Model Confidence</h3>
+                        <div class="ai-badge">AI POWERED</div>
+                    </div>
+                    <div class="confidence-chart">
+                        <canvas id="confidenceChart"></canvas>
+                    </div>
+                    <div class="confidence-metrics">
+                        <div class="metric-item">
+                            <span class="label">Overall Accuracy</span>
+                            <span class="value">96.2%</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="label">False Positives</span>
+                            <span class="value">2.1%</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="label">Training Data</span>
+                            <span class="value">2.4TB</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Real-time Anomalies -->
+                <div class="insight-card">
+                    <div class="card-header">
+                        <h3>Real-time Anomalies</h3>
+                        <div class="live-indicator">
+                            <div class="pulse"></div>
+                            <span>LIVE</span>
+                        </div>
+                    </div>
+                    <div class="anomalies-list">
+                        <div class="anomaly-item high">
+                            <div class="anomaly-header">
+                                <span class="severity">HIGH</span>
+                                <span class="time">2 min ago</span>
+                            </div>
+                            <div class="anomaly-content">
+                                <h4>Unexpected Temperature Spike</h4>
+                                <p>Module 4B temperature increased by 8.7°C beyond normal range</p>
+                            </div>
+                            <div class="anomaly-actions">
+                                <button class="action-btn investigate">
+                                    <i class="fas fa-search"></i>
+                                    Investigate
+                                </button>
+                            </div>
+                        </div>
+                        <div class="anomaly-item medium">
+                            <div class="anomaly-header">
+                                <span class="severity">MEDIUM</span>
+                                <span class="time">15 min ago</span>
+                            </div>
+                            <div class="anomaly-content">
+                                <h4>Communication Latency</h4>
+                                <p>Signal processing delay detected in primary communication array</p>
+                            </div>
+                            <div class="anomaly-actions">
+                                <button class="action-btn monitor">
+                                    <i class="fas fa-eye"></i>
+                                    Monitor
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Recommendations -->
+                <div class="insight-card">
+                    <div class="card-header">
+                        <h3>AI Recommendations</h3>
+                        <div class="recommendation-badge">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                    </div>
+                    <div class="recommendations-list">
+                        <div class="recommendation-item">
+                            <div class="recommendation-icon">
+                                <i class="fas fa-cogs"></i>
+                            </div>
+                            <div class="recommendation-content">
+                                <h4>Orbit Adjustment</h4>
+                                <p>Suggest minor orbital adjustment to optimize solar power generation</p>
+                                <div class="recommendation-impact">
+                                    <span class="impact positive">+12% Efficiency</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="recommendation-item">
+                            <div class="recommendation-icon">
+                                <i class="fas fa-power-off"></i>
+                            </div>
+                            <div class="recommendation-content">
+                                <h4>Power Management</h4>
+                                <p>Recommend power cycling non-essential systems during eclipse periods</p>
+                                <div class="recommendation-impact">
+                                    <span class="impact positive">Save 15% Power</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="recommendation-item">
+                            <div class="recommendation-icon">
+                                <i class="fas fa-satellite-dish"></i>
+                            </div>
+                            <div class="recommendation-content">
+                                <h4>Data Transmission</h4>
+                                <p>Optimize data transmission schedule to reduce ground station congestion</p>
+                                <div class="recommendation-impact">
+                                    <span class="impact positive">+25% Throughput</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pattern Recognition -->
+                <div class="insight-card large">
+                    <div class="card-header">
+                        <h3>Pattern Recognition</h3>
+                        <div class="pattern-stats">
+                            <div class="stat">15 Patterns Found</div>
+                            <div class="stat">98% Accuracy</div>
+                        </div>
+                    </div>
+                    <div class="pattern-analysis">
+                        <div class="pattern-chart">
+                            <canvas id="patternChart"></canvas>
+                        </div>
+                        <div class="pattern-insights">
+                            <div class="insight-item">
+                                <div class="insight-icon">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <div class="insight-content">
+                                    <h4>Seasonal Variation</h4>
+                                    <p>Power generation shows 8% seasonal variation correlated with solar activity</p>
+                                </div>
+                            </div>
+                            <div class="insight-item">
+                                <div class="insight-icon">
+                                    <i class="fas fa-wave-square"></i>
+                                </div>
+                                <div class="insight-content">
+                                    <h4>Cyclic Behavior</h4>
+                                    <p>Temperature fluctuations follow predictable 90-minute orbital cycles</p>
+                                </div>
+                            </div>
+                            <div class="insight-item">
+                                <div class="insight-icon">
+                                    <i class="fas fa-project-diagram"></i>
+                                </div>
+                                <div class="insight-content">
+                                    <h4>Correlation Found</h4>
+                                    <p>Communication quality strongly correlates with geomagnetic activity</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Natural Language Insights -->
+                <div class="insight-card">
+                    <div class="card-header">
+                        <h3>AI Explanation</h3>
+                        <div class="nlp-badge">NLP</div>
+                    </div>
+                    <div class="explanation-content">
+                        <div class="explanation-text">
+                            <p>"Based on the telemetry data analysis, I've detected an unusual pattern in the reaction wheel performance. The torque output has been gradually decreasing over the past 48 hours, which typically indicates bearing wear. Historical data shows this pattern precedes failure by 72-96 hours with 87% confidence."</p>
+                        </div>
+                        <div class="explanation-source">
+                            <div class="source-metrics">
+                                <div class="metric">
+                                    <span class="label">Data Sources:</span>
+                                    <span class="value">12 sensors</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="label">Analysis Time:</span>
+                                    <span class="value">2.3 seconds</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="explanation-actions">
+                        <button class="action-btn ask">
+                            <i class="fas fa-question-circle"></i>
+                            Ask Follow-up
+                        </button>
+                        <button class="action-btn details">
+                            <i class="fas fa-info-circle"></i>
+                            Technical Details
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Model Performance -->
+        <section class="performance-section">
+            <h2 class="section-title">AI Model Performance</h2>
+            <div class="performance-grid">
+                <div class="performance-card">
+                    <div class="performance-header">
+                        <h3>Model Accuracy</h3>
+                        <div class="trend up">+2.4%</div>
+                    </div>
+                    <div class="performance-chart">
+                        <canvas id="accuracyChart"></canvas>
+                    </div>
+                </div>
+                <div class="performance-card">
+                    <div class="performance-header">
+                        <h3>Training Progress</h3>
+                        <div class="progress">98%</div>
+                    </div>
+                    <div class="training-metrics">
+                        <div class="metric-row">
+                            <span class="label">Data Processed</span>
+                            <span class="value">2.4 TB</span>
+                        </div>
+                        <div class="metric-row">
+                            <span class="label">Training Time</span>
+                            <span class="value">48 hours</span>
+                        </div>
+                        <div class="metric-row">
+                            <span class="label">Model Size</span>
+                            <span class="value">1.2 GB</span>
+                        </div>
+                        <div class="metric-row">
+                            <span class="label">Inference Speed</span>
+                            <span class="value">15 ms</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="performance-card">
+                    <div class="performance-header">
+                        <h3>Feature Importance</h3>
+                        <div class="info">Top predictors</div>
+                    </div>
+                    <div class="feature-importance">
+                        <div class="feature-item">
+                            <span class="feature-name">Temperature Variance</span>
+                            <div class="importance-bar">
+                                <div class="importance-level" style="width: 92%"></div>
+                            </div>
+                            <span class="importance-value">92%</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-name">Power Consumption</span>
+                            <div class="importance-bar">
+                                <div class="importance-level" style="width: 87%"></div>
+                            </div>
+                            <span class="importance-value">87%</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-name">Communication Quality</span>
+                            <div class="importance-bar">
+                                <div class="importance-level" style="width: 78%"></div>
+                            </div>
+                            <span class="importance-value">78%</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-name">Orbital Position</span>
+                            <div class="importance-bar">
+                                <div class="importance-level" style="width: 65%"></div>
+                            </div>
+                            <span class="importance-value">65%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive AI Chat -->
+        <section class="chat-section">
+            <h2 class="section-title">AI Assistant</h2>
+            <div class="chat-container">
+                <div class="chat-header">
+                    <div class="assistant-info">
+                        <div class="assistant-avatar">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="assistant-details">
+                            <h3>SolarSphere AI</h3>
+                            <span class="status">Online • Ready to help</span>
+                        </div>
+                    </div>
+                    <div class="chat-controls">
+                        <button class="control-btn">
+                            <i class="fas fa-cog"></i>
+                        </button>
+                        <button class="control-btn">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message ai-message">
+                        <div class="message-avatar">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="message-content">
+                            <p>Hello! I'm your AI assistant. I can help you analyze satellite data, predict potential issues, and provide insights about your space missions. What would you like to know?</p>
+                            <span class="message-time">Just now</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="chat-input">
+                    <div class="input-container">
+                        <input type="text" id="chatInput" placeholder="Ask about satellite data, predictions, or insights...">
+                        <button class="send-btn" id="sendMessage">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                    <div class="quick-questions">
+                        <button class="quick-question" data-question="Show me current anomalies">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            Current Anomalies
+                        </button>
+                        <button class="quick-question" data-question="Predict satellite health">
+                            <i class="fas fa-heartbeat"></i>
+                            Health Prediction
+                        </button>
+                        <button class="quick-question" data-question="Optimize orbit parameters">
+                            <i class="fas fa-satellite"></i>
+                            Orbit Optimization
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="logo-icon">🌌</span>
+                    <h3>SolarSphere</h3>
+                    <p>AI-Powered Space Intelligence</p>
+                </div>
+                <div class="footer-links">
+                    <div class="link-group">
+                        <h4>AI Features</h4>
+                        <a href="#">Predictive Analytics</a>
+                        <a href="#">Anomaly Detection</a>
+                        <a href="#">Pattern Recognition</a>
+                        <a href="#">Natural Language</a>
+                    </div>
+                    <div class="link-group">
+                        <h4>Resources</h4>
+                        <a href="#">AI Models</a>
+                        <a href="#">Documentation</a>
+                        <a href="#">API Access</a>
+                        <a href="#">Research Papers</a>
+                    </div>
+                    <div class="link-group">
+                        <h4>Support</h4>
+                        <a href="#">AI Training</a>
+                        <a href="#">Model Deployment</a>
+                        <a href="#">Technical Support</a>
+                        <a href="#">Community</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 SolarSphere • Powered by Advanced Machine Learning</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <h3>Initializing AI Systems</h3>
+            <p>Loading machine learning models...</p>
+        </div>
+    </div>
+
+    <!-- External Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script src="../js/ai-insights.js"></script>
+</body>
+</html>

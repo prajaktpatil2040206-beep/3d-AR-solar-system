@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uranus - The Ice Giant</title>
+    <link rel="stylesheet" href="../css/uranus.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Exo+2:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Add Three.js library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.min.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h1>URANUS</h1>
+                <span>The Ice Giant</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#overview" class="nav-link">Overview</a></li>
+                <li><a href="#characteristics" class="nav-link">Characteristics</a></li>
+                <li><a href="#structure" class="nav-link">Structure</a></li>
+                <li><a href="#rings" class="nav-link">Rings</a></li>
+                <li><a href="#visualization" class="nav-link">3D Visualization</a></li>
+                <li><a href="#exploration" class="nav-link">Exploration</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">URANUS</h1>
+                <p class="hero-subtitle">The Sideways Planet</p>
+                <p class="hero-description">
+                    Uranus is the seventh planet from the Sun and the third-largest in the Solar System. 
+                    It's an ice giant with a unique sideways rotation, rolling around the Sun on its side 
+                    with an axial tilt of 98 degrees. This gives Uranus extreme seasonal variations.
+                </p>
+                <button class="cta-button">Explore Uranus</button>
+            </div>
+            <div class="planet-visualization">
+                <div class="planet-container">
+                    <div class="planet" id="uranus-planet"></div>
+                    <div class="rings"></div>
+                    <div class="orbit-ring"></div>
+                    <div class="planet-info">
+                        <h3>Uranus</h3>
+                        <p>Diameter: 50,724 km</p>
+                        <p>Distance from Sun: 2.9B km</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Facts -->
+    <section class="quick-facts" id="overview">
+        <div class="container">
+            <h2 class="section-title">Quick Facts</h2>
+            <div class="facts-grid">
+                <div class="fact-card">
+                    <div class="fact-icon">🪐</div>
+                    <h3>Mass</h3>
+                    <p class="fact-value">8.681 × 10²⁵ kg</p>
+                    <p class="fact-desc">14.5 Earth masses</p>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-icon">🌡️</div>
+                    <h3>Average Temperature</h3>
+                    <p class="fact-value">-224°C</p>
+                    <p class="fact-desc">Coldest planet</p>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-icon">🛰️</div>
+                    <h3>Known Moons</h3>
+                    <p class="fact-value">27</p>
+                    <p class="fact-desc">All named after literature</p>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-icon">🌀</div>
+                    <h3>Orbital Period</h3>
+                    <p class="fact-value">84 years</p>
+                    <p class="fact-desc">One Uranian year</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Physical Characteristics -->
+    <section class="characteristics" id="characteristics">
+        <div class="container">
+            <h2 class="section-title">Physical Characteristics</h2>
+            <div class="char-content">
+                <div class="char-text">
+                    <h3>Unique Axial Tilt</h3>
+                    <p>Uranus has the most extreme axial tilt of any planet at 98 degrees, meaning it essentially orbits the Sun on its side. This results in extreme seasons where each pole gets 42 years of continuous sunlight followed by 42 years of darkness.</p>
+                    
+                    <h3>Ice Giant Composition</h3>
+                    <p>Unlike gas giants Jupiter and Saturn, Uranus is an ice giant composed mostly of water, methane, and ammonia ices, along with a rocky core. Its atmosphere is primarily hydrogen and helium with about 2.3% methane.</p>
+                    
+                    <h3>Pale Blue Color</h3>
+                    <p>Uranus appears as a featureless pale blue sphere due to methane in its upper atmosphere absorbing red light and reflecting blue light. This gives it a much smoother appearance compared to other gas giants.</p>
+                </div>
+                <div class="char-visual">
+                    <div class="data-card">
+                        <h4>Orbital Data</h4>
+                        <div class="data-item">
+                            <span>Orbital Period:</span>
+                            <span>84 Earth years</span>
+                        </div>
+                        <div class="data-item">
+                            <span>Rotation Period:</span>
+                            <span>17h 14m</span>
+                        </div>
+                        <div class="data-item">
+                            <span>Orbital Speed:</span>
+                            <span>6.8 km/s</span>
+                        </div>
+                        <div class="data-item">
+                            <span>Axial Tilt:</span>
+                            <span>97.77°</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Internal Structure -->
+    <section class="structure" id="structure">
+        <div class="container">
+            <h2 class="section-title">Internal Structure</h2>
+            <div class="structure-content">
+                <div class="structure-image">
+                    <img src="../images/uranus/structure-of-uranus.jpg" alt="Uranus Internal Structure">
+                </div>
+                <div class="structure-info">
+                    <h3>Ice Giant Composition</h3>
+                    <p>Uranus consists of three main layers: a small rocky silicate core at the center, an icy mantle composed of water, ammonia, and methane ices, and a gaseous outer atmosphere of hydrogen and helium.</p>
+                    
+                    <h3>Cold Interior</h3>
+                    <p>Unlike other giant planets, Uranus doesn't radiate more heat than it receives from the Sun. Its core temperature is much lower than expected, making it the coldest planetary atmosphere in the Solar System.</p>
+                    
+                    <h3>Magnetic Field</h3>
+                    <p>Uranus has an unusual magnetic field that is tilted 59° from its rotational axis and offset from the planet's center. The field is generated by motion in its icy mantle rather than its core.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rings Section -->
+    <section class="rings-section" id="rings">
+        <div class="container">
+            <h2 class="section-title">The Ring System</h2>
+            <div class="rings-content">
+                <div class="rings-info">
+                    <h3>Faint Ring System</h3>
+                    <p>Uranus has a system of 13 known rings, much fainter than Saturn's but still complex. The rings are composed of extremely dark particles, likely water ice darkened by radiation and organic compounds.</p>
+                    
+                    <div class="feature-grid">
+                        <div class="feature">
+                            <h4>Ring Composition</h4>
+                            <p>Dark particles of water ice and radiation-processed organics, making them very faint</p>
+                        </div>
+                        <div class="feature">
+                            <h4>Ring Structure</h4>
+                            <p>13 distinct rings with narrow, sharp edges and shepherd moons maintaining their structure</p>
+                        </div>
+                        <div class="feature">
+                            <h4>Discovery</h4>
+                            <p>First discovered in 1977 by stellar occultation observations, later confirmed by Voyager 2</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="rings-gallery">
+                    <div class="gallery-item">
+                        <img src="../images/uranus/UranusRingsDetail.png" alt="Uranus Rings Detail">
+                        <p>Detailed view of Uranus's faint ring system</p>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="../images/uranus/UranusAtmosphere.png" alt="Uranus Atmosphere">
+                        <p>Uranus's featureless pale blue atmosphere</p>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="../images/uranus/Uranus_moons.jpg" alt="Uranus Moons">
+                        <p>Uranus with some of its 27 known moons</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3D Visualization Section -->
+    <section class="visualization-3d" id="visualization">
+        <div class="container">
+            <h2 class="section-title">3D Uranus Visualization</h2>
+            <div class="visualization-content">
+                <div class="visualization-info">
+                    <h3>Interactive Uranus Experience</h3>
+                    <p>Explore the ice giant in stunning 3D! Rotate, zoom, and examine Uranus's unique sideways orientation, 
+                    faint ring system, and pale blue atmosphere using real imagery from space missions.</p>
+                    
+                    <div class="controls-info">
+                        <h4>Controls:</h4>
+                        <div class="control-item">
+                            <span class="control-icon">🖱️</span>
+                            <span>Click & Drag: Rotate view</span>
+                        </div>
+                        <div class="control-item">
+                            <span class="control-icon">🔍</span>
+                            <span>Mouse Wheel: Zoom in/out</span>
+                        </div>
+                        <div class="control-item">
+                            <span class="control-icon">↔️</span>
+                            <span>Right Click & Drag: Pan view</span>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-highlights">
+                        <h4>Features Visible:</h4>
+                        <ul>
+                            <li>Unique 98-degree axial tilt (sideways rotation)</li>
+                            <li>Faint ring system with 13 distinct rings</li>
+                            <li>Pale blue atmosphere due to methane absorption</li>
+                            <li>Featureless cloud decks with subtle banding</li>
+                            <li>Ring shadows on Uranus's surface</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="visualization-canvas">
+                    <canvas id="uranus-3d-canvas"></canvas>
+                    <div class="loading-indicator" id="loading-indicator">
+                        <div class="spinner"></div>
+                        <p>Loading High-Resolution 3D Uranus...</p>
+                    </div>
+                    <div class="canvas-controls">
+                        <button id="reset-view">Reset View</button>
+                        <button id="auto-rotate">Auto Rotate: ON</button>
+                        <button id="toggle-rings">Rings: ON</button>
+                        <button id="toggle-clouds">Atmosphere Details</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Exploration -->
+    <section class="exploration" id="exploration">
+        <div class="container">
+            <h2 class="section-title">Uranus Exploration</h2>
+            <div class="missions-timeline">
+                <div class="mission">
+                    <div class="mission-year">1781</div>
+                    <h3>Discovery</h3>
+                    <p>William Herschel discovers Uranus, the first planet found with a telescope. Originally named "George's Star" after King George III.</p>
+                    <div class="mission-image">
+                        <img src="../images/uranus/telescop.webp" alt="Herschel's Telescope">
+                    </div>
+                </div>
+                <div class="mission">
+                    <div class="mission-year">1977</div>
+                    <h3>Ring Discovery</h3>
+                    <p>Uranus's ring system discovered through stellar occultation observations from Earth before Voyager 2 visit.</p>
+                    <div class="mission-image">
+                        <img src="../images/uranus/RingDiscovery.jpeg" alt="Ring Discovery">
+                    </div>
+                </div>
+                <div class="mission">
+                    <div class="mission-year">1986</div>
+                    <h3>Voyager 2 Flyby</h3>
+                    <p>Only spacecraft to visit Uranus, discovered 10 new moons, studied atmosphere, magnetic field, and ring system in detail.</p>
+                    <div class="mission-image">
+                        <img src="../images/uranus/Voyager_2_Uranus.webp" alt="Voyager 2 at Uranus">
+                    </div>
+                </div>
+                <div class="mission">
+                    <div class="mission-year">Future</div>
+                    <h3>Uranus Orbiter Probes</h3>
+                    <p>NASA and ESA planning Uranus orbiter missions to study the ice giant's interior, atmosphere, and moon system in detail.</p>
+                    <div class="mission-image">
+                        <img src="../images/uranus/UranusOrbiterProbes.jpg "alt="Future Uranus Orbiter">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Uranus</h3>
+                    <p>The seventh planet from the Sun and the first ice giant discovered. 
+                    Known for its extreme axial tilt, pale blue color, and faint ring system. 
+                    A world of extreme seasons and mysterious interior.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#overview">Overview</a></li>
+                        <li><a href="#characteristics">Characteristics</a></li>
+                        <li><a href="#rings">Rings</a></li>
+                        <li><a href="#visualization">3D Visualization</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="https://solarsystem.nasa.gov/planets/uranus/overview/" target="_blank">NASA Uranus</a></li>
+                        <li><a href="https://en.wikipedia.org/wiki/Uranus" target="_blank">Wikipedia</a></li>
+                        <li><a href="https://voyager.jpl.nasa.gov/" target="_blank">Voyager Mission</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Uranus Exploration. All information sourced from NASA and Wikipedia.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Files -->
+    <script src="../js/uranus.js"></script>
+</body>
+</html>

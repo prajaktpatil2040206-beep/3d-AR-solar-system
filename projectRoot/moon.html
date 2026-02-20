@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moon - Earth's Natural Satellite</title>
+    <link rel="stylesheet" href="../css/moon.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Exo+2:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Add Three.js library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.min.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h1>MOON</h1>
+                <span>Earth's Natural Satellite</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#overview" class="nav-link">Overview</a></li>
+                <li><a href="#characteristics" class="nav-link">Characteristics</a></li>
+                <li><a href="#structure" class="nav-link">Structure</a></li>
+                <li><a href="#surface" class="nav-link">Surface</a></li>
+                <li><a href="#visualization" class="nav-link">3D Visualization</a></li>
+                <li><a href="#exploration" class="nav-link">Exploration</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">MOON</h1>
+                <p class="hero-subtitle">Earth's Constant Companion</p>
+                <p class="hero-description">
+                    The Moon is Earth's only natural satellite and the fifth largest moon in the Solar System. 
+                    It has been a source of wonder and inspiration throughout human history, influencing cultures, 
+                    calendars, and exploration.
+                </p>
+                <button class="cta-button">Explore Moon</button>
+            </div>
+            <div class="planet-visualization">
+                <div class="planet-container">
+                    <div class="planet" id="moon-planet"></div>
+                    <div class="orbit-ring"></div>
+                    <div class="planet-info">
+                        <h3>Moon</h3>
+                        <p>Diameter: 3,474 km</p>
+                        <p>Distance from Earth: 384,400 km</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Facts -->
+    <section class="quick-facts" id="overview">
+        <div class="container">
+            <h2 class="section-title">Quick Facts</h2>
+            <div class="facts-grid">
+                <div class="fact-card">
+                    <div class="fact-icon">🌕</div>
+                    <h3>Surface Area</h3>
+                    <p class="fact-value">37.9M km²</p>
+                    <p class="fact-desc">1/4 of Earth's land</p>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-icon">🌡️</div>
+                    <h3>Temperature Range</h3>
+                    <p class="fact-value">-173°C to 127°C</p>
+                    <p class="fact-desc">Extreme variations</p>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-icon">🔄</div>
+                    <h3>Orbital Period</h3>
+                    <p class="fact-value">27.3 days</p>
+                    <p class="fact-desc">Synchronous rotation</p>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-icon">🌍</div>
+                    <h3>Gravity</h3>
+                    <p class="fact-value">1.62 m/s²</p>
+                    <p class="fact-desc">1/6 of Earth's gravity</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Physical Characteristics -->
+    <section class="characteristics" id="characteristics">
+        <div class="container">
+            <h2 class="section-title">Physical Characteristics</h2>
+            <div class="char-content">
+                <div class="char-text">
+                    <h3>Orbit and Rotation</h3>
+                    <p>The Moon orbits Earth at an average distance of 384,400 km, completing one revolution every 27.3 days. It is in synchronous rotation with Earth, meaning the same side always faces our planet.</p>
+                    
+                    <h3>Atmosphere</h3>
+                    <p>The Moon has an extremely thin and weak atmosphere called an exosphere. It's not breathable and provides no protection from solar radiation or meteor impacts.</p>
+                    
+                    <h3>Tidal Locking</h3>
+                    <p>The Moon is tidally locked to Earth, resulting in the same hemisphere always facing us. The far side remained unknown until the Space Age when spacecraft first photographed it.</p>
+                </div>
+                <div class="char-visual">
+                    <div class="data-card">
+                        <h4>Orbital Data</h4>
+                        <div class="data-item">
+                            <span>Orbital Period:</span>
+                            <span>27.3 days</span>
+                        </div>
+                        <div class="data-item">
+                            <span>Rotation Period:</span>
+                            <span>27.3 days</span>
+                        </div>
+                        <div class="data-item">
+                            <span>Orbital Speed:</span>
+                            <span>1.022 km/s</span>
+                        </div>
+                        <div class="data-item">
+                            <span>Axial Tilt:</span>
+                            <span>6.68°</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Internal Structure -->
+    <section class="structure" id="structure">
+        <div class="container">
+            <h2 class="section-title">Internal Structure</h2>
+            <div class="structure-content">
+                <div class="structure-image">
+                    <img src="../images/moonimg/InternalStructureMoon.jpg" alt="Moon Internal Structure">
+                </div>
+                <div class="structure-info">
+                    <h3>Layered Composition</h3>
+                    <p>The Moon has a crust, mantle, and core structure similar to terrestrial planets. The crust averages about 50 km thick on the near side and up to 100 km on the far side.</p>
+                    
+                    <h3>Core Characteristics</h3>
+                    <p>The Moon's core is small, with a radius of about 330 km. It's believed to be partially molten and composed primarily of iron, with some sulfur and other elements.</p>
+                    
+                    <h3>Seismic Activity</h3>
+                    <p>Moonquakes occur regularly, though they are much weaker than earthquakes. They are caused by tidal stresses from Earth's gravity and thermal contraction.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Surface Features Section -->
+    <section class="surface" id="surface">
+        <div class="container">
+            <h2 class="section-title">Surface Features</h2>
+            <div class="surface-content">
+                <div class="surface-info">
+                    <h3>The Lunar Landscape</h3>
+                    <p>The Moon's surface is characterized by dark volcanic maria ("seas"), bright ancient crustal highlands, and numerous impact craters of all sizes.</p>
+                    
+                    <div class="feature-grid">
+                        <div class="feature">
+                            <h4>Maria</h4>
+                            <p>Dark, flat plains formed by ancient volcanic eruptions, covering about 16% of the surface</p>
+                        </div>
+                        <div class="feature">
+                            <h4>Highlands</h4>
+                            <p>Bright, heavily cratered terrain representing the Moon's original crust</p>
+                        </div>
+                        <div class="feature">
+                            <h4>Impact Craters</h4>
+                            <p>Formed by asteroid and comet impacts over billions of years</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="surface-gallery">
+                    <div class="gallery-item">
+                        <img src="../images/moonimg/LunarMaria.webp" alt="Lunar Maria">
+                        <p>Lunar Maria - Dark volcanic plains</p>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="../images/moonimg/LunarCraters.jpeg" alt="Lunar Craters">
+                        <p>Impact Craters - Evidence of cosmic bombardment</p>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="../images/moonimg/LunarHighlands.jpg" alt="Lunar Highlands">
+                        <p>Lunar Highlands - Ancient crustal terrain</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3D Visualization Section -->
+    <section class="visualization-3d" id="visualization">
+        <div class="container">
+            <h2 class="section-title">3D Moon Visualization</h2>
+            <div class="visualization-content">
+                <div class="visualization-info">
+                    <h3>Interactive Moon Experience</h3>
+                    <p>Explore Earth's only natural satellite in stunning 3D! Rotate, zoom, and examine the Moon's surface features, 
+                    including maria, highlands, and impact craters using real lunar imagery and elevation data.</p>
+                    
+                    <div class="controls-info">
+                        <h4>Controls:</h4>
+                        <div class="control-item">
+                            <span class="control-icon">🖱️</span>
+                            <span>Click & Drag: Rotate view</span>
+                        </div>
+                        <div class="control-item">
+                            <span class="control-icon">🔍</span>
+                            <span>Mouse Wheel: Zoom in/out</span>
+                        </div>
+                        <div class="control-item">
+                            <span class="control-icon">↔️</span>
+                            <span>Right Click & Drag: Pan view</span>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-highlights">
+                        <h4>Features Visible:</h4>
+                        <ul>
+                            <li>Maria (dark volcanic plains)</li>
+                            <li>Highlands (bright ancient terrain)</li>
+                            <li>Impact craters of various sizes</li>
+                            <li>Apollo landing sites</li>
+                            <li>Mountain ranges and valleys</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="visualization-canvas">
+                    <canvas id="moon-3d-canvas"></canvas>
+                    <div class="loading-indicator" id="loading-indicator">
+                        <div class="spinner"></div>
+                        <p>Loading High-Resolution 3D Moon...</p>
+                    </div>
+                    <div class="canvas-controls">
+                        <button id="reset-view">Reset View</button>
+                        <button id="auto-rotate">Auto Rotate: ON</button>
+                        <button id="toggle-craters">Show Craters</button>
+                        <button id="toggle-maria">Highlight Maria</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Exploration -->
+    <section class="exploration" id="exploration">
+        <div class="container">
+            <h2 class="section-title">Moon Exploration</h2>
+            <div class="missions-timeline">
+                <div class="mission">
+                    <div class="mission-year">1959</div>
+                    <h3>Luna 2</h3>
+                    <p>First human-made object to reach the Moon, intentionally crashed on the surface</p>
+                    <div class="mission-image">
+                        <img src="../images/moonimg/lunu2.webp" alt="Luna 2">
+                    </div>
+                </div>
+                <div class="mission">
+                    <div class="mission-year">1969</div>
+                    <h3>Apollo 11</h3>
+                    <p>First crewed landing on the Moon, Neil Armstrong and Buzz Aldrin walked on lunar surface</p>
+                    <div class="mission-image">
+                        <img src="../images/moonimg/Apollo11.jpeg" alt="Apollo 11">
+                    </div>
+                </div>
+                <div class="mission">
+                    <div class="mission-year">2008</div>
+                    <h3>Chandrayaan-1</h3>
+                    <p>India's first lunar mission, discovered water molecules on the Moon surface</p>
+                    <div class="mission-image">
+                        <img src="../images/moonimg/Chandrayaan-1.jpeg" alt="Chandrayaan-1">
+                    </div>
+                </div>
+                <div class="mission">
+                    <div class="mission-year">2019</div>
+                    <h3>Chandrayaan-2</h3>
+                    <p>India's second lunar mission with orbiter, lander (Vikram), and rover (Pragyan)</p>
+                    <div class="mission-image">
+                        <img src="../images/moonimg/Chandrayaan-2.avif" alt="Chandrayaan-2">
+                    </div>
+                </div>
+                <div class="mission">
+                    <div class="mission-year">2023</div>
+                    <h3>Chandrayaan-3</h3>
+                    <p>India's successful lunar landing mission, first to land near Moon's south pole</p>
+                    <div class="mission-image">
+                        <img src="../images/moonimg/Chandrayaan-3.avif" alt="Chandrayaan-3">
+                    </div>
+                </div>
+                <div class="mission">
+                    <div class="mission-year">2023</div>
+                    <h3>Aditya-L1</h3>
+                    <p>India's first solar observatory mission to study the Sun from Lagrange point 1</p>
+                    <div class="mission-image">
+                        <img src="../images/moonimg/Aditya_L1.png" alt="Aditya-L1">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ISRO Special Section -->
+            <div class="isro-special">
+                <h3 class="special-title">India's Lunar Achievements</h3>
+                <div class="isro-achievements">
+                    <div class="achievement-card">
+                        <div class="achievement-icon">🚀</div>
+                        <h4>First to South Pole</h4>
+                        <p>Chandrayaan-3 made India the first country to successfully land near the Moon's south pole</p>
+                    </div>
+                    <div class="achievement-card">
+                        <div class="achievement-icon">💧</div>
+                        <h4>Water Discovery</h4>
+                        <p>Chandrayaan-1 confirmed the presence of water molecules on the lunar surface</p>
+                    </div>
+                    <div class="achievement-card">
+                        <div class="achievement-icon">💰</div>
+                        <h4>Cost Effective</h4>
+                        <p>Chandrayaan-3 mission cost less than many Hollywood space movies</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Moon</h3>
+                    <p>Earth's only natural satellite and the fifth largest moon in the Solar System. 
+                    A world of scientific wonder and the only celestial body visited by humans beyond Earth.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#overview">Overview</a></li>
+                        <li><a href="#characteristics">Characteristics</a></li>
+                        <li><a href="#surface">Surface</a></li>
+                        <li><a href="#visualization">3D Visualization</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="https://moon.nasa.gov/" target="_blank">NASA Moon</a></li>
+                        <li><a href="https://en.wikipedia.org/wiki/Moon" target="_blank">Wikipedia</a></li>
+                        <li><a href="https://www.planetary.org/worlds/the-moon" target="_blank">Planetary Society</a></li>
+                        <li><a href="https://www.isro.gov.in/" target="_blank">ISRO Official</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Moon Exploration. All information sourced from NASA, ISRO and Wikipedia.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Files -->
+    <script src="../js/moon.js"></script>
+</body>
+</html>
